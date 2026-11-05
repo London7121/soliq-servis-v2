@@ -121,5 +121,24 @@ export const newsApi = {
     /** POST /public/news/list (parametrsiz) */
     publicListAll: async () =>
       normalizeList(await request(http.post<ApiEnvelope<RawNewsList>>('/public/news/list', {}))),
+    /** POST /news — multipart: payload(JSON) + file */
+    create: (dto: object, file?: File) => request(http.post<NewsItem>('/news', toPayloadForm(dto, file))),
+    /** PUT /news/{id} — multipart: payload(JSON) + file */
+    update: (id: number, dto: object, file?: File) => request(http.put<NewsItem>(`/news/${id}`, toPayloadForm(dto, file))),
+    /** POST /admin/news/create-multipart — faqat id yuborib bitta yangilikni olish */
+    fetchMultipartById: (id: number) => {
+      const form = new FormData();
+      form.append('id', String(id));
+      return request(http.post<ApiEnvelope<NewsItem>>('/admin/news/create-multipart', form));
+    },
+    /** POST /admin/news/create-multipart/{id} — id URL'da */
+    fetchMultipartByIdUrl: (id: number) => request(http.post<ApiEnvelope<NewsItem>>(`/admin/news/create-multipart/${id}`, new FormData())),
   },
 };
+
+function toPayloadForm(dto: object, file?: File) {
+  const form = new FormData();
+  form.append('payload', new Blob([JSON.stringify(dto)], { type: 'application/json' }));
+  if (file) form.append('file', file);
+  return form;
+}
