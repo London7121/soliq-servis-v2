@@ -1,0 +1,192 @@
+<div class="upload-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>Fayl yuklash</h1>
+      <p>
+        Admin panel orqali CDN'ga fayl yuklash
+      </p>
+    </div>
+  </div>
+
+
+  <!-- MAIN CARD -->
+  <p-card styleClass="upload-card">
+
+    <div class="upload-content">
+
+      <!-- PREFIX -->
+      <div class="field">
+
+        <label for="prefix">
+          Prefix
+          <span>Fayl papkasi yoki nomi</span>
+        </label>
+
+        <input
+          id="prefix"
+          pInputText
+          type="text"
+          placeholder="Masalan: docs, contracts, reports"
+          [(ngModel)]="prefix"
+        />
+
+        <small>
+          Fayl CDN'da shu prefix ostida saqlanadi.
+        </small>
+
+      </div>
+
+
+      <!-- FILE UPLOAD -->
+      <div class="field">
+
+        <label>
+          Fayl
+          <span>Yuklanadigan faylni tanlang</span>
+        </label>
+
+        <p-fileUpload
+          mode="advanced"
+          name="file"
+          accept="*/*"
+          [auto]="false"
+          [customUpload]="true"
+          [maxFileSize]="500000000"
+          chooseLabel="Fayl tanlash"
+          uploadLabel="Yuklash"
+          cancelLabel="Bekor qilish"
+          (onSelect)="onFileSelect($event)"
+        >
+
+          <ng-template pTemplate="content">
+
+            <div class="upload-placeholder">
+
+              <div class="upload-icon">
+                <i class="pi pi-cloud-upload"></i>
+              </div>
+
+
+              <!-- FILE TANLANMAGAN -->
+              <ng-container *ngIf="!file">
+
+                <div class="upload-title">
+                  Faylni tanlang yoki shu yerga tashlang
+                </div>
+
+                <div class="upload-subtitle">
+                  PDF · Word · Excel · ZIP · RAR · va boshqa fayllar
+                </div>
+
+                <div class="upload-limit">
+                  Maksimal hajm: 500 MB
+                </div>
+
+              </ng-container>
+
+
+              <!-- FILE TANLANGAN -->
+              <ng-container *ngIf="file">
+
+                <div class="selected-file">
+
+                  <div class="selected-icon">
+                    <i class="pi pi-check"></i>
+                  </div>
+
+                  <div class="selected-info">
+
+                    <div class="file-name">
+                      {{ file.name }}
+                    </div>
+
+                    <div class="file-size">
+                      {{ (file.size / 1024 / 1024) | number:'1.1-1' }} MB
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </ng-container>
+
+            </div>
+
+          </ng-template>
+
+        </p-fileUpload>
+
+      </div>
+
+
+      <!-- ACTIONS -->
+      <div class="actions">
+
+        <p-button
+          label="Faylni yuklash"
+          icon="pi pi-cloud-upload"
+          severity="primary"
+          [disabled]="!file || !prefix || loading"
+          [loading]="loading"
+          (onClick)="upload()"
+        />
+
+      </div>
+
+
+      <!-- PROGRESS -->
+      <div
+        *ngIf="loading"
+        class="progress-wrapper"
+      >
+
+        <div class="progress-label">
+          Fayl yuklanmoqda...
+        </div>
+
+        <p-progressBar
+          mode="indeterminate"
+        />
+
+      </div>
+
+
+      <!-- RESULT -->
+      <div
+        *ngIf="uploaded"
+        class="result"
+      >
+
+        <div class="result-icon">
+          <i class="pi pi-check-circle"></i>
+        </div>
+
+        <div class="result-content">
+
+          <div class="result-title">
+            Fayl muvaffaqiyatli yuklandi
+          </div>
+
+          <div class="result-name">
+            {{ uploaded.name }}
+          </div>
+
+          <a
+            [href]="uploaded.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://cdn.soliqservis.uz/service/{{ uploaded.url }}
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </p-card>
+
+</div>

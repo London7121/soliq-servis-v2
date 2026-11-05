@@ -1,0 +1,192 @@
+<section class="container">
+  <div class="features-section">
+    <!-- <button class="back-link" type="button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      <span>Bosh sahifaga qaytish</span>
+    </button> -->
+    <h2 class="section-title">{{ title }}</h2>
+    <p class="section-subtitle">{{ subtitle }}</p>
+
+    <div class="cards-grid">
+      <article
+        class="feature-card"
+        (click)="goToRoute(card.route)"
+        *ngFor="let card of cards; trackBy: trackByTitle"
+        [style.--border-color]="card.borderColor"
+        [style.--accent-color]="card.accentColor"
+        [style.--corner-color]="card.cornerColor"
+      >
+        <div class="corner-shape"></div>
+
+        <div class="icon-box">
+          <ng-container [ngSwitch]="card.icon">
+            <!-- store -->
+            <svg *ngSwitchCase="'store'" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 10.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M3 8l1.6-3.2A2 2 0 0 1 6.4 3.7h11.2a2 2 0 0 1 1.8 1.1L21 8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M3 8h18v2a3 3 0 0 1-3 3c-1.3 0-2.4-.8-2.8-1.9A3 3 0 0 1 12 13a3 3 0 0 1-3.2-1.9A3 3 0 0 1 6 13a3 3 0 0 1-3-3V8Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <!-- download -->
+            <svg *ngSwitchCase="'download'" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 4v10"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M8 10l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M5 19h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M5 15v4h14v-4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <!-- book -->
+            <svg *ngSwitchCase="'book'" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 6a4 4 0 0 0-4-2H5a2 2 0 0 0-2 2v11a1 1 0 0 0 1.4.9A8 8 0 0 1 8 17a6 6 0 0 1 4 1.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 6a4 4 0 0 1 4-2h3a2 2 0 0 1 2 2v11a1 1 0 0 1-1.4.9A8 8 0 0 0 16 17a6 6 0 0 0-4 1.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <!-- grid -->
+            <svg *ngSwitchCase="'grid'" viewBox="0 0 24 24" fill="none">
+              <rect
+                x="4"
+                y="4"
+                width="6"
+                height="6"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <rect
+                x="14"
+                y="4"
+                width="6"
+                height="6"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <rect
+                x="4"
+                y="14"
+                width="6"
+                height="6"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <rect
+                x="14"
+                y="14"
+                width="6"
+                height="6"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+
+            <!-- dollar -->
+            <svg *ngSwitchCase="'dollar'" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3v18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16.5 7.5c0-1.9-2-3.5-4.5-3.5S7.5 5.6 7.5 7.5 9.5 11 12 11s4.5 1.6 4.5 3.5S14.5 18 12 18s-4.5-1.6-4.5-3.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <!-- badge -->
+            <svg *ngSwitchCase="'badge'" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M8.5 13.5 7 21l5-2 5 2-1.5-7.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </ng-container>
+        </div>
+
+        <h3 class="card-title">{{ card.title }}</h3>
+        <p class="card-description">{{ card.description }}</p>
+
+        <div class="card-link" (click)="goToRoute(card.route)">
+          <span>{{ card.linkText }}</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 12h14"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M13 5l7 7-7 7"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

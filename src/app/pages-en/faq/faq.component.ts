@@ -1,0 +1,56 @@
+import { NgFor } from '@angular/common';
+import { Component } from '@angular/core';
+import {
+  Accordion,
+  AccordionPanel,
+  AccordionHeader,
+  AccordionContent,
+} from 'primeng/accordion';
+import { HomeBtnComponent } from "../../components/home-btn/home-btn.component";
+
+@Component({
+  selector: 'app-faq',
+  imports: [Accordion, AccordionPanel, AccordionHeader, AccordionContent, NgFor, HomeBtnComponent],
+  templateUrl: './faq.component.html',
+  styleUrl: './faq.component.css',
+})
+export class FaqComponent {
+  FAQ_DATA = [
+    {
+      q: 'Which items are not eligible for a refund?',
+      a: '- All food products are excluded.',
+    },
+
+    {
+      q: 'Is there a minimum purchase amount?',
+      a: '- Yes, minimum purchase amount: 300,000 UZS (VAT included).',
+    },
+
+    {
+      q: 'How long does the card refund take?',
+      a: '- Funds will be credited within 3 business days.',
+    },
+
+    {
+      q: 'Can I get a refund for luxury goods?',
+      a: '- Restaurant services and food are not eligible.',
+    },
+    
+    {
+      q: 'What documents are required?',
+      a: '- To receive a tax refund, you need: a receipt with a QR code, passport, boarding pass and the goods',
+    },
+
+    {
+      q: 'How long must I keep the goods?',
+      a: '- You must keep the purchased goods with you until you leave Uzbekistan. The goods will be checked by Tax Free officers at the airport before departure.',
+    },
+
+    {
+      q: 'Can I get a refund for restaurant bills?',
+      a: '- Yes. Tax refunds are available for all eligible goods purchased in participating stores, including luxury items such as clothing, jewelry, and electronics.',
+    },
+  ];
+
+  faqs = this.FAQ_DATA;
+}

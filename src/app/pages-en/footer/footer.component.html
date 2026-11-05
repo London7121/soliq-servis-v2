@@ -1,0 +1,92 @@
+<footer class="footer">
+  <div class="container">
+    <!-- TOP -->
+
+    <div class="top">
+      <!-- LEFT -->
+
+      <div class="brand">
+        <span class="title">Tax Free Uzbekistan</span>
+
+        <p>
+          Official tax refund operator for international tourists visiting the
+          Republic of Uzbekistan. Making your Silk Road journey more rewarding.
+        </p>
+      </div>
+
+      <!-- RIGHT GRID -->
+
+      <div class="links">
+        <!-- NAV -->
+
+        <div>
+          <h4>Navigation</h4>
+
+          <ul>
+            <li *ngFor="let n of nav">
+              <a [href]="n.link">{{ n.label }}</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- RESOURCES -->
+
+        <div class="qr-box">
+          <h4>QR code</h4>
+
+          <ul>
+            <li *ngFor="let r of resources">
+              <a [href]="storeLink" target="_blank">
+                <img class="qr-code-tap" [src]="r.link" [alt]="r.label" />
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact">
+          <h4>Contact Information</h4>
+
+          <ul class="contact-list">
+            <li *ngFor="let item of contactInfo">
+              <!-- Emoji icon -->
+              <span *ngIf="item.icon">{{ item.icon }}</span>
+
+              <!-- Prime icon -->
+              <i *ngIf="item.iconClass" [class]="item.iconClass"></i>
+
+              <a
+                [href]="item.link"
+                [attr.target]="item.external ? '_blank' : null"
+              >
+                {{ item.text }}
+              </a>
+            </li>
+          </ul>
+
+          <h4 style="margin-top: 20px; font-weight: 600">Official Website</h4>
+
+          <ul class="contact-list">
+            <li *ngFor="let item of websiteInfo">
+              <ng-container *ngIf="!item.isPlain; else plainText">
+                <span *ngIf="item.icon">{{ item.icon }}</span>
+                <a [href]="item.link" target="_blank">
+                  {{ item.text }}
+                </a>
+              </ng-container>
+
+              <ng-template #plainText>
+                <span class="company-name">{{ item.text }}</span>
+              </ng-template>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="bottom">
+      © {{ year }} State Tax Committee of Uzbekistan. All rights reserved.
+      Managed via Soliq Mobile Application.
+    </div>
+  </div>
+</footer>

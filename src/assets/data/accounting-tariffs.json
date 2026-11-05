@@ -1,0 +1,1170 @@
+{
+ "source": "«Soliq-servis» AJ buxgalteriya xizmatlari tariflari, direktor tomonidan tasdiqlangan (sentabr 2026). Narxlar oyiga, so'mda.",
+ "tiers": [
+  {
+   "key": "ekonom",
+   "name": {
+    "uz": "Ekonom",
+    "ru": "Эконом",
+    "en": "Economy"
+   },
+   "price": {
+    "tashkent": 600000,
+    "regions": 300000
+   }
+  },
+  {
+   "key": "standart",
+   "name": {
+    "uz": "Standart",
+    "ru": "Стандарт",
+    "en": "Standard"
+   },
+   "price": {
+    "tashkent": 1200000,
+    "regions": 700000
+   }
+  },
+  {
+   "key": "komfort",
+   "name": {
+    "uz": "Komfort",
+    "ru": "Комфорт",
+    "en": "Comfort"
+   },
+   "price": {
+    "tashkent": 2570000,
+    "regions": 1300000
+   }
+  },
+  {
+   "key": "biznes",
+   "name": {
+    "uz": "Biznes",
+    "ru": "Бизнес",
+    "en": "Business"
+   },
+   "price": {
+    "tashkent": 6390000,
+    "regions": 3600000
+   }
+  },
+  {
+   "key": "premium",
+   "name": {
+    "uz": "Premium",
+    "ru": "Премиум",
+    "en": "Premium"
+   },
+   "price": {
+    "tashkent": null,
+    "regions": null
+   }
+  }
+ ],
+ "services": [
+  {
+   "name": {
+    "uz": "Soliq hisobotlarini tuzish va yuborish",
+    "ru": "Составление и сдача налоговой отчётности",
+    "en": "Preparing and filing tax reports"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": true,
+     "regions": true
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Moliyaviy hisobotlarini tuzish va yuborish",
+    "ru": "Составление и сдача финансовой отчётности",
+    "en": "Preparing and filing financial statements"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": true,
+     "regions": true
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Statistika hisobotlarini tuzish va yuborish",
+    "ru": "Составление и сдача статистической отчётности",
+    "en": "Preparing and filing statistical reports"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": true,
+     "regions": true
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Boshqa hisobotlarni (It-park, turizm) tuzish va yuborish",
+    "ru": "Составление и сдача прочей отчётности (IT-park, туризм)",
+    "en": "Preparing and filing other reports (IT Park, tourism)"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": true,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Elektron hisobvaraq fakturalarni yuborish va qabul qilish",
+    "ru": "Отправка и приём электронных счетов-фактур",
+    "en": "Sending and receiving electronic invoices"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": {
+      "uz": "10 tagacha",
+      "ru": "до 10",
+      "en": "up to 10"
+     },
+     "regions": {
+      "uz": "10 tagacha",
+      "ru": "до 10",
+      "en": "up to 10"
+     }
+    },
+    "standart": {
+     "tashkent": {
+      "uz": "25 tagacha",
+      "ru": "до 25",
+      "en": "up to 25"
+     },
+     "regions": {
+      "uz": "25 tagacha",
+      "ru": "до 25",
+      "en": "up to 25"
+     }
+    },
+    "komfort": {
+     "tashkent": {
+      "uz": "25–50 ta",
+      "ru": "25–50",
+      "en": "25–50"
+     },
+     "regions": {
+      "uz": "25–50 ta",
+      "ru": "25–50",
+      "en": "25–50"
+     }
+    },
+    "biznes": {
+     "tashkent": {
+      "uz": "50–100 ta",
+      "ru": "50–100",
+      "en": "50–100"
+     },
+     "regions": {
+      "uz": "50–100 ta",
+      "ru": "50–100",
+      "en": "50–100"
+     }
+    },
+    "premium": {
+     "tashkent": {
+      "uz": "100+",
+      "ru": "100+",
+      "en": "100+"
+     },
+     "regions": {
+      "uz": "100+",
+      "ru": "100+",
+      "en": "100+"
+     }
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Mahsulotlar va xizmatlarning IKPU (MXIK) kodlarini toʻgʻri tanlash",
+    "ru": "Правильный подбор кодов ИКПУ (МХИК) товаров и услуг",
+    "en": "Selecting correct IKPU (MXIK) codes for goods and services"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": true,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Koʻrsatilgan xizmat va bajarilgan ishlar boʻyicha dalolatnomalarni yuborish va qabul qilish",
+    "ru": "Отправка и приём актов оказанных услуг и выполненных работ",
+    "en": "Sending and receiving acts of services rendered and work performed"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": true,
+     "regions": true
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Ortiqcha toʻlovlarni qaytarish yoki hisobga olish boʻyicha murojaatlar yuborish",
+    "ru": "Обращения по возврату или зачёту переплат",
+    "en": "Applications for refund or offset of overpayments"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Soliq imtiyozlarini qoʻllash boʻyicha murojaatlar yuborish va hisobotlarda aks ettirish",
+    "ru": "Обращения по применению налоговых льгот и их отражение в отчётности",
+    "en": "Applications for tax benefits and reflecting them in reports"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Solishtirma dalolatnoma (akt-sverka), shaxsiy hisobvaraq koʻchirmalarini olib berish",
+    "ru": "Получение акта сверки и выписок лицевого счёта",
+    "en": "Obtaining reconciliation statements and personal account extracts"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Soliq qarzini debitor korxonalardan undirish uchun solishtirma dalolatnoma tayyorlash va soliq organiga murojaat yuborish",
+    "ru": "Подготовка акта сверки и обращение в налоговый орган для взыскания налогового долга с дебиторов",
+    "en": "Preparing reconciliation statements and applying to the tax authority to recover tax debt from debtors"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Ishonchnoma va yukxatlarni rasmiylashtirish",
+    "ru": "Оформление доверенностей и накладных",
+    "en": "Issuing powers of attorney and waybills"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Xodimlar hisobini yuritish",
+    "ru": "Кадровый учёт",
+    "en": "Personnel records"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": {
+      "uz": "3 tagacha",
+      "ru": "до 3",
+      "en": "up to 3"
+     },
+     "regions": {
+      "uz": "2 tagacha",
+      "ru": "до 2",
+      "en": "up to 2"
+     }
+    },
+    "standart": {
+     "tashkent": {
+      "uz": "10 tagacha",
+      "ru": "до 10",
+      "en": "up to 10"
+     },
+     "regions": {
+      "uz": "5 tagacha",
+      "ru": "до 5",
+      "en": "up to 5"
+     }
+    },
+    "komfort": {
+     "tashkent": {
+      "uz": "20 tagacha",
+      "ru": "до 20",
+      "en": "up to 20"
+     },
+     "regions": {
+      "uz": "10 tagacha",
+      "ru": "до 10",
+      "en": "up to 10"
+     }
+    },
+    "biznes": {
+     "tashkent": {
+      "uz": "30 tagacha",
+      "ru": "до 30",
+      "en": "up to 30"
+     },
+     "regions": {
+      "uz": "15 tagacha",
+      "ru": "до 15",
+      "en": "up to 15"
+     }
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Ish haqi hisoblash va soliq hamda boshqa toʻlovlarni (aliment, ijro hujjati, zarar, intizomiy  va h.k ) ushlab qolish",
+    "ru": "Расчёт заработной платы, удержание налогов и прочих платежей (алименты, исполнительные документы, ущерб, дисциплинарные и т.д.)",
+    "en": "Payroll calculation and withholding of taxes and other payments (alimony, writs of execution, damages, disciplinary, etc.)"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": true,
+     "regions": true
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Kassallik, taʼtil va xizmat safarlari uchun toʻlovlarni hisoblash",
+    "ru": "Расчёт больничных, отпускных и командировочных выплат",
+    "en": "Calculating sick leave, vacation and business trip payments"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Yagona milliy mehnat tizimi (YAMMT) bilan ishlash",
+    "ru": "Работа с Единой национальной системой труда (ЕНСТ)",
+    "en": "Working with the Unified National Labour System (YaMMT)"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Ijara shartnomalari tuzish va ijara.soliq.uz tizimida roʻyxatdan oʻtkazish",
+    "ru": "Составление договоров аренды и их регистрация в системе ijara.soliq.uz",
+    "en": "Drafting lease agreements and registering them at ijara.soliq.uz"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "QQS guvohnomasini olish boʻyicha ariza yuborish",
+    "ru": "Подача заявления на получение свидетельства плательщика НДС",
+    "en": "Applying for a VAT registration certificate"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Kontragentlarni tekshirish",
+    "ru": "Проверка контрагентов",
+    "en": "Counterparty checks"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Korxona rekvizitlarini (manzili, rahbari, taʼsischisi va h.k) oʻzgartirish",
+    "ru": "Изменение реквизитов предприятия (адрес, руководитель, учредитель и т.д.)",
+    "en": "Changing company details (address, director, founder, etc.)"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Buxgalteriya hisobini dasturiy mahsullarda yuritish",
+    "ru": "Ведение бухгалтерского учёта в программных продуктах",
+    "en": "Bookkeeping in accounting software"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Soliq organlari tomonidan yuborilgan hujjatlar (xabarnoma, talabnoma, xat) hisobini yuritish va korxona rahbarini xabardor qilib borish",
+    "ru": "Учёт документов налоговых органов (уведомления, требования, письма) и информирование руководителя",
+    "en": "Tracking documents from tax authorities (notices, demands, letters) and keeping management informed"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Soliq, bank va boshqa muassasalarga murojaat xatlari tayyorlash va javob berish",
+    "ru": "Подготовка писем и ответов в налоговые органы, банки и другие учреждения",
+    "en": "Preparing letters and replies to tax authorities, banks and other institutions"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Soliq organlarida yuzaga kelgan tafovutlarni asoslash yoki qayta hisobotlar yuborish",
+    "ru": "Обоснование расхождений в налоговых органах или подача уточнённой отчётности",
+    "en": "Justifying discrepancies with tax authorities or filing amended reports"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Bank va moliya tashkilotlari uchun oraliq moliyaviy hisobotlarni tayyorlab berish",
+    "ru": "Подготовка промежуточной финансовой отчётности для банков и финансовых организаций",
+    "en": "Preparing interim financial statements for banks and financial institutions"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": false,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "\"Bank-mijoz\" (Client-Bank) dasturi orqali toʻlovlarni amalga oshirish",
+    "ru": "Проведение платежей через программу «Банк-клиент» (Client-Bank)",
+    "en": "Making payments via the Client-Bank system"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": false,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": false,
+     "regions": false
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Korporativ bank kartalari harakatini nazorat qilish",
+    "ru": "Контроль движения по корпоративным банковским картам",
+    "en": "Monitoring corporate bank card transactions"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": false,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": false,
+     "regions": false
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Valyuta operatsiyalari va konvertatsiya jarayonlarini rasmiylashtirish",
+    "ru": "Оформление валютных операций и конвертации",
+    "en": "Processing currency transactions and conversion"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": false,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Kassa limitiga rioya qilinishini tekshirish borish",
+    "ru": "Контроль соблюдения кассового лимита",
+    "en": "Monitoring compliance with the cash limit"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": false,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Virtual kassa oʻrnatish",
+    "ru": "Установка виртуальной кассы",
+    "en": "Installing a virtual cash register"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Soliq maslahatchisi xizmatlari (Soliq yukini qonuniy yoʻllar bilan kamaytirish choralarini koʻrish)",
+    "ru": "Услуги налогового консультанта (законное снижение налоговой нагрузки)",
+    "en": "Tax consultant services (lawful reduction of the tax burden)"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": false,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": false,
+     "regions": false
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Debitorlik va kreditorlik qarzdorliklarini kuzatib borish",
+    "ru": "Контроль дебиторской и кредиторской задолженности",
+    "en": "Monitoring accounts receivable and payable"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Xoʻjalik operatsiyalarining qonuniyligini tekshirish",
+    "ru": "Проверка законности хозяйственных операций",
+    "en": "Checking the legality of business transactions"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": true,
+     "regions": true
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": true
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Soliq tekshiruvlariga hujjatlarni tayyorlash",
+    "ru": "Подготовка документов к налоговым проверкам",
+    "en": "Preparing documents for tax audits"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": false,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  },
+  {
+   "name": {
+    "uz": "Export va import operasiyalari hisobini yuritish",
+    "ru": "Учёт экспортных и импортных операций",
+    "en": "Accounting for export and import operations"
+   },
+   "tiers": {
+    "ekonom": {
+     "tashkent": false,
+     "regions": false
+    },
+    "standart": {
+     "tashkent": false,
+     "regions": false
+    },
+    "komfort": {
+     "tashkent": true,
+     "regions": false
+    },
+    "biznes": {
+     "tashkent": true,
+     "regions": true
+    },
+    "premium": {
+     "tashkent": true,
+     "regions": true
+    }
+   }
+  }
+ ],
+ "negotiable": [
+  {
+   "name": {
+    "uz": "Boshqa qoʻshimcha xizmatlar",
+    "ru": "Прочие дополнительные услуги",
+    "en": "Other additional services"
+   }
+  },
+  {
+   "name": {
+    "uz": "Qishloq xo‘jaligi tovar ishlab chiqaruvchi yuridik shaxslar",
+    "ru": "Юридические лица — сельскохозяйственные товаропроизводители",
+    "en": "Legal entities producing agricultural goods"
+   }
+  }
+ ]
+}

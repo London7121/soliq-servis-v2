@@ -1,0 +1,184 @@
+<div class="container">
+  <!-- banner section -->
+  <div class="call-banner">
+    <div class="contentt">
+      <h2>
+        <i class="pi pi-phone calli"></i>
+        {{ info.title[lang] }}
+      </h2>
+
+      <p>{{ info.description[lang] }}</p>
+
+      <div class="buttons">
+        <button class="btn blue">
+          <i class="pi pi-phone"></i>
+          {{ lang === "uz" ? "Qisqa raqam" : "Короткий номер" }}:
+          <b>{{ info.shortNumber }}</b>
+        </button>
+
+        <button class="btn gold">
+          <i class="pi pi-phone"></i>
+          {{ lang === "uz" ? "Tel" : "Тел" }}:
+          {{ info.phone }}
+        </button>
+      </div>
+
+      <p-tag class="badge">
+        <i class="pi pi-clock"></i>
+        {{ lang === "uz" ? "Ish vaqti" : "Время работы" }}:
+        {{ info.workingHours }}
+      </p-tag>
+    </div>
+    <img
+      class="image-call"
+      src="https://cdn.pixabay.com/photo/2024/06/20/13/45/call-center-8842203_1280.jpg"
+      alt="call"
+    />
+  </div>
+
+  <div class="cc-grid">
+    <div class="card staff">
+      <div class="card-title">
+        <i class="pi pi-users calli"></i>
+        {{ lang === "uz" ? "Call markaz tarkibi" : "Состав call-центра" }}
+      </div>
+
+      <p>
+        {{
+          lang === "uz"
+            ? 'Call-markaz "' + info.company + '" tarkibidagi bo‘lim jami'
+            : 'В составе call-центра "' + info.company + '" выделено'
+        }}
+        {{ info.staff.total }}
+        {{ lang === "uz" ? "ta shtat ajratilgan:" : "штатных единиц:" }}
+      </p>
+
+      <ul class="sta">
+        <li>
+          <i class="pi pi-check-circle calli"></i>
+          {{ lang === "uz" ? "Bo‘lim boshlig‘i" : "Начальник отдела" }}
+        </li>
+
+        <li>
+          <i class="pi pi-check-circle calli"></i>
+          {{
+            lang === "uz"
+              ? "Bo‘lim boshlig‘i o‘rinbosari"
+              : "Заместитель начальника отдела"
+          }}
+        </li>
+
+        <li>
+          <i class="pi pi-check-circle calli"></i>
+          {{ info.staff.specialists }}
+          {{ lang === "uz" ? "ta bosh mutaxassis" : "главных специалистов" }}
+        </li>
+      </ul>
+
+      <div class="excel-section">
+        <p-button
+          [label]="
+            lang === 'uz'
+              ? 'Call-markaz 01.10.2026 holatiga ko‘ra statistika'
+              : 'Статистика call-центра по состоянию на 01.10.2026'
+          "
+          icon="pi pi-file-excel"
+          styleClass="excel-btn"
+          (onClick)="openFile(statsFile[lang === 'uz' ? 'uz' : 'ru'])"
+        >
+        </p-button>
+      </div>
+    </div>
+
+    <div class="card ivr">
+      <div class="card-title">
+        <i class="pi pi-wifi calli"></i>
+        {{
+          lang === "uz"
+            ? "IVR tizimi ishlash tartibi"
+            : "Порядок работы системы IVR"
+        }}
+      </div>
+
+      <div class="tmline">
+        <p-timeline [value]="timelineItems" layout="vertical" align="left">
+          <ng-template pTemplate="marker" let-item>
+            <div class="ivr-marker" [style.background]="item.color">
+              <i [class]="item.icon"></i>
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="content" let-item>
+            <div class="ivr-text">
+              <div class="ivr-title">{{ item.title[lang] }}</div>
+
+              <!-- Oddiy text -->
+              <div class="ivr-desc" *ngIf="item.text">
+                {{ item.text }}
+              </div>
+
+              <!-- Language list -->
+              <div class="ivr-desc" *ngIf="item.type === 'language'">
+                <div *ngFor="let l of item.list">
+                  {{ l.key }} – {{ l.label[lang] }}
+                </div>
+              </div>
+
+              <!-- Menu list -->
+              <div class="ivr-desc" *ngIf="item.type === 'menu'">
+                <div *ngFor="let m of item.list">
+                  {{ m.title[lang] }}
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </p-timeline>
+      </div>
+    </div>
+
+    <div class="card menu">
+      <div class="card-title">
+        <i class="pi pi-list calli"></i>
+        {{ lang === "uz" ? "IVR menyu batafsil" : "Подробное меню IVR" }}
+      </div>
+
+      <p-accordion [multiple]="false">
+        <p-accordion-panel *ngFor="let m of menu; let i = index" [value]="i">
+          <p-accordion-header>
+            <div class="menu-header">
+              <i [class]="m.icon"></i>
+
+              <span class="title">
+                {{ m.title[lang] }}
+              </span>
+            </div>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <div class="menu-content">
+              {{ m.description[lang] }}
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+  </div>
+
+  <div class="pdf-container">
+    <pdf-viewer
+      [src]="pdf_src"
+      [rotation]="0"
+      [original-size]="false"
+      [show-all]="true"
+      [zoom]="1"
+      [fit-to-page]="false"
+      [zoom-scale]="'page-width'"
+      [stick-to-page]="false"
+      [render-text]="true"
+      [external-link-target]="'blank'"
+      [autoresize]="true"
+      [show-borders]="false"
+    >
+    </pdf-viewer>
+  </div>
+</div>

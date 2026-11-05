@@ -1,0 +1,81 @@
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 14px 10px;
+}
+
+.page-head {
+  text-align: center;
+}
+
+.page-head h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin: 0;
+  text-align: center;
+}
+
+.layout {
+  display: grid;
+  /* minmax(0, 1fr): ichki grid'lar (masalan key-facts) ustunni ekrandan kengaytirib yubormasin */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.sidebar {
+  background: #013e8c;
+  border-radius: 8px;
+  padding: 10px 10px;
+}
+
+/* RESPONSIVE, CLEAN NAVBAR */
+.side-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 10px 14px;
+}
+
+/* NAV ITEM */
+.side-nav a {
+  padding: 10px 9px;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  transition: 0.25s ease;
+  white-space: nowrap; /* so‘zlar bo‘linib ketmasin */
+}
+
+/* HOVER */
+.side-nav a:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.side-nav a.active {
+  background: linear-gradient(135deg, #eef4ff, #e8f1ff);
+  color: #0b5ed7;
+  font-weight: 500;
+  /* box-shadow: inset 3px 0 0 #0b5ed7; */
+}
+
+.content {
+  /* background: #ffffff; */
+  /* border: 1px solid #e5e7eb; */
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 300px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

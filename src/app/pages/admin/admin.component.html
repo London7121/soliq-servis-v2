@@ -1,0 +1,59 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">
+        <!-- <app-admin-icon name="logo" /> -->
+        <img src="assets/images/icons/logo.svg" alt="Admin logo" />
+      </div>
+
+      <div class="brand-text">
+        <h1>
+          {{ "ADMIN.TITLE" | translate }}
+        </h1>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+      @for (section of menu; track section.title) {
+        <div class="nav-section">
+          @for (item of section.items; track item.route) {
+            <a
+              class="nav-link"
+              [routerLink]="item.route"
+              routerLinkActive="active"
+            >
+              <span class="nav-icon">
+                <app-admin-icon [name]="item.icon" />
+              </span>
+
+              <span class="nav-text">
+                {{ item.label | translate }}
+              </span>
+            </a>
+          }
+        </div>
+      }
+    </nav>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <button type="button" class="logout-link" (click)="logout()">
+        <span class="nav-icon">
+          <app-admin-icon name="logout" />
+        </span>
+
+        <span class="nav-text">
+          {{ "ADMIN.LOGOUT" | translate }}
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

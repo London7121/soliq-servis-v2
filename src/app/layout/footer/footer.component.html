@@ -1,0 +1,124 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- ABOUT LINKS -->
+      <div *ngIf="!isTaxFree" class="footer-col">
+        <ul class="footer-links">
+          <li>
+            <a href="/open-data/awards">{{ "FOOTER.ABOUT" | translate }}</a>
+          </li>
+          <li>
+            <a href="/">{{ "FOOTER.LINKS.HOME" | translate }}</a>
+          </li>
+          <li>
+            <a href="/all-services">{{
+              "FOOTER.LINKS.SERVICES" | translate
+            }}</a>
+          </li>
+          <li>
+            <a href="/open-data">{{ "NAV.OPEN_DATA" | translate }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div class="footer-col">
+        <h4>{{ "FOOTER.CONTACTS" | translate }}</h4>
+        <p>{{ "FOOTER.COMPANY" | translate }}</p>
+        <p>{{ "FOOTER.ADDRESS" | translate }}</p>
+        <p>
+          Email:
+          <a [href]="'mailto:' + contactInfo.email">{{ contactInfo.email }}</a>
+        </p>
+        <p>
+          Phone:
+          <a [href]="'tel:' + contactInfo.phone">{{ contactInfo.phone }}</a>
+        </p>
+        <p *ngIf="!isTaxFree">
+          {{ "FOOTER.CALLCENTER" | translate
+          }}<a href="tel:+998712023282">1198</a>
+        </p>
+      </div>
+
+      <!-- QR + SOCIAL + STORES -->
+      <div class="footer-col footer-right">
+        <div class="qr-section">
+          <a
+            [href]="contactInfo.qr.link"
+            target="_blank"
+            class="qr-image-wrapper"
+          >
+            <img [src]="contactInfo.qr.image" alt="QR" class="qr-image" />
+          </a>
+          <div class="qr-text">
+            <h5 class="qr-title">{{ "QR_PAGE.DESCRIPTION" | translate }}</h5>
+            <p-tag
+              [icon]="'pi pi-arrow-left'"
+              class="qr-tag"
+              severity="contrast"
+            >
+              {{ "QR_PAGE.CLICK" | translate }}
+            </p-tag>
+          </div>
+        </div>
+
+        <div class="socials">
+          <a class="social-icon" href="https://www.instagram.com/soliq_servis/"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a class="social-icon" href="https://www.fb.com/Soliqpressa/"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a class="social-icon" href="https://t.me/soliqservis"
+            ><i class="fab fa-telegram-plane"></i
+          ></a>
+          <a
+            class="social-icon"
+            href="https://www.youtube.com/c/Davlatsoliqqomitasi"
+            ><i class="fab fa-youtube"></i
+          ></a>
+        </div>
+
+        <div class="stores">
+          <a
+            class="app-badge"
+            target="_blank"
+            href="https://apps.apple.com/uz/app/soliq/id1518038410"
+            >App Store</a
+          >
+          <a
+            class="play-badge"
+            target="_blank"
+            href="https://play.google.com/store/apps/details?id=uz.soliq.mobile"
+            >Google Play</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        Sayt materiallaridan to'liq yoki qisman foydalanilganda
+        <a href="https://soliq-servis.uz" target="_blank" rel="noopener"
+          >soliq-servis.uz</a
+        >
+        veb-sayti manzili ko'rsatilishi shart
+      </p>
+
+      <a
+        *ngIf="counterUrl"
+        class="site-counter"
+        [href]="counterLink"
+        target="_top"
+        rel="noopener"
+      >
+        <img
+          [src]="counterUrl"
+          width="88"
+          height="31"
+          alt="Топ рейтинг www.uz"
+        />
+      </a>
+    </div>
+  </div>
+</footer>

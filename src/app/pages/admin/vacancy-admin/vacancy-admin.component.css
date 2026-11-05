@@ -1,0 +1,107 @@
+.vacancy-container {
+  margin: 0 auto;
+  padding: 20px;
+  font-family: montserrat !important;
+}
+
+.custom-table {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  margin-top: 10px;
+}
+
+.custom-table ::ng-deep .p-datatable-thead > tr > th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Modal styling */
+.modern-dialog .p-dialog-header {
+  background-color: #0ea5e9;
+  color: white;
+  font-weight: 600;
+  font-size: 18px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Input and textarea styling */
+.custom-input,
+.custom-textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 12px;
+  font-size: 20px;
+  transition: all 0.2s ease-in-out;
+}
+
+.custom-input:focus,
+.custom-textarea:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.2);
+}
+
+/* Labels */
+.custom-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Upload styling */
+.upload-field .upload-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload-field input[type="file"] {
+  display: none;
+}
+
+.upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background-color: #0ea5e9;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.upload-label:hover {
+  background-color: #0284c7;
+}
+
+.file-name {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Error text */
+.error-text {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.dubl-btn{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

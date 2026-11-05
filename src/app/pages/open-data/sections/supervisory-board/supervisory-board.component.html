@@ -1,0 +1,24 @@
+<div class="kengash-page p-4">
+  <div class="kengash-title">
+    <h1>{{ title }}</h1>
+    <h2>{{ subtitle }}</h2>
+  </div>
+
+  <div class="kengash-grid">
+    @for (member of members; track member.id) {
+      <p-card class="member-card">
+        <div class="member-header">
+          <div class="member-number">{{ member.id }}</div>
+          <i class="pi pi-user member-icon"></i>
+        </div>
+        <div class="member-body">
+          <h3 class="member-name">{{ member.fullName }}</h3>
+          <p class="member-position">
+            {{ member.workPlace }}
+            <span class="member-role">({{ member.role }})</span>
+          </p>
+        </div>
+      </p-card>
+    }
+  </div>
+</div>

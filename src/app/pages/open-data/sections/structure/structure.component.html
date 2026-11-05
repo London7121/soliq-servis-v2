@@ -1,0 +1,51 @@
+<h2 class="structure-title">{{ "STRUCTURE.TITLE1" | translate }}</h2>
+<div class="pdf-container">
+  <pdf-viewer
+    [src]="pdf_src"
+    [rotation]="0"
+    [original-size]="false"
+    [show-all]="true"
+    [zoom]="1"
+    [fit-to-page]="false"
+    [zoom-scale]="'page-width'"
+    [stick-to-page]="false"
+    [render-text]="true"
+    [external-link-target]="'blank'"
+    [autoresize]="true"
+    [show-borders]="false"
+  >
+  </pdf-viewer>
+</div>
+<!-- <section class="structure-image">
+  <img
+    src="assets/images/certificates/struktura-2026.jpg"
+    alt="{{ 'STRUCTURE.TITLE' | translate }}"
+    class="full-img"
+    (click)="openViewer()"
+  />
+</section>
+
+<div
+  *ngIf="viewerOpen"
+  class="viewer"
+  #overlayRef
+  tabindex="0"
+  (click)="closeViewer()"
+>
+  <div class="viewer-inner" (click)="$event.stopPropagation()">
+    <button
+      type="button"
+      class="viewer-close"
+      (click)="closeViewer()"
+      aria-label="Close"
+    >
+      ×
+    </button>
+    <img
+      src="assets/images/certificates/struktura-2026.jpg"
+      alt="{{ 'STRUCTURE.TITLE' | translate }}"
+    />
+  </div>
+
+
+</div> -->

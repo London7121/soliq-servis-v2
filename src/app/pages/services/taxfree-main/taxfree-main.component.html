@@ -1,0 +1,188 @@
+<div class="container">
+  <div class="page-taxfree">
+    <!-- <div class="services-grid">
+      <div *ngFor="let s of servicesAll">
+        <div class="service-card" [routerLink]="s.route">
+          <i [class]="s.icon"></i>
+          <div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.subtitle }}</p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="services-grid">
+      <div *ngFor="let s of servicesAll">
+        <ng-container *ngIf="s.route.startsWith('http'); else internalRoute">
+          <a
+            [href]="s.route"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="service-card"
+          >
+            <i [class]="s.icon"></i>
+            <div>
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.subtitle }}</p>
+            </div>
+          </a>
+        </ng-container>
+
+        <!-- ichki Angular route -->
+        <ng-template #internalRoute>
+          <div class="service-card" [routerLink]="s.route">
+            <i [class]="s.icon"></i>
+            <div>
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.subtitle }}</p>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <h2 class="section-title">Highlights</h2>
+
+    <p-carousel
+      *ngIf="!loading"
+      [value]="highlights"
+      [numVisible]="5"
+      [numScroll]="1"
+      [circular]="true"
+      [autoplayInterval]="5000"
+      [responsiveOptions]="responsiveOptions"
+    >
+      <ng-template let-a #item>
+        <p-card class="announcement-card">
+          <!-- <img
+            *ngIf="a.image"
+            [src]="a.image"
+            class="card-image"
+            (click)="openDetails(a)"
+          /> -->
+
+          <p-image
+            [src]="a.image || 'assets/no-image.png'"
+            [preview]="true"
+            [appendTo]="'body'"
+            class="row-image-tax"
+          ></p-image>
+
+          <div class="heading">
+            <div class="card-footer">
+              <p-tag severity="secondary">
+                <i class="pi pi-calendar"></i>
+                {{ a.date | date: "dd.MM.yyyy" }}
+              </p-tag>
+            </div>
+          </div>
+
+          <h2 class="title">{{ a.title?.en }}</h2>
+          <p-divider />
+          <h3 class="subtitle" *ngIf="a.subtitle">{{ a.subtitle?.en }}</h3>
+
+          <p class="description line-clamp">
+            {{ a.description?.en }}
+          </p>
+
+          <p-button
+            type="button"
+            [label]="'TAXPAY.MORE' | translate"
+            icon="pi pi-eye"
+            class="p-button-text p-button-sm"
+            (click)="openDetails(a)"
+          ></p-button>
+        </p-card>
+      </ng-template>
+    </p-carousel>
+
+    <h2 class="section-title">Contact us</h2>
+
+    <div class="contact-wrapper">
+      <!-- MAP -->
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2990.986!2d69.2651742!3d41.2623817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae601fa41043df%3A0xd14b2c3769ec3da9!2sInternational%20Airport%20Terminal%202!5e0!3m2!1sen!2s!4v1707659999999"
+          style="border: 0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <p-card class="contact-card">
+        <h1>Contact form</h1>
+        <p-toast position="bottom-left"></p-toast>
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          class="contact-form"
+        >
+          <!-- NAME -->
+          <p-floatLabel style="width: 100%">
+            <input
+              pInputText
+              id="name"
+              formControlName="name"
+              style="width: 100%"
+            />
+            <label for="name">Name</label>
+          </p-floatLabel>
+
+          <p-message
+            *ngIf="hasError('name')"
+            severity="error"
+            text="Name is required"
+          ></p-message>
+
+          <!-- PHONE -->
+          <p-floatLabel style="width: 100%">
+            <p-inputMask
+              id="phone"
+              mask="+998 99 999 99 99"
+              formControlName="phone"
+              [autoClear]="true"
+              [unmask]="true"
+              [style]="{ width: '100%' }"
+            ></p-inputMask>
+            <label for="phone">Phone</label>
+          </p-floatLabel>
+
+          <p-message
+            *ngIf="hasError('phone')"
+            severity="error"
+            text="Phone number is mandatory"
+          ></p-message>
+
+          <!-- MESSAGE -->
+          <p-floatLabel style="width: 100%">
+            <label for="message">Message</label>
+            <textarea
+              pTextarea
+              rows="3"
+              cols="22"
+              id="message"
+              style="width: 100%"
+              formControlName="message"
+            ></textarea>
+          </p-floatLabel>
+          <p-message
+            *ngIf="hasError('message')"
+            severity="error"
+            text="Message cannot be empty."
+          ></p-message>
+
+          <!-- BUTTON -->
+          <p-button
+            label="Sending"
+            icon="pi pi-send"
+            type="submit"
+            [style]="{ width: '100%' }"
+            [disabled]="contactForm.invalid"
+          ></p-button>
+        </form>
+      </p-card>
+    </div>
+  </div>
+</div>

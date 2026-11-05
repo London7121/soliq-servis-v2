@@ -1,0 +1,119 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- LOGO -->
+    <a href="/en" class="logo">
+      <span class="logo-text">
+        <img src="../../../assets/icons/feature/taxfree-logo.svg" alt="" />
+      </span>
+    </a>
+
+    <!-- DESKTOP MENU -->
+    <div class="menu desktop">
+      <a
+        *ngFor="let item of menuItems"
+        [class.active]="isActive(item)"
+        [class.disabled]="item.disabled"
+        (click)="navigateTo(item)"
+      >
+        {{ item.label }}
+      </a>
+
+      <!-- <button (click)="handleUz()" class="start-btn">UZ</button> -->
+      <p-select
+        class="lang-select"
+        [options]="languages"
+        optionLabel="label"
+        optionValue="code"
+        [(ngModel)]="lang"
+        (onChange)="setLang($event.value)"
+        optionDisabled="disabled"
+        [showClear]="false"
+        [appendTo]="'body'"
+      >
+        <!-- Selected item -->
+        <ng-template let-selected #selectedItem>
+          <div class="flags-boxs">
+            <!-- <img
+              [src]="selected?.flag"
+              style="width: 18px"
+            /> -->
+            <span style="width: 18px" [class]="selected?.flag"></span>
+            <span>{{ selected.label }}</span>
+          </div>
+        </ng-template>
+
+        <!-- Dropdown items -->
+        <ng-template let-lang #item>
+          <div class="flags-boxs">
+            <span style="width: 18px" [class]="lang?.flag"></span>
+            <span>{{ lang.label }}</span>
+          </div>
+        </ng-template>
+      </p-select>
+
+      <!-- Asosiy saytga (soliq-servis.uz) qaytish -->
+      <a routerLink="/" class="home-btn" aria-label="Soliq-servis main page" title="Soliq-servis main page">
+        <i class="pi pi-home" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <!-- MOBILE BUTTON -->
+    <button class="burger" (click)="toggleMenu()">
+      <span class="burger-icon" [class.open]="open">
+        <span class="line line-1"></span>
+        <span class="line line-2"></span>
+        <span class="line line-3"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" *ngIf="open" [class.open]="open">
+    <a
+      *ngFor="let item of menuItems"
+      [class.active]="isActive(item)"
+      [class.disabled]="item.disabled"
+      (click)="navigateTo(item)"
+    >
+      {{ item.label }}
+    </a>
+
+    <!-- <button (click)="handleUz()" class="start-btn">UZ</button> -->
+    <p-select
+      class="lang-select"
+      [options]="languages"
+      optionLabel="label"
+      optionValue="code"
+      [(ngModel)]="lang"
+      (onChange)="setLang($event.value)"
+      optionDisabled="disabled"
+      [showClear]="false"
+      [appendTo]="'body'"
+    >
+      <!-- Selected item -->
+      <ng-template let-selected #selectedItem>
+        <div class="flags-boxs">
+          <!-- <img
+              [src]="selected?.flag"
+              style="width: 18px"
+            /> -->
+          <span style="width: 18px" [class]="selected?.flag"></span>
+          <span>{{ selected.label }}</span>
+        </div>
+      </ng-template>
+
+      <!-- Dropdown items -->
+      <ng-template let-lang #item>
+        <div class="flags-boxs">
+          <span style="width: 18px" [class]="lang?.flag"></span>
+          <span>{{ lang.label }}</span>
+        </div>
+      </ng-template>
+    </p-select>
+
+    <a routerLink="/" class="home-btn home-btn--wide" aria-label="Soliq-servis main page">
+      <i class="pi pi-home" aria-hidden="true"></i>
+      <span>Soliq-servis main page</span>
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,117 @@
+<div class="vacancy-container">
+  <p-toast></p-toast>
+
+  <p-button
+    label="Qo'shish"
+    icon="pi pi-plus"
+    (onClick)="openCreate()"
+  ></p-button>
+
+  <p-table
+    [value]="vacancies"
+    [paginator]="true"
+    [rows]="10"
+    class="custom-table"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-v>
+      <tr>
+        <td>{{ v.title }}</td>
+        <td>{{ v.description }}</td>
+        <td>
+          <p-tag
+            [value]="v.is_public ? 'Faol' : 'Nofaol'"
+            [severity]="v.is_public ? 'success' : 'danger'"
+          ></p-tag>
+        </td>
+        <td class="dubl-btn">
+          <p-button
+            [icon]="v.is_public ? 'pi pi-check-circle' : 'pi pi-times-circle'"
+            class="p-button-rounded p-button-text"
+            [ngClass]="v.is_public ? 'active-btn' : 'inactive-btn'"
+            [severity]="v.is_public ? 'success' : 'danger'"
+            (click)="toggleStatus(v)"
+            [pTooltip]="v.is_public ? 'Faolsizlantirish' : 'Faollashtirish'"
+          ></p-button>
+
+          <p-button
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-text edit-btn"
+            (click)="openEdit(v)"
+            pTooltip="Tahrirlash"
+          ></p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog
+    [(visible)]="displayDialog"
+    [modal]="true"
+    [closable]="true"
+    [style]="{ width: '550px', maxWidth: '650px', borderRadius: '12px' }"
+    [baseZIndex]="10000"
+    class="modern-dialog"
+  >
+    <div class="dialog-body">
+      <!-- Title -->
+      <div class="p-field">
+        <label class="custom-label">Sarlavha</label>
+        <input
+          pInputText
+          [(ngModel)]="form.title"
+          placeholder="Enter vacancy title"
+          class="custom-input"
+        />
+      </div>
+
+      <!-- Description -->
+      <div class="p-field">
+        <label class="custom-label">Ma'lumot</label>
+        <textarea
+          pInputTextarea
+          [(ngModel)]="form.description"
+          rows="5"
+          placeholder="Enter vacancy description"
+          class="custom-textarea"
+        ></textarea>
+      </div>
+
+      <!-- Info JSON Textarea -->
+      <div class="p-field">
+        <label class="custom-label">Info (JSON)</label>
+        <textarea
+          pInputTextarea
+          [(ngModel)]="infoText"
+          rows="20"
+          placeholder="Ma'lumotni JSON obyekti sifatida kiriting, masalan. {'key': 'value'}"
+          class="custom-textarea"
+        ></textarea>
+        <small *ngIf="infoUploadError" class="error-text">{{
+          infoUploadError
+        }}</small>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button
+        label="Bekor qilish"
+        class="p-button-text p-button-danger"
+        (onClick)="displayDialog = false"
+      ></p-button>
+      <p-button
+        label="Saqlash"
+        class="p-button-text p-button-success"
+        (onClick)="save()"
+      ></p-button>
+    </ng-template>
+  </p-dialog>
+</div>

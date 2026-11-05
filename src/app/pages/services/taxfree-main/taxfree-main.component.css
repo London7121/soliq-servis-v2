@@ -1,0 +1,225 @@
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px 0;
+  background-color: transparent !important;
+}
+
+.page-taxfree {
+  padding: 10px 20px;
+  min-height: 100vh;
+}
+
+.section-title {
+  text-align: center;
+  margin: 60px 0 30px;
+  font-size: 26px;
+  font-weight: 700;
+}
+sfdgf
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #dbeafe, #eef4ff);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+}
+
+.service-card i {
+  font-size: 26px;
+  color: #2563eb;
+}
+
+:host ::ng-deep .p-carousel-item {
+  display: flex;
+  justify-content: center;
+}
+
+:host ::ng-deep .p-carousel-item > * {
+  width: 100%;
+}
+
+:host ::ng-deep .p-carousel-indicator-button {
+  width: 36px;
+  height: 5px;
+  border-radius: 6px;
+}
+
+:host ::ng-deep .p-carousel-indicator-button.p-highlight {
+  background: linear-gradient(90deg, #4f8cff, #1e40af);
+}
+
+.carousel-card-wrapper {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.announcement-card {
+  width: 100%;
+  height: 95%;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  background: #ffffff;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  margin: 0 10px;
+  padding: 10px 0;
+}
+
+.card-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 5px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 6px;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 6px 14px;
+  min-height: 48px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 14px;
+  min-height: 22px;
+}
+
+.description {
+  font-size: 14px;
+  margin: 6px 14px;
+  color: #444;
+  flex-grow: 1;
+}
+
+.line-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn-box {
+  margin-top: auto;
+  padding: 12px 14px 16px;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.event-card {
+  background: #fff;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.event-card .type {
+  color: #3b82f6;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1.3fr 0.5fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.map-box {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.map-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact-card h1 {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.submit-btn {
+  margin-top: 10px;
+}
+
+.row-image-tax img {
+  object-fit: cover !important;
+  border-radius: 12px;
+}
+
+@media (max-width: 992px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .map-box {
+    min-height: 300px;
+  }
+}
+
+p-message {
+  margin-top: -6px;
+}
+.contact-card {
+  padding: 1rem;
+  border-radius: 16px;
+}
+
+.contact-form p-floatLabel,
+.contact-form p-floatLabel input,
+.contact-form p-floatLabel p-inputMask,
+.contact-form p-floatLabel textarea {
+  width: 100%;
+}
+
+.contact-form p-message {
+  display: block;
+  margin-top: -30px;
+}

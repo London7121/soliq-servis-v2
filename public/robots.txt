@@ -1,0 +1,9 @@
+# soliq-servis.uz
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /worker/
+Disallow: /taxfree/qr/
+
+Sitemap: https://soliq-servis.uz/sitemap.xml

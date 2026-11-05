@@ -1,0 +1,175 @@
+@if (data) {
+  <div class="at">
+    <header class="at-head">
+      <div>
+        <h2>{{ 'TARIFFS.TITLE' | translate }}</h2>
+        <p>{{ 'TARIFFS.SUBTITLE' | translate }}</p>
+      </div>
+
+      <div class="at-region" role="group" [attr.aria-label]="'TARIFFS.REGION' | translate">
+        <span class="at-region__thumb" [class.is-right]="region === 'regions'" aria-hidden="true"></span>
+        <button type="button" [class.is-active]="region === 'tashkent'" [attr.aria-pressed]="region === 'tashkent'" (click)="region = 'tashkent'">
+          {{ 'TARIFFS.TASHKENT' | translate }}
+        </button>
+        <button type="button" [class.is-active]="region === 'regions'" [attr.aria-pressed]="region === 'regions'" (click)="region = 'regions'">
+          {{ 'TARIFFS.REGIONS' | translate }}
+        </button>
+      </div>
+    </header>
+
+    <!-- Tarif kartochkalari -->
+    <div class="at-tiers">
+      @for (tier of data.tiers; track tier.key) {
+        <button
+          type="button"
+          class="at-tier"
+          [class.is-selected]="selectedKey === tier.key"
+          [class.is-recommended]="tier.key === recommendedKey"
+          [attr.aria-pressed]="selectedKey === tier.key"
+          (click)="selectTier(tier.key)"
+        >
+          @if (tier.key === recommendedKey) {
+            <span class="at-tier__badge">{{ 'TARIFFS.RECOMMENDED' | translate }}</span>
+          }
+          <span class="at-tier__name">{{ t(tier.name) }}</span>
+          @if (tier.price[region] !== null) {
+            <span class="at-tier__price">
+              {{ formatPrice(tier.price[region]!) }} <small>{{ 'TARIFFS.SUM' | translate }}</small>
+            </span>
+            <span class="at-tier__period">{{ 'TARIFFS.PER_MONTH' | translate }}</span>
+          } @else {
+            <span class="at-tier__price at-tier__price--deal">{{ 'TARIFFS.NEGOTIABLE' | translate }}</span>
+          }
+          <span class="at-tier__count">
+            <b>{{ includedCount(tier.key) }}</b> {{ 'TARIFFS.SERVICES_INCLUDED' | translate }}
+          </span>
+        </button>
+      }
+    </div>
+
+    <!-- Taqqoslash -->
+    <section class="at-compare">
+      <div class="at-compare__head">
+        <h3>{{ 'TARIFFS.COMPARE' | translate }}</h3>
+        <label class="at-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" /></svg>
+          <input type="search" [value]="query" (input)="onSearch($event)" [placeholder]="'TARIFFS.SEARCH' | translate" />
+        </label>
+      </div>
+
+      <!-- Kompyuter: to'liq jadval -->
+      <div class="at-table-wrap">
+        <table class="at-table">
+          <thead>
+            <tr>
+              <th class="col-no">№</th>
+              <th class="col-name">{{ 'TARIFFS.SERVICE' | translate }}</th>
+              @for (tier of data.tiers; track tier.key) {
+                <th class="col-tier" [class.is-selected]="selectedKey === tier.key">
+                  <button type="button" (click)="selectTier(tier.key)">{{ t(tier.name) }}</button>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of filteredServices; track s) {
+              <tr>
+                <td class="col-no">{{ serviceNo(s) }}</td>
+                <td class="col-name">{{ t(s.name) }}</td>
+                @for (tier of data.tiers; track tier.key) {
+                  <td class="col-tier" [class.is-selected]="selectedKey === tier.key">
+                    @let c = coverage(s, tier.key);
+                    @if (isText(c)) {
+                      <span class="at-qty">{{ t(c) }}</span>
+                    } @else if (c) {
+                      <span class="at-yes" [attr.aria-label]="'TARIFFS.INCLUDED' | translate">✓</span>
+                    } @else {
+                      <span class="at-no" [attr.aria-label]="'TARIFFS.NOT_INCLUDED' | translate">—</span>
+                    }
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td class="at-empty" [attr.colspan]="data.tiers.length + 2">{{ 'TARIFFS.NOT_FOUND' | translate }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Telefon/planshet: tanlangan tarif bo'yicha ro'yxat -->
+      <div class="at-mobile">
+        <div class="at-chips" role="group">
+          @for (tier of data.tiers; track tier.key) {
+            <button type="button" [class.is-active]="selectedKey === tier.key" (click)="selectTier(tier.key)">
+              {{ t(tier.name) }}
+            </button>
+          }
+        </div>
+
+        @if (selectedTier; as tier) {
+          <p class="at-mobile__summary">
+            <b>{{ t(tier.name) }}</b> ·
+            @if (tier.price[region] !== null) {
+              {{ formatPrice(tier.price[region]!) }} {{ 'TARIFFS.SUM' | translate }} {{ 'TARIFFS.PER_MONTH' | translate }}
+            } @else {
+              {{ 'TARIFFS.NEGOTIABLE' | translate }}
+            }
+          </p>
+        }
+
+        <ul class="at-list">
+          @for (s of includedInSelected; track s) {
+            <li>
+              <span class="at-yes" aria-hidden="true">✓</span>
+              <span class="at-list__name">{{ t(s.name) }}</span>
+              @let c = coverage(s, selectedKey);
+              @if (isText(c)) {
+                <span class="at-qty">{{ t(c) }}</span>
+              }
+            </li>
+          } @empty {
+            <li class="at-empty">{{ 'TARIFFS.NOT_FOUND' | translate }}</li>
+          }
+        </ul>
+
+        @if (excludedFromSelected.length) {
+          <details class="at-excluded">
+            <summary>{{ 'TARIFFS.NOT_IN_TIER' | translate }} ({{ excludedFromSelected.length }})</summary>
+            <ul class="at-list at-list--muted">
+              @for (s of excludedFromSelected; track s) {
+                <li>
+                  <span class="at-no" aria-hidden="true">—</span>
+                  <span class="at-list__name">{{ t(s.name) }}</span>
+                </li>
+              }
+            </ul>
+          </details>
+        }
+      </div>
+    </section>
+
+    <!-- Kelishuv asosida + bog'lanish -->
+    <div class="at-bottom">
+      <section class="at-deal">
+        <h3>{{ 'TARIFFS.BY_AGREEMENT' | translate }}</h3>
+        <ul>
+          @for (n of data.negotiable; track n) {
+            <li>{{ t(n.name) }}</li>
+          }
+        </ul>
+      </section>
+
+      <section class="at-cta">
+        <h3>{{ 'TARIFFS.CTA_TITLE' | translate }}</h3>
+        <p>{{ 'TARIFFS.CTA_TEXT' | translate }}</p>
+        <div class="at-cta__actions">
+          <a class="at-btn at-btn--primary" href="tel:+998550509000">+998 55 050 90 00</a>
+        </div>
+      </section>
+    </div>
+
+    <p class="at-source">{{ 'TARIFFS.SOURCE' | translate }}</p>
+  </div>
+}

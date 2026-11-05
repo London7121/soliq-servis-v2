@@ -1,0 +1,59 @@
+<section class="hq-section">
+  <h2 class="hq-title">{{ "HQ.TITLE" | translate }}</h2>
+
+  <div class="hq-grid">
+    <div class="hq-card" *ngFor="let person of people">
+      <div class="hq-image">
+        <img [src]="person.img" />
+      </div>
+
+      <div class="hq-content">
+        <h3>{{ "HQ." + person.key + ".NAME" | translate }}</h3>
+        <p>{{ "HQ." + person.key + ".ROLE" | translate }}</p>
+
+        <p-button
+          type="button"
+          class="p-button-sm p-button-outlined"
+          (click)="openModal(person)"
+        >
+          {{ "COMMON.DETAILS" | translate }}
+        </p-button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PrimeNG Dialog -->
+<p-dialog
+  [(visible)]="modalOpen"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '900px' }"
+  [breakpoints]="{ '960px': '90vw' }"
+  [baseZIndex]="10000"
+  appendTo="body"
+  header="{{
+    activePerson ? ('HQ.' + activePerson.key + '.NAME' | translate) : ''
+  }}"
+>
+  <div class="hq-dialog" *ngIf="activePerson">
+    <div class="hq-dialog-image">
+      <img [src]="activePerson.img" />
+    </div>
+
+    <div class="hq-dialog-info">
+      <h4>{{ "HQ." + activePerson.key + ".ROLE" | translate }}</h4>
+
+      <div class="hq-dialog-row">
+        <i class="pi pi-phone"></i>
+        <span>{{ "HQ." + activePerson.key + ".PHONE" | translate }}</span>
+      </div>
+
+      <div class="hq-dialog-row">
+        <i class="pi pi-map-marker"></i>
+        <span>{{ "HQ." + activePerson.key + ".ADDRESS" | translate }}</span>
+      </div>
+    </div>
+  </div>
+</p-dialog>

@@ -1,0 +1,1099 @@
+/* =========================================================
+   FILE MANAGER PAGE
+========================================================= */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.page {
+  width: 100%;
+  min-height: 100%;
+
+  box-sizing: border-box;
+
+  padding: 0;
+
+  background: transparent;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+  width: 100%;
+
+  margin-bottom: 24px;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.header-icon {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-size: 19px;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 24px;
+  line-height: 1.3;
+
+  font-weight: 700;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   UPLOAD CARD
+========================================================= */
+
+.upload-card {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 24px;
+
+  margin-bottom: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-bottom: 20px;
+
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.card-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.card-header p {
+  margin: 4px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+.upload-limit {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 7px 11px;
+
+  border-radius: 7px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.upload-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.field {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.field > label:first-child {
+  color: #374151;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.field-hint {
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.title-input {
+  width: 100%;
+
+  height: 44px;
+
+  box-sizing: border-box;
+
+  padding: 0 13px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #111827;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.title-input::placeholder {
+  color: #9ca3af;
+}
+
+.title-input:focus {
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+/* =========================================================
+   FILE DROP
+========================================================= */
+
+.file-drop {
+  width: 100%;
+  min-height: 190px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  border: 1.5px dashed #cbd5e1;
+
+  border-radius: 10px;
+
+  background: #f8fafc;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.file-drop:hover {
+  border-color: #60a5fa;
+
+  background: #f8fbff;
+}
+
+.file-drop input[type="file"] {
+  display: none;
+}
+
+/* =========================================================
+   FILE UI
+========================================================= */
+
+.file-ui {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.upload-icon {
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-size: 22px;
+}
+
+.file-title {
+  color: #1f2937;
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+.file-subtitle {
+  margin-top: 5px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+.file-types {
+  margin-top: 9px;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   SELECTED FILE
+========================================================= */
+
+.selected-file {
+  width: min(560px, 100%);
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #bfdbfe;
+
+  border-radius: 9px;
+
+  background: #eff6ff;
+
+  text-align: left;
+}
+
+.selected-file-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  font-size: 20px;
+}
+
+.selected-file-info {
+  min-width: 0;
+
+  flex: 1;
+}
+
+.selected-file-name {
+  color: #1e3a8a;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.selected-file-meta {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.selected-check {
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   UPLOAD BUTTON
+========================================================= */
+
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.upload-btn {
+  min-width: 160px;
+  height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 18px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.upload-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+}
+
+.upload-btn:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+/* =========================================================
+   TABLE SECTION
+========================================================= */
+
+.files-section {
+  width: 100%;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 14px;
+}
+
+.table-title {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.table-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #f3f4f6;
+
+  color: #4b5563;
+
+  font-size: 16px;
+}
+
+.table-title h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 16px;
+
+  font-weight: 650;
+}
+
+.table-title p {
+  margin: 3px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+.table-hint {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  border-radius: 7px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+
+  color: #64748b;
+
+  font-size: 11px;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+table {
+  width: 100%;
+
+  min-width: 850px;
+
+  border-collapse: collapse;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   THEAD
+========================================================= */
+
+thead th {
+  height: 44px;
+
+  padding: 0 14px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  color: #64748b;
+
+  text-align: left;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.type-column {
+  width: 70px;
+}
+
+.date-column {
+  width: 150px;
+}
+
+.action-column {
+  width: 55px;
+}
+
+/* =========================================================
+   TBODY
+========================================================= */
+
+tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+td {
+  padding: 12px 14px;
+
+  vertical-align: middle;
+
+  color: #374151;
+}
+
+/* =========================================================
+   FILE TYPE
+========================================================= */
+
+.td-icon {
+  width: 70px;
+}
+
+.file-badge {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: #f1f5f9;
+
+  font-size: 17px;
+}
+
+/* =========================================================
+   NAME
+========================================================= */
+
+.file-name-cell {
+  max-width: 230px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.td-name {
+  display: block;
+
+  color: #1f2937;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.file-type {
+  color: #9ca3af;
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   URL
+========================================================= */
+
+.td-url {
+  max-width: 460px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.url-text {
+  min-width: 0;
+
+  flex: 1;
+
+  color: #64748b;
+
+  font-size: 11px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.copy-btn {
+  height: 30px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 0 9px;
+
+  border: 1px solid #dbeafe;
+
+  border-radius: 6px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: #2563eb;
+
+  border-color: #2563eb;
+
+  color: #ffffff;
+}
+
+.copy-btn.copied {
+  background: #f0fdf4;
+
+  border-color: #bbf7d0;
+
+  color: #16a34a;
+}
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.td-date {
+  color: #4b5563;
+
+  font-size: 11px;
+
+  white-space: nowrap;
+}
+
+.td-date span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #9ca3af;
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+.td-action {
+  text-align: right;
+}
+
+.delete-btn {
+  width: 32px;
+  height: 32px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #fee2e2;
+
+  border-radius: 7px;
+
+  background: #fff7f7;
+
+  color: #ef4444;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+
+  border-color: #fecaca;
+
+  color: #dc2626;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 55px 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+}
+
+.empty-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #f3f4f6;
+
+  color: #9ca3af;
+
+  font-size: 24px;
+}
+
+.empty-state h2 {
+  margin: 14px 0 5px;
+
+  color: #374151;
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+.empty-state p {
+  margin: 0;
+
+  color: #9ca3af;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+html[data-theme="dark"] .page-header h1,
+html[data-theme="dark"] .card-header h2,
+html[data-theme="dark"] .table-title h2,
+html[data-theme="dark"] .file-title,
+html[data-theme="dark"] .td-name {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .page-header p,
+html[data-theme="dark"] .card-header p {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .upload-card,
+html[data-theme="dark"] .table-wrapper,
+html[data-theme="dark"] .empty-state {
+  background: #111827;
+
+  border-color: #1f2937;
+}
+
+html[data-theme="dark"] .card-header {
+  border-color: #1f2937;
+}
+
+html[data-theme="dark"] .title-input {
+  background: #020617;
+
+  border-color: #374151;
+
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .file-drop {
+  background: #0f172a;
+
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .file-drop:hover {
+  background: #111c31;
+
+  border-color: #3b82f6;
+}
+
+html[data-theme="dark"] .file-subtitle,
+html[data-theme="dark"] .file-types {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .upload-limit,
+html[data-theme="dark"] .table-hint {
+  background: #020617;
+
+  border-color: #1f2937;
+
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] thead th {
+  background: #0f172a;
+
+  border-color: #1f2937;
+
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] tbody tr {
+  border-color: #1f2937;
+}
+
+html[data-theme="dark"] tbody tr:hover {
+  background: #0f172a;
+}
+
+html[data-theme="dark"] td {
+  color: #d1d5db;
+}
+
+html[data-theme="dark"] .table-icon,
+html[data-theme="dark"] .file-badge {
+  background: #1f2937;
+
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .url-text {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .selected-file {
+  background: #172554;
+
+  border-color: #1e40af;
+}
+
+html[data-theme="dark"] .selected-file-icon {
+  background: #1e293b;
+}
+
+html[data-theme="dark"] .selected-file-name {
+  color: #bfdbfe;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .upload-card {
+    padding: 20px;
+  }
+
+  .card-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .table-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .page-header {
+    margin-bottom: 18px;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+  }
+
+  .upload-card {
+    padding: 16px;
+
+    border-radius: 10px;
+  }
+
+  .card-header {
+    padding-bottom: 16px;
+
+    margin-bottom: 16px;
+  }
+
+  .upload-limit {
+    width: fit-content;
+  }
+
+  .file-drop {
+    min-height: 170px;
+
+    padding: 20px 14px;
+  }
+
+  .upload-actions {
+    width: 100%;
+  }
+
+  .upload-btn {
+    width: 100%;
+  }
+
+  .selected-file {
+    padding: 10px;
+  }
+
+  .table-header {
+    gap: 10px;
+  }
+
+  .table-hint {
+    font-size: 10px;
+  }
+
+  .table-wrapper {
+    border-radius: 9px;
+  }
+
+  .empty-state {
+    padding: 40px 16px;
+  }
+}

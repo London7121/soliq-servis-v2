@@ -1,0 +1,31 @@
+<div class="qr-page">
+  <div class="qr-card">
+    <!-- QR -->
+    <div class="qr-image">
+      <a href="https://soliqservis.taplink.ws/?from=qr" target="_blank">
+        <img
+          src="https://cdn.soliqservis.uz/service/qr-code/abfbbfaf-f109-4288-af1a-3ffa8dd429dd.png"
+          alt="QR code"
+        />
+        <p-tag [icon]="'pi pi-arrow-up'" class="qr-tag" severity="secondary">{{
+          "QR_PAGE.CLICK" | translate
+        }}</p-tag>
+      </a>
+    </div>
+
+    <!-- Description -->
+    <div class="qr-info">
+      <h2>{{ "QR_PAGE.TITLE" | translate }}</h2>
+
+      <p>
+        {{ "QR_PAGE.DESCRIPTION" | translate }}
+      </p>
+
+      <ul>
+        <li>✔ {{ "QR_PAGE.FEATURES.FAST_INFO" | translate }}</li>
+        <li>✔ {{ "QR_PAGE.FEATURES.OFFICIAL" | translate }}</li>
+        <li>✔ {{ "QR_PAGE.FEATURES.SECURE" | translate }}</li>
+      </ul>
+    </div>
+  </div>
+</div>

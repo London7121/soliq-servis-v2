@@ -1,0 +1,57 @@
+<div class="vr-page">
+
+  <!-- HEADER -->
+  <!-- <div class="vr-header">
+    <h1>VR-Kassa modullari</h1>
+    <p>Virtual kassa uchun zarur bo‘lgan modullarni yuklab olish</p>
+  </div> -->
+
+  <!-- MAIN ACTION -->
+  <div class="vr-action">
+    <p-button icon="pi pi-download" iconPos="right" label="Modullarni yuklab olish" size="large" (onClick)="openDialog()">
+    </p-button>
+  </div>
+
+  <!-- DIALOG -->
+  <p-dialog
+     header="VR-Kassa modullari"
+     [(visible)]="dialogVisible"
+     [modal]="true"
+     [dismissableMask]="true"
+     [draggable]="false"
+     [resizable]="false"
+     [appendTo]="'body'"
+     [style]="{ width: '720px', maxWidth: '95vw' }"
+     styleClass="instant-dialog"
+    >
+
+    <p-table [value]="modules" responsiveLayout="scroll" class="vr-table">
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Modul nomi</th>
+          <th>Versiya</th>
+          <th></th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-module>
+        <tr>
+          <td>
+            <strong>{{ module.name }}</strong>
+          </td>
+          <td>
+            <span class="version">{{ module.version }}</span>
+          </td>
+          <td class="text-right">
+            <p-button label="Yuklab olish" icon="pi pi-cloud-download" size="small" (onClick)="download(module)">
+            </p-button>
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+
+  </p-dialog>
+
+</div>

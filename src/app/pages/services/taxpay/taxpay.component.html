@@ -1,0 +1,228 @@
+<main class="taxpay-page">
+
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          {{ 'TAXPAY.TITLE' | translate }}
+        </h1>
+        <p class="hero__subtitle">
+          {{ 'TAXPAY.SUBTITLE' | translate }}
+        </p>
+        <p class="hero__text">
+          {{ 'TAXPAY.P2' | translate }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs-section">
+    <div class="container programs-grid">
+
+      <article class="program-card" *ngFor="let p of programs">
+
+        <h2 class="program-title">
+          {{ p.title | translate }}
+        </h2>
+
+        <p class="program-desc">
+          {{ p.desc | translate }}
+        </p>
+
+        <!-- Video -->
+        <div class="program-video" *ngIf="p.videoId">
+          <video class="program-video__file" controls playsinline preload="metadata" [src]="p.videoId | safeUrl"
+            [title]="p.title | translate"></video>
+        </div>
+
+        <!-- Docs -->
+        <div class="program-docs">
+          <h3>{{ 'TAXPAY.PROGRAMS.DOCS_TITLE' | translate }}</h3>
+          <ul>
+            <li *ngFor="let d of p.docs">
+              - <a [href]="d.url" target="_blank">
+                {{ d.label | translate }}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="esf-section solar-info-section">
+      <div class="solar-grid">
+
+        <!-- Chap taraf -->
+        <div class="solar-col-left">
+          <h2 class="solar-title">
+            {{ solarTitle | translate }}
+          </h2>
+
+          <ul class="solar-facts">
+            <li *ngFor="let item of solarFacts">
+              <span class="fact-icon" *ngIf="item.icon">
+                <img [src]="item.icon" alt="">
+              </span>
+              <p class="fact-text">
+                {{ item.text | translate }}
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- O‘ng taraf -->
+        <div class="solar-col-right">
+          <div class="solar-video-wrapper">
+            <video class="solar-video" controls preload="metadata">
+              <source [src]="videoUrl" type="video/mp4" />
+              {{ 'TAXPAY.VIDEO_NOT_SUPPORTED' | translate }}
+            </video>
+
+            <a class="solar-more-btn" [href]="solarMoreLink" target="_blank" rel="noopener">
+              {{ 'TAXPAY.MORE' | translate }}
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <section class="cashback-info container">
+
+    <article class="cashback-card" *ngFor="let card of cashbackCards">
+
+      <h2 class="cashback-title">
+        {{ card.title | translate }}
+      </h2>
+
+      <div *ngFor="let item of card.items" class="cashback-entry">
+        <p class="cashback-text">
+          <span class="percent" [class.accent]="item.percent === '12%'">
+            {{ item.percent }}
+          </span>
+          <span [innerHTML]="item.text | translate"></span>
+        </p>
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- <section class="section section--bordered">
+    <div class="container contact-layout">
+
+      <div class="contact-layout__map">
+        <div class="map-card">
+          <div class="map-card__body">
+            <iframe title="TaxPay Map" src="https://www.google.com/maps?q=Tashkent&hl=ru&z=10&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-layout__form">
+        <section class="form-card">
+          <h2 class="form-card__title">
+            {{ 'TAXPAY.FORM.TITLE' | translate }}
+          </h2>
+
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form-grid">
+            <label class="field" [class.field--error]="isInvalid('fullName')">
+              <span class="field__label">
+                {{ 'TAXPAY.FORM.FULL_NAME.LABEL' | translate }}
+              </span>
+              <input type="text" class="field__control" formControlName="fullName"
+                [attr.placeholder]="('TAXPAY.FORM.FULL_NAME.PH' | translate)"
+                [class.field__control--invalid]="isInvalid('fullName')" />
+              <small *ngIf="isInvalid('fullName')" class="field__error">
+                {{ error('fullName') }}
+              </small>
+            </label>
+
+            <label class="field" [class.field--error]="isInvalid('companyName')">
+              <span class="field__label">
+                {{ 'TAXPAY.FORM.COMPANY_NAME.LABEL' | translate }}
+              </span>
+              <input type="text" class="field__control" formControlName="companyName"
+                [attr.placeholder]="('TAXPAY.FORM.COMPANY_NAME.PH' | translate)"
+                [class.field__control--invalid]="isInvalid('companyName')" />
+              <small *ngIf="isInvalid('companyName')" class="field__error">
+                {{ error('companyName') }}
+              </small>
+            </label>
+
+            <label class="field" [class.field--error]="isInvalid('address')">
+              <span class="field__label">
+                {{ 'TAXPAY.FORM.ADDRESS.LABEL' | translate }}
+              </span>
+              <input type="text" class="field__control" formControlName="address"
+                [attr.placeholder]="('TAXPAY.FORM.ADDRESS.PH' | translate)"
+                [class.field__control--invalid]="isInvalid('address')" />
+              <small *ngIf="isInvalid('address')" class="field__error">
+                {{ error('address') }}
+              </small>
+            </label>
+
+            <label class="field" [class.field--error]="isInvalid('phone')">
+              <span class="field__label">
+                {{ 'TAXPAY.FORM.PHONE.LABEL' | translate }}
+              </span>
+              <input type="tel" class="field__control" formControlName="phone"
+                [attr.placeholder]="('TAXPAY.FORM.PHONE.PH' | translate)"
+                [class.field__control--invalid]="isInvalid('phone')" />
+              <small *ngIf="isInvalid('phone')" class="field__error">
+                {{ error('phone') }}
+              </small>
+            </label>
+
+            <label class="field" [class.field--error]="isInvalid('email')">
+              <span class="field__label">
+                {{ 'TAXPAY.FORM.EMAIL.LABEL' | translate }}
+              </span>
+              <input type="email" class="field__control" formControlName="email"
+                [attr.placeholder]="('TAXPAY.FORM.EMAIL.PH' | translate)"
+                [class.field__control--invalid]="isInvalid('email')" />
+              <small *ngIf="isInvalid('email')" class="field__error">
+                {{ error('email') }}
+              </small>
+            </label>
+
+            <label class="field field--full" [class.field--error]="isInvalid('purpose')">
+              <span class="field__label">
+                {{ 'TAXPAY.FORM.PURPOSE.LABEL' | translate }}
+              </span>
+              <textarea rows="3" class="field__control field__control--textarea" formControlName="purpose"
+                [attr.placeholder]="('TAXPAY.FORM.PURPOSE.PH' | translate)"
+                [class.field__control--invalid]="isInvalid('purpose')">
+              </textarea>
+              <small *ngIf="isInvalid('purpose')" class="field__error">
+                {{ error('purpose') }}
+              </small>
+            </label>
+
+            <div class="form-actions field--full">
+              <button type="button" class="btn btn--ghost" (click)="fillSample()">
+                {{ 'TAXPAY.FORM.SAMPLE_BTN' | translate }}
+              </button>
+              <button type="submit" class="btn" [disabled]="form.invalid">
+                {{ 'TAXPAY.FORM.SUBMIT' | translate }}
+              </button>
+
+              <span *ngIf="submitted" class="form-success">
+                {{ 'TAXPAY.FORM.SUCCESS' | translate }}
+              </span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section> -->
+
+</main>

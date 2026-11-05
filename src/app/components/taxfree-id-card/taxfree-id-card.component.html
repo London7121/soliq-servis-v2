@@ -1,0 +1,151 @@
+<div class="tf-page">
+  <div class="tf-layout">
+    <!-- Holat -->
+    <div class="tf-status">
+      <span class="tf-status__dot" aria-hidden="true"><span>✓</span></span>
+      <div class="tf-status__text">
+        <strong>Сотрудник подтверждён</strong>
+        <span>Удостоверение действительно</span>
+      </div>
+    </div>
+
+    <!-- Aylanadigan guvohnoma -->
+    <div class="tf-stage">
+      <div
+        class="tf-flip"
+        [class.is-flipped]="flipped"
+        role="button"
+        tabindex="0"
+        [attr.aria-label]="flipped ? 'Показать лицевую сторону' : 'Показать оборотную сторону'"
+        (click)="toggle()"
+        (keydown.enter)="toggle()"
+        (keydown.space)="toggle(); $event.preventDefault()"
+      >
+        <div class="tf-flip__inner">
+          <div class="tf-face tf-face--front" [attr.aria-hidden]="flipped">
+            <div class="tf-card-wrap">
+              <section class="tf-card" aria-label="Лицевая сторона удостоверения">
+                <img class="bg" [src]="assets + 'front-bg.jpg'" alt="" />
+                <img class="logo" [src]="assets + 'taxfree-logo.svg'" alt="Tax Free Uzbekistan" />
+                <p class="t org-front">AO «Налог-сервис»</p>
+
+                <div class="photo">
+                  <img class="photo__img" [src]="worker.photoUrl" [alt]="worker.fullName" />
+                  <span class="photo__frame"><img [src]="assets + 'photo-frame.png'" alt="" /></span>
+                </div>
+
+                <p #fitText class="t name" data-size="20">{{ worker.fullName }}</p>
+                <img class="line line-220" [src]="assets + 'line-220.svg'" alt="" />
+                <p #fitText class="t position" data-size="18">{{ worker.position }}</p>
+                <img class="line line-166" [src]="assets + 'line-166.svg'" alt="" />
+                <img class="pin" [src]="assets + 'icon-pin.svg'" alt="" />
+                <p class="t post">{{ worker.post }}</p>
+                <img class="line line-218" [src]="assets + 'line-218.svg'" alt="" />
+                <p class="t serial">{{ worker.id }}</p>
+              </section>
+            </div>
+          </div>
+          <div class="tf-face tf-face--back" [attr.aria-hidden]="!flipped">
+            <div class="tf-card-wrap">
+              <section class="tf-card" aria-label="Оборотная сторона удостоверения">
+                <img class="bg bg--back" [src]="assets + 'back-bg.jpg'" alt="" />
+                <p class="t org-back">AO «Налог-сервис»</p>
+                <p class="t powers-title">Полномочия сотрудника</p>
+                <img class="line powers-line" [src]="assets + 'line-166.svg'" alt="" />
+
+                <span class="badge badge--1"><img [src]="assets + 'icon-consult.png'" alt="" /></span>
+                <span class="badge badge--2"><img [src]="assets + 'icon-docs.png'" alt="" /></span>
+                <span class="badge badge--3"><img [src]="assets + 'icon-refund.png'" alt="" /></span>
+
+                <p class="t power power--1">Консультирование по вопросам Tax Free</p>
+                <img class="line sep sep--1" [src]="assets + 'line-118.svg'" alt="" />
+                <p class="t power power--2">Проверка документов</p>
+                <img class="line sep sep--2" [src]="assets + 'line-118.svg'" alt="" />
+                <p class="t power power--3">Оформление возврата Tax Free</p>
+
+                <p class="t found-title">В случае обнаружения:</p>
+                <img class="line found-line" [src]="assets + 'line-60.svg'" alt="" />
+
+                <img class="contact-icon contact-icon--1" [src]="assets + 'icon-phone.svg'" alt="" />
+                <a class="t contact contact--1" href="tel:+998712023212">+998 71 202 32 12</a>
+                <img class="contact-icon contact-icon--2" [src]="assets + 'icon-location.svg'" alt="" />
+                <p class="t contact contact--2">Адрес: г. Ташкент, ул. Мукими, 166</p>
+                <img class="contact-icon contact-icon--3" [src]="assets + 'icon-web.svg'" alt="" />
+                <a class="t contact contact--3" href="https://soliq-servis.uz">soliq-servis.uz</a>
+
+                <div class="contacts-box">
+                  <div class="contacts-box__qr">
+                    @if (qrDataUrl) {
+                      <img [src]="qrDataUrl" [alt]="'QR ' + worker.id" />
+                    }
+                    <span class="qr-logo"><img [src]="assets + 'logo-ss.svg'" alt="" /></span>
+                  </div>
+                  <p class="contacts-box__caption">Проверка сотрудника</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <span class="tf-sheen" aria-hidden="true"></span>
+      </div>
+
+      <div class="tf-switch" role="group" aria-label="Сторона удостоверения">
+        <span class="tf-switch__thumb" [class.is-right]="flipped" aria-hidden="true"></span>
+        <button type="button" [class.is-active]="!flipped" [attr.aria-pressed]="!flipped" (click)="flipped = false">
+          Лицевая сторона
+        </button>
+        <button type="button" [class.is-active]="flipped" [attr.aria-pressed]="flipped" (click)="flipped = true">
+          Оборотная сторона
+        </button>
+      </div>
+      <p class="tf-hint">Нажмите на удостоверение, чтобы перевернуть</p>
+    </div>
+
+    <!-- Ma'lumot paneli -->
+    <aside class="tf-info">
+      <div class="tf-person">
+        <img class="tf-person__photo" [src]="worker.photoUrl" [alt]="worker.fullName" />
+        <div>
+          <h1 class="tf-person__name">{{ worker.fullName }}</h1>
+          <p class="tf-person__role">{{ worker.position }}</p>
+        </div>
+      </div>
+
+      <dl class="tf-details">
+        <div>
+          <dt>Номер удостоверения</dt>
+          <dd class="tf-details__id">{{ worker.id }}</dd>
+        </div>
+        <div>
+          <dt>Место работы</dt>
+          <dd>{{ worker.post }}</dd>
+        </div>
+        <div>
+          <dt>Организация</dt>
+          <dd>АО «Налог-сервис» · Tax Free Uzbekistan</dd>
+        </div>
+      </dl>
+
+      <div class="tf-powers">
+        <h2>Полномочия сотрудника</h2>
+        <ul>
+          <li><span><img [src]="assets + 'icon-consult.png'" alt="" /></span>Консультирование по вопросам Tax Free</li>
+          <li><span><img [src]="assets + 'icon-docs.png'" alt="" /></span>Проверка документов</li>
+          <li><span><img [src]="assets + 'icon-refund.png'" alt="" /></span>Оформление возврата Tax Free</li>
+        </ul>
+      </div>
+
+      <div class="tf-actions">
+        <a class="tf-btn tf-btn--primary" href="tel:+998712023212">
+          <img [src]="assets + 'icon-phone.svg'" alt="" />+998 71 202 32 12
+        </a>
+        <a class="tf-btn" href="https://yandex.uz/maps/?text=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB.%20%D0%9C%D1%83%D0%BA%D0%B8%D0%BC%D0%B8%2C%20166" target="_blank" rel="noopener">
+          <img [src]="assets + 'icon-location.svg'" alt="" />ул. Мукими, 166
+        </a>
+        <a class="tf-btn" href="https://soliq-servis.uz">
+          <img [src]="assets + 'icon-web.svg'" alt="" />soliq-servis.uz
+        </a>
+      </div>
+    </aside>
+  </div>
+</div>

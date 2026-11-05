@@ -1,0 +1,260 @@
+<p-toast position="top-right" />
+
+<div class="apply-wrapper">
+  <!-- Header -->
+  <div class="apply-header">
+    <button class="back-btn" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+    </button>
+    <div class="header-text">
+      <h1 class="header-title">Ariza yuborish</h1>
+    </div>
+  </div>
+
+  <!-- Masalan header qismida -->
+  <!-- <div class="service-info-banner" *ngIf="form.get('service')?.value">
+    <p>{{ form.get("service")?.value?.title || serviceCards[0]?.title }}</p>
+  </div> -->
+
+  <!-- Card -->
+  <div class="apply-card">
+    <div class="card-top">
+      <div class="card-icon">
+        <i class="pi pi-file-edit"></i>
+      </div>
+      <div>
+        <p class="card-top-title">Ma'lumotlarni to'ldiring</p>
+        <p class="card-top-sub">Barcha maydonlar to'ldirilishi shart</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid">
+        <!-- Xizmat turi — full width -->
+        <!-- <div class="field full-width">
+          <label for="service" class="field-label">
+            <i class="pi pi-list"></i> Xizmat turi
+          </label>
+          <p-select
+            id="service"
+            formControlName="service"
+            [options]="serviceCards"
+            optionLabel="title"
+            placeholder="Xizmat turini tanlang"
+            [filter]="true"
+            filterPlaceholder="Qidirish..."
+            [showClear]="false"
+            [class.ng-invalid]="isFieldInvalid('service')"
+            [class.ng-dirty]="isFieldInvalid('service')"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('service')">
+            <i class="pi pi-exclamation-circle"></i>
+            Xizmat turini tanlang
+          </small>
+        </div> -->
+
+        <div class="field full-width">
+          <label for="service" class="field-label">
+            <i class="pi pi-list"></i> Xizmat turi
+          </label>
+          <p-multiselect
+            id="service"
+            formControlName="service"
+            [options]="serviceCards"
+            optionLabel="title"
+            placeholder="Xizmat turlarini tanlang"
+            [filter]="true"
+            filterPlaceholder="Qidirish..."
+            display="chip"
+            [maxSelectedLabels]="0"
+            selectedItemsLabel="{0} ta xizmat tanlandi"
+            [class.ng-invalid]="isFieldInvalid('service')"
+            [class.ng-dirty]="isFieldInvalid('service')"
+            styleClass="w-full"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('service')">
+            <i class="pi pi-exclamation-circle"></i>
+            Xizmat turini tanlang
+          </small>
+        </div>
+
+        <!-- Row 1: Fullname | STIR -->
+        <div class="field">
+          <label for="fullname" class="field-label">
+            <i class="pi pi-user"></i> Kompaniya nomi
+          </label>
+          <input
+            pInputText
+            id="fullname"
+            formControlName="fullname"
+            placeholder="Masalan: OOO 'Alpomish'"
+            [class.ng-invalid]="isFieldInvalid('fullname')"
+            [class.ng-dirty]="isFieldInvalid('fullname')"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('fullname')">
+            <i class="pi pi-exclamation-circle"></i>
+            Kamida 3 ta belgi bo'lishi kerak
+          </small>
+        </div>
+
+        <!-- Row 2: Viloyat | Tuman -->
+        <div class="field">
+          <label for="region" class="field-label">
+            <i class="pi pi-map"></i> Viloyat
+          </label>
+          <p-select
+            id="region"
+            formControlName="region"
+            [options]="regions"
+            optionLabel="name"
+            placeholder="Viloyatni tanlang"
+            [filter]="true"
+            filterPlaceholder="Qidirish..."
+            [showClear]="true"
+            [class.ng-invalid]="isFieldInvalid('region')"
+            [class.ng-dirty]="isFieldInvalid('region')"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('region')">
+            <i class="pi pi-exclamation-circle"></i>
+            Viloyatni tanlang
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="district" class="field-label">
+            <i class="pi pi-map-marker"></i> Tuman
+          </label>
+          <p-select
+            id="district"
+            formControlName="district"
+            [options]="filteredDistricts"
+            optionLabel="name"
+            placeholder="Avval viloyatni tanlang"
+            [filter]="true"
+            filterPlaceholder="Qidirish..."
+            [showClear]="true"
+            [class.ng-invalid]="isFieldInvalid('district')"
+            [class.ng-dirty]="isFieldInvalid('district')"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('district')">
+            <i class="pi pi-exclamation-circle"></i>
+            Tumanni tanlang
+          </small>
+          <small class="hint-msg" *ngIf="!form.get('region')?.value">
+            <i class="pi pi-info-circle"></i>
+            Tuman tanlash uchun avval viloyatni belgilang
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="stir" class="field-label">
+            <i class="pi pi-id-card"></i> Tashkilot STIR
+          </label>
+          <input
+            pInputText
+            id="stir"
+            formControlName="stir"
+            placeholder="123456789"
+            maxlength="9"
+            [class.ng-invalid]="isFieldInvalid('stir')"
+            [class.ng-dirty]="isFieldInvalid('stir')"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('stir')">
+            <i class="pi pi-exclamation-circle"></i>
+            STIR 9 ta raqamdan iborat bo'lishi kerak
+          </small>
+        </div>
+
+        <!-- Row 3: Kon nomi | Telefon -->
+        <div class="field">
+          <label for="mineName" class="field-label">
+            <i class="pi pi-building"></i> Kon nomi
+          </label>
+          <input
+            pInputText
+            id="mineName"
+            formControlName="mineName"
+            placeholder="Masalan: Tillakon"
+            [class.ng-invalid]="isFieldInvalid('mineName')"
+            [class.ng-dirty]="isFieldInvalid('mineName')"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('mineName')">
+            <i class="pi pi-exclamation-circle"></i>
+            Kon nomini kiriting
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="productName" class="field-label">
+            <i class="pi pi-cart-minus"></i> Mahsulot nomi
+          </label>
+          <input
+            pInputText
+            id="productName"
+            formControlName="productName"
+            placeholder="Masalan: oltin, tosh"
+            [class.ng-invalid]="isFieldInvalid('productName')"
+            [class.ng-dirty]="isFieldInvalid('productName')"
+          />
+          <small class="error-msg" *ngIf="isFieldInvalid('productName')">
+            <i class="pi pi-exclamation-circle"></i>
+            Mahsulot nomini kiriting
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="phone" class="field-label">
+            <i class="pi pi-phone"></i> Telefon raqam
+          </label>
+          <div class="phone-wrapper" [class.invalid]="isFieldInvalid('phone')">
+            <span class="phone-prefix">+998</span>
+            <input
+              pInputText
+              id="phone"
+              formControlName="phone"
+              placeholder="93 123 45 67"
+              maxlength="9"
+              inputmode="numeric"
+              (input)="onPhoneInput($event)"
+            />
+          </div>
+          <small class="error-msg" *ngIf="isFieldInvalid('phone')">
+            <i class="pi pi-exclamation-circle"></i>
+            Telefon raqamini kiriting
+          </small>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <p-button
+          type="button"
+          severity="danger"
+          class="btn-cancel"
+          (click)="goBack()"
+        >
+          <i class="pi pi-times"></i>
+          Bekor qilish
+        </p-button>
+        <p-button type="submit" class="btn-submit" [disabled]="isSubmitting">
+          <i
+            class="pi"
+            [ngClass]="isSubmitting ? 'pi-spin pi-spinner' : 'pi-send'"
+          ></i>
+          {{ isSubmitting ? "Yuborilmoqda..." : "Ariza yuborish" }}
+        </p-button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Info block -->
+  <div class="info-block">
+    <i class="pi pi-info-circle"></i>
+    <p>
+      Arizangiz ko'rib chiqilgandan so'ng, ko'rsatilgan telefon raqamiga
+      <strong>1–3 ish kuni</strong> ichida aloqaga chiqiladi.
+    </p>
+  </div>
+</div>

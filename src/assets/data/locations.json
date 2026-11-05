@@ -1,0 +1,238 @@
+{
+  "locations": [
+    {
+      "id": 1,
+      "region": "Karakalpakstan",
+      "district": "Nukus city",
+      "fullname": "Egamberdiеv Mansurbek Atabek ugli",
+      "phone": "932092682",
+      "address": "A.Shamuratova 107",
+      "map": "https://maps.google.com/maps?q=42.458524,59.612346&ll=42.458524,59.612346&z=16"
+    },
+    {
+      "id": 2,
+      "region": "Karakalpakstan",
+      "district": "Nukus city",
+      "fullname": "Ametova Gulzhan Zhumabay kizi",
+      "phone": "913726997",
+      "address": "A.Shamuratova 107",
+      "map": "https://maps.google.com/maps?q=42.458413,59.612398&ll=42.458413,59.612398&z=16"
+    },
+    {
+      "id": 3,
+      "region": "Karakalpakstan",
+      "district": "Kungirot district",
+      "fullname": "Abduramanov Zinatdin Srazhovich",
+      "phone": "932026444",
+      "address": "A.Shamuratova 4",
+      "map": "https://maps.google.com/maps?q=43.043438,58.848546&ll=43.043438,58.848546&z=16"
+    },
+    {
+      "id": 4,
+      "region": "Karakalpakstan",
+      "district": "Nukus district",
+      "fullname": "Yerniyazov Bakhtiyar Marat uli",
+      "phone": "931419449",
+      "address": "Akmangit no house",
+      "map": "https://maps.google.com/maps?q=42.599029,59.538241&ll=42.599029,59.538241&z=16"
+    },
+    {
+      "id": 5,
+      "region": "Karakalpakstan",
+      "district": "Khujaily district",
+      "fullname": "Madireymov Dastonbek Azat uli",
+      "phone": "991749066",
+      "address": "Aibek no house",
+      "map": "https://maps.google.com/maps?q=42.415272,59.455738&ll=42.415272,59.455738&z=16"
+    },
+    {
+      "id": 6,
+      "region": "Karakalpakstan",
+      "district": "Amudarya district",
+      "fullname": "Ibragimov Sardor Muhamatsalievich",
+      "phone": "999555083",
+      "address": "Gurlan 64",
+      "map": "https://maps.google.com/maps?q=42.105502,60.074996&ll=42.105502,60.074996&z=16"
+    },
+    {
+      "id": 7,
+      "region": "Karakalpakstan",
+      "district": "Beruniy street",
+      "fullname": "Tuliboeva Sugdyana Aminboi kizi",
+      "phone": "995466517",
+      "address": "H.Dustligi 10",
+      "map": "https://maps.google.com/maps?q=41.689429,60.742723&ll=41.689429,60.742723&z=16"
+    },
+    {
+      "id": 8,
+      "region": "Karakalpakstan",
+      "district": "Ellikkalas district",
+      "fullname": "Vakant",
+      "phone": "941446009",
+      "address": "Sh.Rashidov 3",
+      "map": "https://maps.google.com/maps?q=41.840705,60.907945&ll=41.840705,60.907945&z=16"
+    },
+    {
+      "id": 9,
+      "region": "Karakalpakstan",
+      "district": "Turtkul district",
+      "fullname": "Kenzhaliev Mukhambеt Abdikalikovich",
+      "phone": "973533850",
+      "address": "Turtkul 58A",
+      "map": "https://maps.google.com/maps?q=41.543194,61.016045&ll=41.543194,61.016045&z=16"
+    },
+    {
+      "id": 10,
+      "region": "Bukhara region",
+      "district": "Bukhara city",
+      "fullname": "Turayev Sodiq Abdusalimoviċh",
+      "phone": "914060108",
+      "address": "Bukhara city Building workers street 2",
+      "map": "https://maps.google.com/maps?q=39.760314,64.439412&ll=39.760314,64.439412&z=16"
+    },
+    {
+      "id": 11,
+      "region": "Bukhara region",
+      "district": "Bukhara city",
+      "fullname": "Ziyodullayev Bekzod Bobir ugli",
+      "phone": "973060844",
+      "address": "Bukhara city Building workers street 2",
+      "map": "https://maps.google.com/maps?q=39.760314,64.439412&ll=39.760314,64.439412&z=16"
+    },
+    {
+      "id": 12,
+      "region": "Bukhara region",
+      "district": "Kogon city",
+      "fullname": "Najimov Najmiddin",
+      "phone": "945416116",
+      "address": "Kogon city Dustlik street 6",
+      "map": "https://maps.google.com/maps?q=39.732211,64.536892&ll=39.732211,64.536892&z=16"
+    }
+  ],
+  "translations": {
+    "regions": {
+      "uz": {
+        "Karakalpakstan": "Qoraqalpog'iston Respublikasi",
+        "Bukhara region": "Buxoro viloyati",
+        "Navoi region": "Navoiy viloyati",
+        "Samarkand region": "Samarqand viloyati",
+        "Kashkadarya region": "Qashqadarya viloyati",
+        "Surkhandarya region": "Surxondarya viloyati",
+        "Jizzakh region": "Jizzax viloyati",
+        "Syrdarya region": "Sirdarya viloyati",
+        "Tashkent region": "Toshkent viloyati",
+        "Tashkent city": "Toshkent shahar",
+        "Fergona region": "Farg'ona viloyati",
+        "Andijan region": "Andijon viloyati",
+        "Namangan region": "Namangan viloyati",
+        "Khorezm region": "Horazm viloyati"
+      },
+      "ru": {
+        "Karakalpakstan": "Республика Каракалпакстан",
+        "Bukhara region": "Бухарская область",
+        "Navoi region": "Навоийская область",
+        "Samarkand region": "Самаркандская область",
+        "Kashkadarya region": "Кашкадарьинская область",
+        "Surkhandarya region": "Сурхандарьинская область",
+        "Jizzakh region": "Джизакская область",
+        "Syrdarya region": "Сырдарьинская область",
+        "Tashkent region": "Ташкентская область",
+        "Tashkent city": "Город Ташкент",
+        "Fergona region": "Ферганская область",
+        "Andijan region": "Андижанская область",
+        "Namangan region": "Наманганская область",
+        "Khorezm region": "Хорезмская область"
+      },
+      "en": {
+        "Karakalpakstan": "Karakalpakstan",
+        "Bukhara region": "Bukhara region",
+        "Navoi region": "Navoi region",
+        "Samarkand region": "Samarkand region",
+        "Kashkadarya region": "Kashkadarya region",
+        "Surkhandarya region": "Surkhandarya region",
+        "Jizzakh region": "Jizzakh region",
+        "Syrdarya region": "Syrdarya region",
+        "Tashkent region": "Tashkent region",
+        "Tashkent city": "Tashkent city",
+        "Fergona region": "Fergona region",
+        "Andijan region": "Andijan region",
+        "Namangan region": "Namangan region",
+        "Khorezm region": "Khorezm region"
+      }
+    },
+    "districts": {
+      "uz": {
+        "Nukus city": "Nukus shahar",
+        "Nukus district": "Nukus tumani",
+        "Kungirot district": "Kungirot tumani",
+        "Khujaily district": "Xujayli tumani",
+        "Amudarya district": "Omudarya tumani",
+        "Beruniy street": "Beruniy ko'chasi",
+        "Ellikkalas district": "Elliqqala tumani",
+        "Turtkul district": "Turtkul tumani",
+        "Bukhara city": "Buxoro shahar",
+        "Kogon city": "Kogon shahar",
+        "Samarkand city": "Samarqand shahar",
+        "Samarkand district": "Samarqand tumani",
+        "Tashkent city": "Toshkent shahar",
+        "Fergona city": "Farg'ona shahar",
+        "Fergona district": "Farg'ona tumani",
+        "Rishtan district": "Rishtan tumani",
+        "Andijan city": "Andijon shahar",
+        "Andijan district": "Andijon tumani",
+        "Namangan city": "Namangan shahar",
+        "Namangan district": "Namangan tumani",
+        "Urgench city": "Urgench shahar",
+        "Khorezm center": "Horazm markazi"
+      },
+      "ru": {
+        "Nukus city": "Город Нукус",
+        "Nukus district": "Нукусский район",
+        "Kungirot district": "Кунградский район",
+        "Khujaily district": "Хужайлийский район",
+        "Amudarya district": "Амударьинский район",
+        "Beruniy street": "Улица Беруни",
+        "Ellikkalas district": "Элликкалинский район",
+        "Turtkul district": "Туркульский район",
+        "Bukhara city": "Город Бухара",
+        "Kogon city": "Город Коган",
+        "Samarkand city": "Город Самарканд",
+        "Samarkand district": "Самаркандский район",
+        "Tashkent city": "Город Ташкент",
+        "Fergona city": "Город Фергона",
+        "Fergona district": "Ферганский район",
+        "Rishtan district": "Риштанский район",
+        "Andijan city": "Город Андижан",
+        "Andijan district": "Андижанский район",
+        "Namangan city": "Город Наманган",
+        "Namangan district": "Наманганский район",
+        "Urgench city": "Город Ургенч",
+        "Khorezm center": "Центр Хорезма"
+      },
+      "en": {
+        "Nukus city": "Nukus city",
+        "Nukus district": "Nukus district",
+        "Kungirot district": "Kungirot district",
+        "Khujaily district": "Khujaily district",
+        "Amudarya district": "Amudarya district",
+        "Beruniy street": "Beruniy street",
+        "Ellikkalas district": "Ellikkalas district",
+        "Turtkul district": "Turtkul district",
+        "Bukhara city": "Bukhara city",
+        "Kogon city": "Kogon city",
+        "Samarkand city": "Samarkand city",
+        "Samarkand district": "Samarkand district",
+        "Tashkent city": "Tashkent city",
+        "Fergona city": "Fergona city",
+        "Fergona district": "Fergona district",
+        "Rishtan district": "Rishtan district",
+        "Andijan city": "Andijan city",
+        "Andijan district": "Andijan district",
+        "Namangan city": "Namangan city",
+        "Namangan district": "Namangan district",
+        "Urgench city": "Urgench city",
+        "Khorezm center": "Khorezm center"
+      }
+    }
+  }
+}

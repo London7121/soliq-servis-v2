@@ -1,0 +1,68 @@
+<div class="airports-wrapper">
+  <app-home-btn></app-home-btn>
+
+  <section class="airports">
+
+    <div class="heading">
+      <div class="heading-left">
+        <span class="eyebrow">Tax Free Locations</span>
+        <h2 class="title">Airports &amp; Border Posts</h2>
+        <p class="subtitle">
+          Our official Tax Free refund counters are available at Uzbekistan’s
+          main international airports and border crossings. All offices operate 24/7 for your
+          convenience.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div
+        class="airport-card"
+        *ngFor="let airport of airports"
+        (click)="openYandexMap(airport.coordinates.lat, airport.coordinates.lng)"
+      >
+        <div class="card-top">
+          <div class="airport-badge">
+            <i
+              *ngIf="airport.type === 'border'; else planeIcon"
+              class="pi pi-flag border-icn"
+              aria-hidden="true"
+            ></i>
+            <ng-template #planeIcon>
+              <img
+                class="img-icn"
+                src="../../../assets/icons/feature/samolyot2.svg"
+                alt="airport"
+              />
+            </ng-template>
+          </div>
+
+          <div class="airport-meta">
+            <h3>{{ airport.name }}</h3>
+            <span class="code">{{ airport.code }}</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="location">
+            <i class="pi pi-map-marker"></i>
+            <span>{{ airport.locationText }}</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="badge">
+            <i class="pi pi-clock"></i>
+            <span>{{ airport.operationalHours }}</span>
+          </div>
+
+          <div class="map-link">
+            <span>Open map</span>
+            <i class="pi pi-arrow-up-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>

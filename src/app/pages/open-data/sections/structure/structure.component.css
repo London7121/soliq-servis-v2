@@ -1,0 +1,62 @@
+.structure-image { display: grid; place-items: center; padding: 12px; }
+.full-img { max-width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.structure-title { margin: 0 0 8px; text-align: center; font-size: 20px; font-weight: 700; color: var(--color-text); }
+
+/* Lightbox viewer styles (reused) */
+.viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: grid;
+  place-items: center;
+  z-index: 2000;
+  outline: none;
+}
+.viewer-inner {
+  position: relative;
+  max-width: 95vw;
+  max-height: 92vh;
+}
+.viewer-inner img {
+  display: block;
+  max-width: 100%;
+  max-height: 92vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.viewer-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pdf-container {
+  width: 100%;
+  height: 80vh; /* ekran balandligining 80% */
+  max-height: 900px; /* desktop limit */
+  margin: 0 auto;
+  overflow-y: auto; /* vertical scroll qo‘shildi */
+}
+
+.pdf-container pdf-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobil uchun o‘zgartirishlar */
+@media (max-width: 768px) {
+  .pdf-container {
+    height: 30vh; /* mobilda balandlik biroz kichikroq */
+  }
+}
+
+

@@ -1,0 +1,232 @@
+{
+  "TAXFREE_PAGE": {
+    "NAVBAR": {
+      "STEPS": "如何运作",
+      "REFUND": "退税计算器",
+      "LOCATIONS": "地点",
+      "VIDEOS": "视频库",
+      "FAQ": "常见问题"
+    },
+    "HERO": {
+      "BADGE": "🌍 专为游客提供",
+      "TITLE": "在乌兹别克斯坦购物可享退税",
+      "DESCRIPTION": "在乌兹别克斯坦购物更划算。通过 Soliq 应用享受无缝退税体验。无金额限制，支持现金或银行卡即时退款。",
+      "QR_BUTTON": "获取二维码",
+      "DOWNLOAD": "下载 Soliq 应用",
+      "CARD_TEXT": "Tax Free 二维码 – 扫描一次即可完成",
+      "MODAL_TITLE": "使用手机相机扫描二维码",
+      "PRIVACY": "隐私政策"
+    },
+    "ADVANTAGES": {
+      "TITLE": "探索乌兹别克斯坦的退税优势",
+      "SUBTITLE": "我们已简化流程，让您专注于欣赏丝绸之路的美丽风光。",
+      "LIST": {
+        "STEPS": {
+          "TITLE": "退税流程",
+          "DESC": "分步指南，说明国际旅客如何在离开乌兹别克斯坦时申请退税。"
+        },
+        "LOCATIONS": {
+          "TITLE": "地点",
+          "DESC": "在乌兹别克斯坦各国际机场查找退税服务点。"
+        },
+        "CALCULATOR": {
+          "TITLE": "退税计算器",
+          "DESC": "快速轻松地估算您的购物退税金额。"
+        },
+        "NEWS": {
+          "TITLE": "新闻",
+          "DESC": "有关退税系统及相关服务的最新更新和公告。"
+        }
+      }
+    },
+    "PROCESS": {
+      "TITLE": "简单流程",
+      "SUBTITLE": "四个简单步骤即可完成退税",
+
+      "STEPS": {
+        "STEP1": {
+          "TITLE": "开始购物",
+          "DESC": "购买服装、电子产品或纪念品。",
+          "NOTE": "注意：不包括食品"
+        },
+        "STEP2": {
+          "TITLE": "获取带二维码的收据",
+          "DESC": "向收银员索取收据。",
+          "NOTE": "必须包含二维码。"
+        },
+        "STEP3": {
+          "TITLE": "在 Soliq 应用中扫描",
+          "DESC": "打开应用并扫描二维码。",
+          "NOTE": "即时注册。"
+        },
+        "STEP4": {
+          "TITLE": "申请退款",
+          "DESC": "在机场办理退税。",
+          "NOTE": "所有国际机场均可办理"
+        }
+      },
+
+      "FULL": {
+        "TITLE": "乌兹别克斯坦退税流程",
+        "SUBTITLE": "游客分步指南",
+
+        "NOTES": {
+          "TITLE": "重要说明",
+          "LIST": {
+            "NOTE1": "退税适用于大多数商品（食品除外）。",
+            "NOTE2": "商品必须保持原包装且未使用。",
+            "NOTE3": "二维码需在10天内扫描。"
+          }
+        }
+      }
+    },
+    "REFUND_CALC": {
+      "TITLE": "退税计算器",
+      "DESCRIPTION": "估算您在旅途中可以节省的金额。适用于所有非食品商品。",
+
+      "INPUTS": {
+        "UZS": "苏姆",
+        "USD": "美元",
+        "EUR": "欧元",
+        "PLACEHOLDER_UZS": "输入金额（UZS）",
+        "PLACEHOLDER_USD": "输入美元",
+        "PLACEHOLDER_EUR": "输入欧元",
+        "ERROR_MIN": "最低金额为 300,000 苏姆"
+      },
+
+      "RATES": {
+        "USD": "1 美元",
+        "EUR": "1 欧元",
+        "EXCHANGE": "汇率："
+      },
+
+      "RIGHT": {
+        "TITLE": "预计退款",
+        "CASH": "现金",
+        "CARD": "银行卡",
+
+        "PROCESSING": "处理时间：",
+        "PROCESSING_TIME": "即时至3天"
+      }
+    },
+    "AIRPORTS": {
+      "EYEBROW": "退税地点",
+      "TITLE": "主要机场",
+      "SUBTITLE": "我们的官方退税柜台位于乌兹别克斯坦主要国际机场。所有服务点全天候运行。",
+
+      "OPEN_MAP": "打开地图",
+
+      "HOURS": {
+        "FULL": "全天候运营",
+        "PLANNED": "计划中"
+      }
+    },
+    "AIRPORT_LIST": {
+      "TASHKENT": {
+        "NAME": "塔什干国际机场",
+        "LOCATION": "乌兹别克斯坦塔什干谢尔盖利区"
+      },
+      "SAMARKAND": {
+        "NAME": "撒马尔罕国际机场",
+        "LOCATION": "乌兹别克斯坦撒马尔罕"
+      },
+      "BUKHARA": {
+        "NAME": "布哈拉国际机场",
+        "LOCATION": "乌兹别克斯坦布哈拉"
+      },
+      "URGENCH": {
+        "NAME": "乌尔根奇国际机场",
+        "LOCATION": "乌兹别克斯坦乌尔根奇"
+      },
+      "NAVOI": {
+        "NAME": "纳沃伊国际机场",
+        "LOCATION": "乌兹别克斯坦纳沃伊州"
+      },
+      "FERGANA": {
+        "NAME": "费尔干纳国际机场",
+        "LOCATION": "乌兹别克斯坦费尔干纳"
+      },
+      "NAMANGAN": {
+        "NAME": "纳曼干机场",
+        "LOCATION": "乌兹别克斯坦纳曼干"
+      },
+      "ANDIJAN": {
+        "NAME": "安集延机场",
+        "LOCATION": "乌兹别克斯坦安集延"
+      },
+      "QARSHI": {
+        "NAME": "卡尔希机场",
+        "LOCATION": "乌兹别克斯坦卡尔希"
+      },
+      "TERMIZ": {
+        "NAME": "泰尔梅兹机场",
+        "LOCATION": "乌兹别克斯坦泰尔梅兹"
+      },
+      "NUKUS": {
+        "NAME": "努库斯机场",
+        "LOCATION": "乌兹别克斯坦努库斯"
+      }
+    },
+    "VIDEOS": {
+      "TITLE": "视频库"
+    },
+    "FAQ": {
+      "TITLE": "常见问题",
+      "LIST": {
+        "Q1": {
+          "Q": "哪些商品不符合退税条件？",
+          "A": "所有食品均不符合退税条件。"
+        },
+        "Q2": {
+          "Q": "是否有最低消费金额？",
+          "A": "是的，最低消费金额为300,000苏姆（含增值税）。"
+        },
+        "Q3": {
+          "Q": "银行卡退款需要多长时间？",
+          "A": "资金将在3个工作日内到账。"
+        },
+        "Q4": {
+          "Q": "奢侈品可以退税吗？",
+          "A": "可以。符合条件的商品如服装、珠宝和电子产品均可退税。"
+        },
+        "Q5": {
+          "Q": "需要哪些文件？",
+          "A": "需要：带二维码的收据、护照、登机牌以及所购商品。"
+        },
+        "Q6": {
+          "Q": "商品需要保存多久？",
+          "A": "在离开乌兹别克斯坦之前必须保留商品，机场会进行检查。"
+        },
+        "Q7": {
+          "Q": "餐饮消费可以退税吗？",
+          "A": "不可以。餐饮服务和食品不符合退税条件。"
+        }
+      }
+    },
+    "LAST_UPDATES": {
+      "UPDATES": "更新",
+      "LATEST_UPDATES_TITLE": "最新动态",
+      "LATEST_UPDATES_SUBTITLE": "跟踪Tax Free乌兹别克斯坦服务的重要里程碑和改进。"
+    },
+    "FOOTER": {
+      "FOOTER_NAV": {
+        "HOW_IT_WORKS": "操作方式",
+        "REFUND_CALC": "退款计算器",
+        "LOCATIONS": "地点",
+        "FAQ": "常见问题"
+      },
+      "FOOTER_RESOURCES": {
+        "PRIVACY_POLICY": "隐私政策"
+      },
+      "FOOTER_BRAND": {
+        "TITLE": "Tax Free Uzbekistan",
+        "DESC": "乌兹别克斯坦官方税款退还运营商，为国际游客服务，让您的丝绸之路之旅更加有价值。"
+      },
+      "FOOTER_CONTACT": {
+        "CONTACT_INFORMATION": "联系信息",
+        "OFFICIAL_WEBSITE": "官方网站"
+      },
+      "FOOTER_BOTTOM": "© {{year}} 乌兹别克斯坦国家税务委员会。版权所有。通过Soliq移动应用管理。"
+    }
+  }
+}

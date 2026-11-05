@@ -1,0 +1,20 @@
+<section class="section">
+  <h2 class="title">{{ 'DATASETS.TITLE' | translate }}</h2>
+  <div class="grid">
+    <article class="ds-card" *ngFor="let it of items">
+      <div class="ds-content">
+        <h3 class="ds-title">{{ it.key | translate }}</h3>
+      </div>
+      <div class="ds-actions">
+        <a class="btn-primary" [href]="it.href || '#'" target="_blank" rel="noopener" download>
+          <svg class="btn-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4.001 4a1 1 0 0 1-1.412 0l-4.001-4a1 1 0 1 1 1.414-1.414L11 12.586V4a1 1 0 0 1 1-1Zm-7 14a1 1 0 1 1 0 2h14a1 1 0 1 1 0-2H5Z"/>
+          </svg>
+          <span>{{ 'COMMON.DOWNLOAD' | translate }}</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+

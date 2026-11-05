@@ -1,0 +1,28 @@
+<div class="equipment-page">
+  <div class="equipment-overlay"></div>
+
+  <div class="equipment-container">
+    <button class="back-link" type="button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      <span>Bosh sahifaga qaytish</span>
+    </button>
+
+    <div class="heading-block">
+      <h1>Asbob-uskunalar va dasturlar</h1>
+      <p>Zamonaviy asbob-uskunalar va dasturiy ta’minoti</p>
+    </div>
+
+    <div class="equipment-grid">
+      <div class="equipment-card" *ngFor="let item of equipmentCards">
+        <div class="card-image-wrap">
+          <img [src]="item.image" [alt]="item.title" class="card-image" />
+        </div>
+
+        <div class="card-content">
+          <h3 class="card-title">{{ item.title }}</h3>
+          <p class="card-description">{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

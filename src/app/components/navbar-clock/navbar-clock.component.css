@@ -1,0 +1,234 @@
+/* Root Variables */
+:host {
+  --bg-primary: rgba(255, 255, 255, 0.85);
+  --bg-blur: rgba(0, 82, 204, 0.08);
+  --border-color: rgba(0, 82, 204, 0.15);
+  --box-shadow: 0 4px 15px rgba(0, 82, 204, 0.08);
+  --text-primary: #0052cc;
+  --text-secondary: #718096;
+  --text-light: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --bg-primary: rgba(15, 23, 42, 0.7);
+    --bg-blur: rgba(0, 82, 204, 0.12);
+    --border-color: rgba(0, 82, 204, 0.3);
+    --box-shadow: 0 4px 15px rgba(0, 82, 204, 0.15);
+    --text-primary: #0066ff;
+    --text-secondary: #94a3b8;
+    --text-light: #e2e8f0;
+  }
+}
+
+/* Container */
+.clock-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.3rem;
+  background: linear-gradient(135deg, var(--bg-blur), rgba(111, 66, 193, 0.08));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--box-shadow);
+  animation: fadeIn 0.6s ease-out;
+  white-space: nowrap;
+}
+
+.clock-container:hover {
+  border-color: var(--text-primary);
+  box-shadow: 0 6px 20px rgba(0, 82, 204, 0.12);
+}
+
+/* Content */
+.clock-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Soat va Sana */
+.clock-display {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.clock-time {
+  font-size: 19px !important;
+  font-weight: 600;
+  color: var(--text-light);
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0, 82, 204, 0.15);
+  transition: all 0.3s ease;
+}
+
+.clock-date {
+  font-size: 16px !important;
+  color: var(--text-light);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  opacity: 0.95;
+}
+
+/* Dark Mode - Additional Styles */
+@media (prefers-color-scheme: dark) {
+  .clock-container {
+    background: linear-gradient(135deg, var(--bg-blur), rgba(111, 66, 193, 0.12));
+  }
+
+  .clock-container:hover {
+    border-color: var(--text-primary);
+  }
+
+  .clock-time {
+    text-shadow: 0 2px 8px rgba(0, 102, 255, 0.2);
+  }
+
+  .clock-date {
+    opacity: 0.9;
+  }
+}
+
+/* Responsive - Laptop */
+@media (min-width: 1440px) {
+  .clock-container {
+    padding: 0.35rem 0.3rem;
+  }
+
+  .clock-time {
+    font-size: 1.35rem;
+    letter-spacing: 1.2px;
+  }
+
+  .clock-date {
+    font-size: 1rem;
+  }
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+  .clock-container {
+    padding: 0.5rem 1rem;
+  }
+
+  .clock-time {
+    font-size: 1.15rem;
+    letter-spacing: 0.8px;
+  }
+
+  .clock-date {
+    font-size: 0.9rem;
+  }
+
+  .clock-content {
+    gap: 0.75rem;
+  }
+}
+
+/* Responsive - Large Mobile */
+@media (max-width: 768px) {
+  .clock-container {
+    padding: 0.45rem 0.9rem;
+  }
+
+  .clock-time {
+    font-size: 1.1rem;
+    letter-spacing: 0.6px;
+  }
+
+  .clock-date {
+    font-size: 0.85rem;
+  }
+
+  .clock-content {
+    gap: 0.6rem;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 640px) {
+  .clock-container {
+    display: none;
+    /* padding: 0.4rem 0.8rem;
+    border-radius: 6px; */
+  }
+
+  .clock-time {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .clock-date {
+    font-size: 0.8rem;
+  }
+
+  .clock-content {
+    gap: 0.5rem;
+  }
+}
+
+/* Responsive - Small Mobile */
+@media (max-width: 480px) {
+  .clock-container {
+    padding: 0.35rem 0.7rem;
+    border-radius: 5px;
+  }
+
+  .clock-time {
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+  }
+
+  .clock-date {
+    font-size: 0.75rem;
+  }
+
+  .clock-content {
+    gap: 0.4rem;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 360px) {
+  .clock-container {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .clock-time {
+    font-size: 0.9rem;
+  }
+
+  .clock-date {
+    font-size: 0.7rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .clock-container,
+  .clock-time,
+  .clock-date {
+    animation: none;
+    transition: none;
+  }
+}
+

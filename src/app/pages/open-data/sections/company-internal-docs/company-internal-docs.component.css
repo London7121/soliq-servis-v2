@@ -1,0 +1,94 @@
+.hujjatlar-page {
+  padding: 1cqh 1.5rem;
+}
+
+.hujjatlar-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hujjatlar-title h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  margin: 0;
+}
+
+.hujjatlar-title .subtitle {
+  font-size: 1rem;
+  color: #4a5568;
+  margin-top: 0.5rem;
+}
+
+.hujjatlar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.doc-card {
+  text-align: center;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.75rem 0.5rem 1.25rem;
+  cursor: pointer;
+}
+
+.doc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.doc-icon-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto 1.1rem;
+}
+
+.doc-icon-wrap i {
+  font-size: 1.85rem;
+  color: #ffd166;
+}
+
+.doc-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 1.4rem;
+  padding: 0 1.25rem;
+  min-height: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.5;
+}
+
+.doc-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #2c5282;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.9rem;
+  margin: 0 1.25rem;
+}
+
+.doc-action i {
+  font-size: 0.9rem;
+}
+
+.doc-card:hover .doc-action {
+  color: #1e3a5f;
+}

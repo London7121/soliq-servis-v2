@@ -1,0 +1,25 @@
+variables:
+  GIT_DEPTH: "50"
+  STAGING_ENV: 'Staging'
+
+stages:
+  - build
+  - deploy
+
+build-image-test:
+  stage: build
+  script:
+    - make build-image TAG=$CI_PIPELINE_IID REGISTRY=$CI_REGISTRY PROJECT_NAME=$CI_PROJECT_NAMESPACE ENV_TAG=latest
+  only:
+    - master
+  tags:
+    - vkapp
+
+deploy-test:
+  stage: deploy
+  script:
+    - docker service update --image $CI_REGISTRY/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME:$CI_PIPELINE_IID vk_${CI_PROJECT_NAME}
+  only:
+    - master
+  tags:
+    - vkapp

@@ -1,0 +1,118 @@
+<section class="segments container">
+  <div class="grid">
+    <div
+      class="segment"
+      *ngFor="let s of segments; let si = index"
+      [class.active]="activeSegment === si"
+    >
+      <div class="card1" (click)="toggleSegment(si)">
+        <img class="segment-icon" [src]="s.icon" [alt]="s.title" />
+
+        <div class="drop-text">
+          <h3 class="segment-title">{{ s.title | translate }}</h3>
+          <h3 class="segment-cabinet" *ngFor="let l of s.links">
+            {{ l.text | translate }}
+          </h3>
+        </div>
+
+        <div class="go-corner">
+          <div class="go-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="dropdown-mobille" [class.active]="activeSegment === si">
+        <div
+          class="drop-box"
+          *ngFor="let d of s.dropdown; let di = index"
+          [class.open]="activeSubmenus[si] === di"
+        >
+          <div class="drop-main" (click)="toggleSubmenu(si, di, $event)">
+            <img *ngIf="isImageIcon(d.icon)" [src]="d.icon" [alt]="d.text" />
+
+            <i
+              *ngIf="!isImageIcon(d.icon)"
+              class="pi-icons"
+              [ngClass]="d.icon"
+            ></i>
+
+            <span>{{ d.text | translate }}</span>
+
+            <span class="submenu-arrow">
+              <i class="pi pi-arrow-right"></i>
+            </span>
+          </div>
+
+          <div class="submenu" [class.open]="activeSubmenus[si] === di">
+            <!-- <a
+              *ngFor="let c of d.children"
+              [href]="c.url"
+              [target]="d.blank ? '_blank' : '_self'"
+              [rel]="d.blank ? 'noopener noreferrer' : ''"
+              class="submenu-link"
+            >
+              {{ c.text | translate }}
+            </a> -->
+
+            <!-- <p-button
+              *ngFor="let c of d.children"
+              (onClick)="onSubmenuClick(c, d)"
+            >
+              {{ c.text | translate }}
+            </p-button> -->
+            <div
+              *ngFor="let c of d.children"
+              (click)="onSubmenuClick(c, d)"
+              class="submenu-link-mobile"
+            >
+              {{ c.text| translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown" [class.active]="activeSegment === si">
+        <div
+          class="drop-box"
+          *ngFor="let d of s.dropdown; let di = index"
+          [class.open]="activeSubmenus[si] === di"
+        >
+          <div class="drop-main" (click)="toggleSubmenu(si, di, $event)">
+            <img *ngIf="isImageIcon(d.icon)" [src]="d.icon" [alt]="d.text" />
+
+            <i
+              *ngIf="!isImageIcon(d.icon)"
+              class="pi-icons"
+              [ngClass]="d.icon"
+            ></i>
+
+            <span>{{ d.text | translate }}</span>
+
+            <span class="submenu-arrow">
+              <i class="pi pi-arrow-right"></i>
+            </span>
+          </div>
+
+          <div class="submenu" [class.open]="activeSubmenus[si] === di">
+            <!-- <a
+              *ngFor="let c of d.children"
+              [href]="c.url"
+              [target]="d.blank ? '_blank' : '_self'"
+              [rel]="d.blank ? 'noopener noreferrer' : ''"
+              class="submenu-link"
+            >
+              {{ c.text | translate }}
+            </a> -->
+
+            <div
+              *ngFor="let c of d.children"
+              (click)="onSubmenuClick(c, d)"
+              class="submenu-link"
+            >
+              {{ c.text | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

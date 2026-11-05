@@ -1,0 +1,260 @@
+<p-dialog
+  [header]="isEdit ? 'Xizmatni tahrirlash' : 'Yangi xizmat qo\'shish'"
+  [(visible)]="visible"
+  (visibleChange)="visibleChange.emit($event)"
+  [modal]="true"
+  [style]="{ width: '800px' }"
+  [breakpoints]="{ '960px': '90vw' }"
+  [draggable]="false"
+>
+  <div class="form-content">
+    <!-- Rasm -->
+    <div class="image-upload-block">
+      <p-image
+        *ngIf="model.image"
+        [src]="model.image"
+        class="preview-image"
+        [preview]="true"
+        alt="image"
+      />
+      <p-fileUpload
+        mode="basic"
+        chooseLabel="Rasm tanlash"
+        accept="image/*"
+        [maxFileSize]="5000000"
+        [customUpload]="true"
+        (uploadHandler)="onFileSelect($event)"
+        [auto]="true"
+        [disabled]="uploadingImage"
+      ></p-fileUpload>
+      <span *ngIf="uploadingImage" class="uploading-text">Yuklanmoqda...</span>
+    </div>
+
+    <!-- Umumiy maydonlar -->
+    <div class="form-grid">
+      <div class="field-block">
+        <label>Pullik / Bepul</label>
+
+        <p-select
+          [(ngModel)]="model.kind"
+          [options]="kindOptions"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Turini tanlang"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+      <div class="field-block">
+        <label>Tartib raqami</label>
+        <p-inputNumber [(ngModel)]="model.position"></p-inputNumber>
+      </div>
+      <div class="field-block toggle-block">
+        <label>Faol</label>
+        <p-toggleSwitch [(ngModel)]="model.is_public"></p-toggleSwitch>
+      </div>
+    </div>
+
+    <!-- Til tablar -->
+    <p-tabs value="0">
+      <p-tablist>
+        <p-tab value="0">O'zbekcha</p-tab>
+        <p-tab value="1">Русский</p-tab>
+        <!-- <p-tab value="2">English</p-tab> -->
+      </p-tablist>
+
+      <p-tabpanels>
+        <p-tabpanel value="0">
+          <div class="field-block">
+            <label>Nomi</label>
+            <input pInputText [(ngModel)]="model.name_uz" />
+          </div>
+          <div class="field-block">
+            <label>Tavsif</label>
+            <textarea
+              pTextarea
+              rows="3"
+              [(ngModel)]="model.description_uz"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Afzalliklari</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.advantages_uz"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Kimlar uchun</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.audience_uz"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Talablar</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.requirements_uz"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Narxi</label>
+            <input pInputText [(ngModel)]="model.price_uz" />
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel value="1">
+          <div class="field-block">
+            <label>Название</label>
+            <input pInputText [(ngModel)]="model.name_ru" />
+          </div>
+          <div class="field-block">
+            <label>Описание</label>
+            <textarea
+              pTextarea
+              rows="3"
+              [(ngModel)]="model.description_ru"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Преимущества</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.advantages_ru"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Аудитория</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.audience_ru"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Требования</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.requirements_ru"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Цена</label>
+            <input pInputText [(ngModel)]="model.price_ru" />
+          </div>
+        </p-tabpanel>
+
+        <p-tabpanel value="2">
+          <div class="field-block">
+            <label>Name</label>
+            <input pInputText [(ngModel)]="model.name_en" />
+          </div>
+          <div class="field-block">
+            <label>Description</label>
+            <textarea
+              pTextarea
+              rows="3"
+              [(ngModel)]="model.description_en"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Advantages</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.advantages_en"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Audience</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.audience_en"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Requirements</label>
+            <textarea
+              pTextarea
+              rows="2"
+              [(ngModel)]="model.requirements_en"
+            ></textarea>
+          </div>
+          <div class="field-block">
+            <label>Price</label>
+            <input pInputText [(ngModel)]="model.price_en" />
+          </div>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+
+    <!-- Kontakt va boshqalar -->
+    <div class="form-grid">
+      <div class="field-block">
+        <label>Email</label>
+        <input pInputText [(ngModel)]="model.contact_email" />
+      </div>
+      <div class="field-block">
+        <label>Telefon</label>
+        <div
+          class="phone-wrapper"
+          [class.invalid]="callbackPhoneTouched && callbackPhone.length !== 9"
+        >
+          <span class="phone-prefix">+998</span>
+
+          <input
+            pInputText
+            type="tel"
+            id="callbackPhone"
+            [placeholder]="'ORDER_MODAL.CALLBACK.PLACEHOLDER' | translate"
+            maxlength="12"
+            inputmode="numeric"
+            autocomplete="tel"
+            [(ngModel)]="model.contact_phone"
+            (input)="onPhoneInput($event)"
+            (blur)="callbackPhoneTouched = true"
+          />
+        </div>
+      </div>
+      <div class="field-block">
+        <label>IP telefon</label>
+
+        <input
+          pInputText
+          type="text"
+          inputmode="numeric"
+          maxlength="5"
+          [(ngModel)]="model.ip_phone"
+          (input)="onIpPhoneInput($event)"
+          placeholder="Masalan: 16554"
+        />
+      </div>
+      <div class="field-block full-width">
+        <label>Xarid havolasi</label>
+        <input pInputText [(ngModel)]="model.procurement_url" />
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <p-button
+      label="Bekor qilish"
+      icon="pi pi-times"
+      severity="danger"
+      class="p-button-text"
+      (click)="close()"
+    ></p-button>
+    <p-button
+      [label]="isEdit ? 'Saqlash' : 'Yaratish'"
+      icon="pi pi-check"
+      [loading]="saving"
+      (click)="onSave()"
+    ></p-button>
+  </ng-template>
+</p-dialog>

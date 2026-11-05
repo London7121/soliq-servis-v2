@@ -1,0 +1,81 @@
+:host ::ng-deep .p-carousel-indicator-button {
+  width: 36px;
+  height: 5px;
+  border-radius: 6px;
+}
+
+:host ::ng-deep .p-carousel-indicator-button.p-highlight {
+  background: linear-gradient(90deg, #4f8cff, #1e40af);
+}
+
+:host ::ng-deep .p-carousel-indicator-button.p-highlight {
+  background: linear-gradient(90deg, #4f8cff, #1e40af);
+}
+
+:host ::ng-deep .p-component .p-button-text {
+  background: linear-gradient(90deg, #4f8cff, #1e40af);
+  color: #ffffff;
+  height: 33px;
+  width: 33px;
+  border-radius: 50%;
+  border: 1px solid #1e40af;
+}
+
+:host ::ng-deep .p-component .p-button-text:hover {
+  background: linear-gradient(90deg, #4f8dffd9, #1e40afca) !important;
+  color: #ffffff !important;
+  border: 1px solid #1e40af !important;
+}
+
+.news-slide {
+  position: relative;
+  height: 411px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.312),
+      rgba(0, 0, 0, 0.092)
+    );
+  }
+}
+
+.news-content {
+  position: absolute;
+  bottom: 15px;
+  left: 24px;
+  right: 24px;
+  color: #fff;
+  z-index: 2;
+}
+
+.news-title {
+  width: 100%;
+  font-size: 20px;
+  font-weight: 400;
+  padding: 5px 5px;
+  backdrop-filter: blur(6px);
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  /* margin-bottom: 5px; */
+}
+
+.news-description {
+  font-size: 14px;
+  opacity: 0.9;
+}

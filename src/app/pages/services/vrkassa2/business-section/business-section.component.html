@@ -1,0 +1,46 @@
+<section class="business-section">
+  <div class="business-section__container">
+    <button class="back-link" type="button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      <span>Bosh sahifaga qaytish</span>
+    </button>
+
+    <h2 class="business-section__title">
+      <span class="business-section__title-prefix">
+        {{ sectionData.titlePrefix }}
+      </span>
+      <span class="business-section__title-accent">
+        {{ sectionData.titleAccent }}
+      </span>
+    </h2>
+
+    <div class="business-section__grid">
+      <article
+        class="business-card"
+        *ngFor="let card of sectionData.cards; trackBy: trackByTitle"
+      >
+        <div class="business-card__image-wrap">
+          <img
+            class="business-card__image"
+            [src]="card.image"
+            [alt]="card.imageAlt"
+          />
+        </div>
+
+        <div class="business-card__body">
+          <h3 class="business-card__title">{{ card.title }}</h3>
+          <p class="business-card__description">{{ card.description }}</p>
+
+          <ul class="business-card__features">
+            <li
+              class="business-card__feature-item"
+              *ngFor="let feature of card.features"
+            >
+              {{ feature }}
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

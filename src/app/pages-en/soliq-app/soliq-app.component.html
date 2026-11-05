@@ -1,0 +1,53 @@
+<section id="app" class="app-section">
+  <div class="container app-grid">
+    <!-- PHONE IMAGE -->
+
+    <div class="phone">
+      <div class="glow"></div>
+
+      <img src="https://cdn.soliqservis.uz/service/taxapp/9077d729-a72c-4522-8c10-7d1c442bfe3b.png" alt="Soliq App" />
+    </div>
+
+    <!-- TEXT -->
+
+    <div class="text">
+      <h2>The Power of <span>Soliq App</span></h2>
+
+      <p class="desc">
+        The Soliq mobile app is your digital gateway to tax-free shopping. Scan,
+        track, and manage your refunds directly from your smartphone.
+      </p>
+
+      <!-- FEATURES -->
+
+      <ul>
+        <li *ngFor="let f of features">
+          <div class="check">✔</div>
+
+          {{ f }}
+        </li>
+      </ul>
+
+      <!-- STORE BUTTONS -->
+
+      <div class="stores">
+        <a href="https://apps.apple.com/uz/app/soliq/id1518038410" target="_blank">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+            alt="App Store"
+          />
+        </a>
+
+        <a
+          href="https://play.google.com/store/apps/details?id=uz.soliq.mobile"
+          target="_blank"
+        >
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+            alt="Google Play"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

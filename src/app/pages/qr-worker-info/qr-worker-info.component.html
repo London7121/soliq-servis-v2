@@ -1,0 +1,156 @@
+<p-toast position="top-center"></p-toast>
+
+@if (taxfreeWorker) {
+  @defer {
+    <app-taxfree-id-card [worker]="taxfreeWorker"></app-taxfree-id-card>
+  }
+} @else {
+
+<div class="worker-page">
+  <!-- Yuklanish holati -->
+  <div class="worker-container" *ngIf="loading">
+    <div class="skeleton-card">
+      <p-skeleton width="100%" height="90px" styleClass="mb-3"></p-skeleton>
+      <div class="skeleton-body">
+        <p-skeleton width="150px" height="180px"></p-skeleton>
+        <div class="skeleton-lines">
+          <p-skeleton
+            width="80%"
+            height="1.1rem"
+            styleClass="mb-2"
+          ></p-skeleton>
+          <p-skeleton
+            width="60%"
+            height="1.1rem"
+            styleClass="mb-2"
+          ></p-skeleton>
+          <p-skeleton
+            width="70%"
+            height="1.1rem"
+            styleClass="mb-2"
+          ></p-skeleton>
+          <p-skeleton width="50%" height="1.1rem"></p-skeleton>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topilmadi holati -->
+  <div class="worker-container" *ngIf="!loading && notFound">
+    <p-message
+      severity="error"
+      text="Ushbu QR-kod bo'yicha xodim ma'lumoti topilmadi yoki muddati bekor qilingan."
+      styleClass="w-full"
+    ></p-message>
+  </div>
+
+  <!-- Asosiy guvohnoma kartasi -->
+  <div class="worker-container" *ngIf="!loading && worker as w">
+    <div class="certificate">
+      <!-- Xavfsizlik naqshi (fon) -->
+      <div class="security-pattern" aria-hidden="true"></div>
+
+      <!-- Tashkilot sarlavhasi -->
+      <div class="cert-header">
+        <div class="emblem">
+          <img [src]="w.organizationLogoUrl" alt="" class="emblem-img" />
+        </div>
+        <div class="header-titles">
+          <!-- <span class="header-eyebrow">Respublika xizmat tizimi</span> -->
+          <h1>{{ w.organizationName }}</h1>
+          <span class="header-subtitle">{{ w.organizationSubtitle }}</span>
+        </div>
+      </div>
+
+      <div class="doc-title-band">
+        <span>Xizmat guvohnomasi</span>
+      </div>
+
+      <!-- Asosiy tana -->
+      <div class="cert-body">
+        <div class="photo-column">
+          <div class="photo-frame">
+            <p-image
+              [src]="w.photoUrl"
+              alt="Xodim rasmi"
+              width="200"
+              [preview]="true"
+            ></p-image>
+            <span class="corner corner-tl"></span>
+            <span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span>
+            <span class="corner corner-br"></span>
+          </div>
+          <p-tag
+            [value]="statusLabel"
+            [severity]="statusSeverity"
+            class="status-tag"
+          ></p-tag>
+        </div>
+
+        <div class="data-column">
+          <div class="data-row">
+            <span class="data-label">F.I.O.</span>
+            <span class="data-value name">{{ fullName }}</span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">Lavozimi</span>
+            <span class="data-value position">{{ w.position }}</span>
+          </div>
+          <div class="data-grid">
+            <div class="data-row">
+              <span class="data-label">Guvohnoma raqami</span>
+              <span class="data-value serial">{{ w.certificateNumber }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Amal qilish muddati</span>
+              <span class="data-value"
+                >{{ w.validFrom | date: "dd.MM.yyyy" }} &ndash;
+                {{ w.validUntil | date: "dd.MM.yyyy" }}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-divider"></div>
+
+      <!-- Tasdiqlash / QR bo'limi -->
+      <!-- <div class="verify-section">
+        <div class="verify-text">
+          <span class="verify-label">Elektron tasdiqlash</span>
+          <p>Guvohnomaning haqiqiyligini tekshirish uchun QR-kodni skanerlang. Kod ushbu xodimning shaxsiy sahifasiga olib boradi.</p>
+        </div>
+        <div class="verify-qr">
+          <div class="qr-frame">
+            <qrcode
+              [qrdata]="qrValue"
+              [width]="qrSize"
+              [errorCorrectionLevel]="'M'"
+              [margin]="0">
+            </qrcode>
+          </div>
+          <p-button
+            icon="pi pi-download"
+            label="Yuklab olish"
+            (onClick)="downloadQr()"
+            size="small"
+            [text]="true"
+            styleClass="qr-download-btn">
+          </p-button>
+        </div>
+      </div> -->
+
+      <!-- Pastki mikro-matn tasmasi -->
+      <!-- <div class="micro-band" aria-hidden="true">
+        <span>{{ w.organizationName }} &middot; XIZMAT GUVOHNOMASI &middot; {{ w.certificateNumber }} &middot; </span>
+        <span>{{ w.organizationName }} &middot; XIZMAT GUVOHNOMASI &middot; {{ w.certificateNumber }} &middot; </span>
+      </div>
+
+      <div class="cert-actions">
+        <p-button icon="pi pi-print" label="Chop etish" (onClick)="printCard()" severity="secondary" size="small"></p-button>
+      </div> -->
+    </div>
+  </div>
+</div>
+}

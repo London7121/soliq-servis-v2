@@ -1,0 +1,37 @@
+<section class="advantages" id="advantages">
+  <div class="container">
+    <div class="title">
+      <h2>Discover Uzbekistan's Tax Advantages</h2>
+      <p>
+        We've simplified the process so you can focus on enjoying the beauty of
+        our Silk Road treasures.
+      </p>
+    </div>
+
+    <p-carousel
+      [value]="advantages"
+      [numVisible]="4"
+      [numScroll]="1"
+      [circular]="true"
+      [autoplayInterval]="6000"
+      [responsiveOptions]="responsiveOptions"
+      class="advantages-carousel"
+    >
+      <ng-template pTemplate="item" let-adv>
+        <div
+          (click)="navigateTo(adv.route)"
+          class="card"
+          [style.border-right]="'5px solid ' + adv.color"
+        >
+          <div class="icon-box">
+            <img class="iconka" [src]="adv.icon" />
+          </div>
+
+          <h3>{{ adv.title }}</h3>
+
+          <p>{{ adv.desc }}</p>
+        </div>
+      </ng-template>
+    </p-carousel>
+  </div>
+</section>

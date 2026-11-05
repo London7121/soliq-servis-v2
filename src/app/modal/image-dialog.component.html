@@ -1,0 +1,19 @@
+<nb-card class="image-dialog-card">
+
+  <nb-card-header>
+    <button
+      nbButton
+      ghost
+      status="basic"
+      nbDialogClose
+      class="close-btn"
+    >
+      <nb-icon icon="close-outline"></nb-icon>
+    </button>
+  </nb-card-header>
+
+  <nb-card-body class="image-dialog-body">
+    <img *ngIf="src" [src]="src" alt="preview" />
+  </nb-card-body>
+
+</nb-card>

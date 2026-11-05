@@ -1,0 +1,120 @@
+<section class="section">
+  <!-- <h2 class="title">{{ 'REGIONS.TITLE' | translate }}</h2> -->
+  <div class="accordion">
+    <div class="accordion-item" *ngFor="let region of regions">
+      <button
+        class="accordion-header"
+        #item
+        type="button"
+        (click)="toggleAccordion(region.key, item)"
+        [class.open]="isOpen(region.key)"
+      >
+        <div class="accordion-header-content">
+          <img
+            [src]="region.img"
+            [alt]="'REGIONS.' + region.key + '.NAME' | translate"
+            class="accordion-thumb"
+          />
+          <div class="accordion-info">
+            <h3>{{ "REGIONS." + region.key + ".NAME" | translate }}</h3>
+            <p>{{ "REGIONS." + region.key + ".ROLE" | translate }}</p>
+          </div>
+        </div>
+        <span class="accordion-icon" [class.open]="isOpen(region.key)">›</span>
+      </button>
+
+      <div
+        class="accordion-content"
+        [class.open]="isOpen(region.key)"
+        [@slideDown]="isOpen(region.key) ? 'open' : 'closed'"
+      >
+        <div class="accordion-body">
+          <div class="rg-photo">
+            <img
+              [src]="region.img"
+              [alt]="'REGIONS.' + region.key + '.NAME' | translate"
+            />
+          </div>
+          <div class="rg-info">
+            <h3 class="rg-name">
+              {{ "REGIONS." + region.key + ".NAME" | translate }}
+            </h3>
+            <p class="rg-role">
+              {{ "REGIONS." + region.key + ".ROLE" | translate }}
+            </p>
+            <div class="rg-contact">
+              <div class="rg-row">
+                <nb-icon icon="phone-call-outline"></nb-icon>
+                <span class="rg-label"
+                  >{{ "CONTACTS.PHONE" | translate }}:</span
+                >
+                <span class="rg-value">{{
+                  "REGIONS." + region.key + ".PHONE" | translate
+                }}</span>
+              </div>
+              <div class="rg-row">
+                <nb-icon icon="pin-outline"></nb-icon>
+                <span class="rg-label"
+                  >{{ "CONTACTS.ADDRESS" | translate }}:</span
+                >
+                <span class="rg-value">{{
+                  "REGIONS." + region.key + ".ADDRESS" | translate
+                }}</span>
+              </div>
+            </div>
+
+            <div class="rg-schedule">
+              <div class="rg-schedule-title">
+                <!-- <nb-icon icon="clock-outline"></nb-icon> -->
+                <span>{{ "REGIONS.SCHEDULE_TITLE" | translate }}</span>
+              </div>
+              <div class="rg-schedule-grid">
+                <div class="ws-item">
+                  <div class="ws-icon working">
+                    <nb-icon icon="calendar-outline"></nb-icon>
+                  </div>
+                  <div class="ws-text">
+                    <span class="ws-title">{{
+                      "REGIONS.SCHEDULE_WORKDAYS" | translate
+                    }}</span>
+                    <span class="ws-value">{{
+                      "REGIONS.SCHEDULE_WORKDAYS_VALUE" | translate
+                    }}</span>
+                  </div>
+                </div>
+
+                <div class="ws-item">
+                  <div class="ws-icon lunch">
+                    <nb-icon icon="briefcase-outline"></nb-icon>
+                  </div>
+                  <div class="ws-text">
+                    <span class="ws-title">{{
+                      "REGIONS.SCHEDULE_LUNCH" | translate
+                    }}</span>
+                    <span class="ws-value">{{
+                      "REGIONS.SCHEDULE_LUNCH_VALUE" | translate
+                    }}</span>
+                  </div>
+                </div>
+
+                <div class="ws-item">
+                  <div class="ws-icon rest">
+                    <nb-icon icon="moon-outline"></nb-icon>
+                  </div>
+                  <div class="ws-text">
+                    <span class="ws-title">{{
+                      "REGIONS.SCHEDULE_WEEKEND" | translate
+                    }}</span>
+                    <span class="ws-value">{{
+                      "REGIONS.SCHEDULE_WEEKEND_VALUE" | translate
+                    }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

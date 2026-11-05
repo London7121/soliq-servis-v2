@@ -1,0 +1,245 @@
+<!-- <nb-layout>
+  <nb-layout-column> -->
+
+<section class="parallax-hero">
+  <div class="parallax-overlay"></div>
+
+  <div class="parallax-grid">
+    <!-- Chap taraf: Matn -->
+    <div class="hero-left">
+      <h1 class="title">NEW.SOLIQSERVIS.UZ</h1>
+      <h2>{{ 'ESF.INTRO1' | translate }}</h2>
+      <button class="btn-primary" (click)="openSite()">
+        {{"COMMON.DETAILS" | translate}}
+      </button>
+    </div>
+
+    <!-- O‘ng taraf: Carousel -->
+    <div class="hero-right">
+      <div class="carousel">
+        <div class="carousel-track" #track>
+          <img src="assets/images/ehf/main1.png" />
+          <img src="assets/images/ehf/main2.png" />
+          <img src="assets/images/ehf/main3.png" />
+        </div>
+        <button class="carousel-btn prev" #prevBtn>&#10094;</button>
+        <button class="carousel-btn next" #nextBtn>&#10095;</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="esf-page">
+  <div class="container">
+    <section class="esf-section">
+      <div class="esf-section-head">
+        <h2>{{ 'ESF.TARGET.TITLE' | translate }}</h2>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px;">
+        <article class="esf-card-ser">
+          <h3>{{ 'ESF.TARGET.ITEM1' | translate }}</h3>
+        </article>
+
+        <article class="esf-card-ser">
+          <h3>{{ 'ESF.TARGET.ITEM2' | translate }}</h3>
+        </article>
+
+        <article class="esf-card-ser">
+          <h3>{{ 'ESF.TARGET.ITEM3' | translate }}</h3>
+        </article>
+
+        <article class="esf-card-ser">
+          <h3>{{ 'ESF.TARGET.ITEM4' | translate }}</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="esf-section">
+      <div class="esf-section-head">
+        <h2>{{ 'ESF.ADVANTAGES.TITLE' | translate }}</h2>
+      </div>
+
+      <div class="esf-grid esf-grid--docs">
+        <article class="esf-card">
+          <h3>{{ 'ESF.ADVANTAGES.ITEM1' | translate }}</h3>
+        </article>
+
+        <article class="esf-card">
+          <h3>{{ 'ESF.ADVANTAGES.ITEM2' | translate }}</h3>
+        </article>
+
+        <article class="esf-card">
+          <h3>{{ 'ESF.ADVANTAGES.ITEM3' | translate }}</h3>
+        </article>
+
+        <article class="esf-card">
+          <h3>{{ 'ESF.ADVANTAGES.ITEM4' | translate }}</h3>
+        </article>
+
+        <article class="esf-card">
+          <h3>{{ 'ESF.ADVANTAGES.ITEM5' | translate }}</h3>
+        </article>
+
+        <article class="esf-card">
+          <h3>{{ 'ESF.ADVANTAGES.ITEM6' | translate }}</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. ASOSIY IMKONIYATLAR (avvalgi FEATURES dan ruhlangan) -->
+    <section class="esf-section">
+      <div class="esf-section-head">
+        <h2>{{"ESF.FEATURES.TITLE" | translate}}</h2>
+      </div>
+
+      <div class="esf-grid esf-grid--features">
+        <article class="esf-feature" *ngFor="let item of featuresList">
+          <div class="icon-wrap">
+            <img [src]="item.icon" [alt]="item.title" />
+          </div>
+          <h3>{{ item.title | translate}}</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1. XIZMAT KIMLAR UCHUN + QANDAY BOSHLASH -->
+    <section class="esf-section">
+      <h2 class="esf-title">{{ 'ESF.START.TITLE' | translate }}</h2>
+
+      <div class="steps-grid">
+        <div class="step-card" *ngFor="let item of stepsCards">
+
+          <div class="step-img-wrapper" (click)="openImage(item.img)">
+            <img [src]="item.img" class="step-img" />
+          </div>
+
+          <div class="step-number">{{ item.step }}</div>
+          <p class="step-text">{{ item.text | translate }}</p>
+
+        </div>
+        <p-dialog
+            [(visible)]="previewVisible"
+            [modal]="true"
+            appendTo="body"
+            baseZIndex="10000"
+            [closable]="true"
+            [draggable]="false"
+            [resizable]="false"
+            [dismissableMask]="true"
+            [style]="{ width: '90vw', maxWidth: '1200px' }"
+            contentStyleClass="image-dialog-content"
+            header=""
+            (onHide)="previewVisible = false"
+        >
+          <img [src]="previewImage" class="dialog-image" />
+        </p-dialog>
+
+      </div>
+
+    </section>
+
+    <!-- 2. QO'LLAB-QUVVATLANADIGAN HUJJATLAR -->
+    <section class="esf-section">
+      <div class="esf-section-head">
+        <h2>{{ 'ESF.DOCS.TITLE' | translate }}</h2>
+      </div>
+
+      <div class="esf-grid esf-grid--docs">
+        <article class="esf-card" *ngFor="let doc of documentsList">
+          <img *ngIf="doc.icon" [src]="doc.icon" [ngStyle]="doc.style" alt="" />
+          <h3>{{ doc.title | translate}}</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TARIFLAR -->
+    <section class="esf-section">
+      <div class="esf-section-head">
+        <h2>{{ "ESF.PRICING.TITLE" | translate }}</h2>
+        <p>{{ "ESF.PRICING.SUBTITLE" | translate }}</p>
+      </div>
+
+      <!-- Kiruvchi hujjatlar har doim bepul -->
+      <div class="esf-incoming">
+        <span class="esf-incoming__icon"><i class="pi pi-inbox" aria-hidden="true"></i></span>
+        <div class="esf-incoming__text">
+          <b>{{ "ESF.PRICING.INCOMING_TITLE" | translate }}</b>
+          <span>{{ "ESF.PRICING.INCOMING_DESC" | translate }}</span>
+        </div>
+        <span class="esf-incoming__price">0 {{ "ESF.PRICING.CURRENCY" | translate }}</span>
+      </div>
+
+      <!-- Yuboriladigan hujjatlar: hajm oshgan sari arzonlashadi -->
+      <ol class="esf-tiers">
+        <li class="esf-tier" *ngFor="let tier of pricingTiers; let i = index" [class.esf-tier--free]="!tier.price">
+          <span class="esf-tier__step">{{ i + 1 }}</span>
+          <span class="esf-tier__period">{{ "ESF.PRICING.PER_MONTH" | translate }}</span>
+          <span class="esf-tier__range">
+            {{ (tier.to ? "ESF.PRICING.RANGE" : "ESF.PRICING.RANGE_PLUS") | translate: { from: tier.from, to: tier.to } }}
+          </span>
+
+          <div class="esf-tier__price">
+            <ng-container *ngIf="tier.price; else freeTier">
+              <b>{{ tier.price }}</b>
+              <span>{{ "ESF.PRICING.UNIT" | translate }}</span>
+            </ng-container>
+            <ng-template #freeTier>
+              <b>{{ "ESF.PRICING.FREE" | translate }}</b>
+            </ng-template>
+          </div>
+
+          <span class="esf-tier__bar" aria-hidden="true"><i [style.width.%]="tierBar(tier.price)"></i></span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="esf-section">
+      <div class="esf-section-head">
+        <h2>{{ 'ESF.FAQ.TITLE' | translate }}</h2>
+        <p>{{ 'ESF.FAQ.SUBTITLE' | translate }}</p>
+      </div>
+
+      <div class="esf-faq">
+        <details class="esf-faq-item" open>
+          <summary>{{ 'ESF.FAQ.Q1.TITLE' | translate }}</summary>
+          <p>{{ 'ESF.FAQ.Q1.ANSWER' | translate }}</p>
+        </details>
+
+        <details class="esf-faq-item" open>
+          <summary>{{ 'ESF.FAQ.Q2.TITLE' | translate }}</summary>
+          <p>{{ 'ESF.FAQ.Q2.ANSWER' | translate }}</p>
+        </details>
+
+        <details class="esf-faq-item" open>
+          <summary>{{ 'ESF.FAQ.Q3.TITLE' | translate }}</summary>
+          <p>{{ 'ESF.FAQ.Q3.ANSWER' | translate }}</p>
+        </details>
+      </div>
+    </section>
+
+
+    <section class="esf-section">
+      <div class="esf-contact-grid">
+
+        <a *ngFor="let item of contactCards" class="esf-contact-box link-box" [href]="item.link"
+          [target]="item.external ? '_blank' : ''">
+          <div class="icon-wrap">
+            <img [src]="item.icon" [alt]="item.type" />
+          </div>
+
+          <div>
+            <div class="contact-label">{{ item.label | translate}}</div>
+            <div class="contact-value">{{ item.value | translate}}</div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+<!-- </nb-layout-column>
+</nb-layout> -->

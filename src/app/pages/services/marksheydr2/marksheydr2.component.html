@@ -1,0 +1,61 @@
+<div class="marksheydr2-page">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="title-block">
+      <h1 class="main-title">
+        Professional
+        <span>Marksheyderlik xizmati</span>
+      </h1>
+
+      <p class="subtitle">
+        Har metrda yuqori aniqlik, har loyihada mukammal natija — kon sanoati
+        uchun zamonaviy marksheyderlik xizmatlari
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value">10+</div>
+        <div class="stat-label">Yillik tajriba</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-value">300+</div>
+        <div class="stat-label">Yakunlangan loyihalar</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Qo‘llab-quvvatlash</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div
+        class="service-card"
+        *ngFor="let card of cards"
+        (click)="openCard(card.route)"
+      >
+        <div class="card-pattern"></div>
+
+        <div class="card-icon">
+          <i [class]="card.icon"></i>
+        </div>
+
+        <div class="card-title">
+          {{ card.title }}
+        </div>
+
+        <div class="card-description">
+          {{ card.description }}
+        </div>
+
+        <div class="card-link">
+          Batafsil
+          <i class="pi pi-arrow-right"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

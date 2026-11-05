@@ -1,0 +1,32 @@
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+:host ::ng-deep .p-datatable-table {
+  min-width: 1200px;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+  overflow-x: auto;
+}
+
+.arizalar {
+  margin: 10px 0;
+  font-size: 23px;
+}
+
+.filter-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--surface-card);
+  border-radius: 8px;
+}
+
+.filter-wrapper input {
+  width: 220px;
+}

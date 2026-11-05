@@ -1,0 +1,293 @@
+/* NAVBAR */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+
+  background: linear-gradient(
+    90deg,
+    rgba(37, 100, 235, 0.493) 0%,
+    rgba(255, 255, 255, 0.767) 40%,
+    rgba(255, 255, 255, 0.87) 60%,
+    rgba(37, 100, 235, 0.13) 100%
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav-container {
+  width: 1400px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 15px 10px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.logo-icon {
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.logo-text {
+  width: 170px;
+  height: 60px;
+}
+
+.logo-sub {
+  color: #111827;
+  -webkit-text-fill-color: #111827;
+}
+
+/* DESKTOP MENU */
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 500;
+  font-size: 20px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.menu a:hover {
+  color: #2563eb;
+}
+
+/* Barcha active linklar uchun umumiy stil */
+a.active {
+  color: #2563eb !important;
+  font-weight: 600;
+}
+
+/* Desktop uchun pastki chiziq */
+.menu.desktop a.active {
+  padding-bottom: 2px;
+}
+
+a.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none; /* click ham ishlamaydi */
+}
+
+/* Mobile uchun fon rangi */
+.mobile-menu a.active {
+  background-color: #dbeafe;
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+/* BUTTON */
+
+.start-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 20px;
+  padding-top: 13px;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+  transition: 0.2s;
+}
+
+.start-btn:hover {
+  background: #1d4ed8;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu {
+  position: absolute;
+  top: 97px;
+  left: 0;
+  right: 0;
+
+  background: white;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+
+  /* START STATE */
+
+  opacity: 0;
+
+  transform: translateY(-80px) scale(0.96);
+
+  filter: blur(8px);
+
+  pointer-events: none;
+
+  /* PROFESSIONAL MOTION */
+
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s ease,
+    filter 0.45s ease;
+}
+
+/* OPEN STATE */
+
+.mobile-menu.open {
+  opacity: 1;
+
+  transform: translateY(0) scale(1);
+
+  filter: blur(0);
+
+  pointer-events: auto;
+}
+
+.mobile-menu a,
+.mobile-menu button {
+  opacity: 0;
+  transform: translateY(-20px);
+
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease;
+}
+
+.mobile-menu.open a,
+.mobile-menu.open button {
+  opacity: 1;
+  transform: translateY(0);
+  cursor: pointer;
+}
+.mobile-menu a:hover {
+  color: #2563eb;
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.burger:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.burger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  gap: 5px;
+  position: relative;
+}
+
+.line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #333;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+/* OPEN holati — X belgisi */
+.burger-icon.open .line-1 {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger-icon.open .line-2 {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.burger-icon.open .line-3 {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.flags-boxs{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .desktop {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+}
+
+/* HOME — asosiy saytga qaytish (lang switcher'dan keyin) */
+.menu a.home-btn,
+.mobile-menu a.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+.menu a.home-btn:hover,
+.mobile-menu a.home-btn:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.mobile-menu a.home-btn--wide {
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  align-self: flex-start;
+  font-size: 16px;
+}

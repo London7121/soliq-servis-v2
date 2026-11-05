@@ -1,0 +1,2603 @@
+{
+  "HEADER": {
+    "LOGIN": "Kirish",
+    "LOGO": "Soliq-servis",
+    "LOGOC": "aksiyadorlik jamiyati",
+    "KALENDAR": "Soliq kalendari"
+  },
+  "NAV": {
+    "INDIVIDUALS": "Jismoniy shaxs",
+    "MOBILE-APP": "Soliq.uz ilovani yuklash",
+    "ENTREPRENEURS": "Yakka tartibdagi tadbirkor",
+    "LEGAL": "Yuridik shaxs",
+    "OPEN_DATA": "Ochiq ma'lumotlar",
+    "NEWS": "YANGILIKLAR",
+    "ANNOUNCEMENTS": "E'lonlar",
+    "REGION_DATA": "Hududiy bo'linmalar",
+    "CONTACTS": "ALOQA",
+    "ALL_DISTRICTS": "Barcha tumanlar",
+    "DOCUMENTS": "Me'yoriy hujjatlar",
+    "CORRUPTION": "Korrupsiyaga qarshi kurash",
+    "PRODANDSERVICES": "Mahsulotlar va xizmatlar"
+  },
+  "ANNOUNCEMENTS": {
+    "email": "Ma'lumotlaringizni elektron pochta servis@soliq.uz manziliga yuboring!",
+    "tasks": "Asosiy vazifalar",
+    "requirements": "Talablar",
+    "benefits": "Afzalliklar",
+    "basic_functions": " Asosiy funksiyalar",
+    "yoriqnoma": "Lavozim yo'riqnomasi",
+    "annc_disabled": "Mazkur bo'sh ish o'rni {{ date }} sanadan yopildi",
+    "annc_closed_info": "Mazkur e'lon {{ date }} sanadan yopildi"
+  },
+  "FOOTER": {
+    "ABOUT": "Jamiyat haqida",
+    "CONTACTS": "Bog'lanish",
+    "COMPANY": "\"Soliq-servis\" AJ",
+    "ADDRESS": "Toshkent sh.,Chilonzor tumani, Muqimiy ko'chasi 166",
+    "EMAIL": "Email:",
+    "PHONE": "Telefon:",
+    "CALLCENTER": "Call-markaz:",
+    "SOCIALS": "Ijtimoiy tarmoqlar",
+    "LINKS": {
+      "HOME": "Bosh sahifa",
+      "SERVICES": "Xizmatlar",
+      "SERVICES_ALL": "Barcha xizmatlar",
+      "ABOUT": "Biz haqimizda",
+      "JOBS": "Ish o'rinlari",
+      "OFFER": "Ommaviy oferta",
+      "CHARTER": "Nizom",
+      "PRIVACY": "Maxfiylik",
+      "FAQ": "Savol-Javob"
+    }
+  },
+  "QR_POPUP": {
+    "TITLE": "QR kodni skaner qiling",
+    "DESCRIPTION": "Ushbu QR-kod orqali xizmatlarimiz haqida to‘liq ma’lumot olishingiz mumkin."
+  },
+  "QR_PAGE": {
+    "TITLE": "QR-kod orqali xizmatlar",
+    "DESCRIPTION": "Qr-kod orqali ijtimoiy tarmoq va hududiy manzillarimizga o‘ting.",
+    "CLICK": "Qr-kod ustiga bosing",
+    "FEATURES": {
+      "FAST_INFO": "Tezkor maʼlumot",
+      "OFFICIAL": "Rasmiy xizmatlar",
+      "SECURE": "Xavfsiz va ishonchli"
+    }
+  },
+  "HOME": {
+    "SUPPORT": "Qo'llab-quvvatlash",
+    "ONLINE_SERVICES": "Onlayn xizmatlar",
+    "AVAILABILITY": "Mavjudlik",
+    "USERS": "Foydalanuvchilar",
+    "NEWS": "Yangiliklar",
+    "ALL_NEWS": "Batafsil yangiliklar",
+    "Performance_Indicators": "Faoliyat ko‘rsatkichlari",
+    "PREV": "Oldingi",
+    "NEXT": "Keyingi",
+    "PRODUCTS": "Mahsulotlar",
+    "DD": {
+      "PERSONAL": "Shaxsiy kabinet",
+      "PAY_TAXES": "Soliqlarni to'lash",
+      "KPP": "JShShIR aniqlash",
+      "APPLY": "Ariza yuborish",
+      "RESIDENCY_PERSON": "Rezidentlik ma'lumotnomasi",
+      "ALL_PERSONAL": "Jismoniy shaxslar uchun barcha xizmatlar",
+      "KKM_INFO": "Online  NKM va virtual kassa ma'lumoti",
+      "EDS_PAY": "E-imzo olish",
+      "ALL_IE": "Yakka tartibdagi tadbirkorlar uchun barcha xizmatlar",
+      "ESF_SERVICE": "Elektron hisobvaraq-faktura (EHF) xizmati",
+      "ALL_LEGAL": "Yuridik shaxslar uchun barcha xizmatlar",
+      "IP_PERSONAL": "Tadbirkor kabineti",
+      "CALC_PATENT": "Patent hisoblash",
+      "ONLINE_REG": "Onlayn ro'yxatdan o'tish",
+      "CLEAR_BUSINESS": "Ochiq biznes",
+      "LEGAL_PERSONAL": "Yuridik shaxs kabineti",
+      "CHECK_INVOICES": "Hisob-fakturalarni tekshirish"
+    },
+    "PROD": {
+      "HELP": "Soliq to'lovchilarga yordam va buxgalteriya xizmati",
+      "ESF": "Elektron hujjat almashinuvi",
+      "VCASH": "Virtual kassa",
+      "APP": "Soliq mobil ilovasi",
+      "TAXPAY": "Quyoshli xonadon va ijtimoiy keshbek",
+      "TAXFREE": "Tax Free",
+      "SURVEYING": "Marksheyderlik xizmati",
+      "RESIDENCY": "Rezidentlik sertifikati",
+      "CALL-CENTER": "Call-markaz"
+    },
+    "OPERATORS": {
+      "TITLE": "Call-markaz operatorlari bandlik holati",
+      "BUSY": "Band operatorlar",
+      "FREE": "Bo‘sh operatorlar",
+      "ARIA_BUSY": "Band operatorlar {{percent}}",
+      "ARIA_FREE": "Bo‘sh operatorlar {{percent}}"
+    },
+    "MAP": {
+      "REGIONS": {
+        "UZB-AN": "Andijon",
+        "UZB-AS": "",
+        "UZB-BU": "Buxoro",
+        "UZB-FA": "Farg'ona",
+        "UZB-JI": "Jizzax",
+        "UZB-NG": "Namangan",
+        "UZB-NW": "Navoiy",
+        "UZB-QA": "Qashqadaryo",
+        "UZB-QR": "Qoraqalpog'iston Respublikasi",
+        "UZB-SA": "Samarqand",
+        "UZB-SI": "Sirdaryo",
+        "UZB-SU": "Surxondaryo",
+        "UZB-TK": "Toshkent (shahar)",
+        "UZB-TO": "Toshkent (viloyat)",
+        "UZB-XO": "Xorazm"
+      },
+      "ADDRESSES": {
+        "UZB-TK": "Shayxontohur tumani, Abay ko'chasi, 4-uy"
+      }
+    },
+    "REGIONAL_MAP": {
+      "TITLE": "Hududiy bo‘limlar",
+      "MANAGEMENT": "Hududiy bo‘limlar",
+      "POSITION": "Lavozim",
+      "ADDRESS": "Manzil",
+      "PHONE": "Telefon",
+      "RECEPTION": "Qabul kunlari",
+      "QR": {
+        "NAME": "Qoraqalpog‘iston Respublikasi Hududiy bo‘linmasi",
+        "POSITION": "Bo‘lim boshlig‘i",
+        "ADDRESS": "Nukus shaxar, T.Qayipbegenov ko‘chasi, 23- uy",
+        "RECEPTION": "Dush-Jum 09:00 – 18:00"
+      },
+      "DATA": {
+        "uz-tk": {
+          "NAME": "Shayxontohur tumani,Abay ko'chasi, 4A-uy Hududiy bo‘linmasi",
+          "DIRECTOR": "Vakant",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy ko‘chasi, 166-uy",
+          "PHONE": "",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-to": {
+          "NAME": "Toshkent viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Vakant",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Nurafshon shahri, Yangiobod ko‘chasi",
+          "PHONE": "",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-sa": {
+          "NAME": "Samarqand viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Davurov Davronbek Formonovich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Samarqand shahri, Gagarin ko‘chasi, 85-A uy",
+          "PHONE": "+998(93) 333-52-72",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-nw": {
+          "NAME": "Navoiy viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Ro‘zimurodov Uchqun Norchayevich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Navoiy shahri, Navoiy ko‘chasi, 27-b uy",
+          "PHONE": "+998(91) 632-65-73",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-an": {
+          "NAME": "Andijon viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Maxammadjonov Isroiljon Maribjon o‘g‘l",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Andijon shahri, Oltinko‘l ko‘chasi, 1- uy",
+          "PHONE": "",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-ng": {
+          "NAME": "Namangan viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Fazliddinov Mirjalol Fayzullo o‘g‘li",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Namangan shahri, Marg‘ilon ko‘chasi, 14- uy",
+          "PHONE": "+998(94) 437-88-33",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-bu": {
+          "NAME": "Buxoro viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Po‘latov Ulug‘bek Mardonovich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Buxoro shahri, Muhammad Iqbol ko‘chasi, 14- uy",
+          "PHONE": "+998(93) 450-07-33",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-su": {
+          "NAME": "Surxondaryo viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Hudayberdiyev Umid Kuvondikovich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Termiz shahri, Taraqqiyot ko‘chasi, 9- uy",
+          "PHONE": "+998(99) 715-27-27",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-ji": {
+          "NAME": "Jizzax viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Begimqulov Istam Tog‘aymuratovich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Jizzax shahri, Sh. Rashidov ko‘chasi, 16- uy",
+          "PHONE": "+998(94) 967-89-07",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-qr": {
+          "NAME": "Qoraqalpog‘iston Respublikasi Hududiy bo‘linmasi",
+          "DIRECTOR": "Egamberdiyev Mansurbek Atabekovich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Nukus shaxar, T.Qayipbegenov ko‘chasi, 23- uy",
+          "PHONE": "+998(91) 303-67-00",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-fa": {
+          "NAME": "Farg‘ona viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Boybo‘sinov Jahongir Ahmadovich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Farg‘ona shahri, Sayilgoh ko‘chasi, 31- uy",
+          "PHONE": "+998(90) 901-03-82",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-xo": {
+          "NAME": "Xorazm viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Hudaybergenov Qudrat Baltabaevich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Urganch shahri, I.Karimov ko‘chasi, 124- uy",
+          "PHONE": "+998(91) 276-55-36",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-qa": {
+          "NAME": "Qashqadaryo viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Hasanov Suhrob Quvvatovich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Qarshi shahri, I.Karimov ko‘chasi, 805- uy",
+          "PHONE": "+998(99) 893-90-01",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        },
+        "uz-si": {
+          "NAME": "Sirdaryo viloyat Hududiy bo‘linmasi",
+          "DIRECTOR": "Ismanov Farrux Turg‘unboyevich",
+          "POSITION": "Bo‘lim boshlig‘i",
+          "ADDRESS": "Guliston shahri, I.Karimov ko‘chasi, 41- uy",
+          "PHONE": "+998(77) 070-99-69",
+          "RECEPTION": "Dush-Jum 09:00 – 18:00"
+        }
+      }
+    },
+    "STATS": {
+      "E_INVOICE_USERS": "Elektron hisobvaraq-fakturalardan foydalanuvchilar soni",
+      "REGIONAL_SERVICES": "Hududiy bo‘limlar xodimlari tomonidan ko‘rsatilgan xizmatlar soni",
+      "CALLS_TOTAL": "Call-markazga kelib tushgan murojaatlar soni",
+      "year_period": "2025-yil (yillik)",
+      "year_period1": "2025-yil (yil yakuni bilan)",
+      "month_period_oct": "2026-yil (oktabr oyiga)"
+    }
+  },
+  "LOGIN": {
+    "ADMIN_PANEL": "Administrator paneli",
+    "USERNAME": "Foydalanuvchi nomi",
+    "USERNAME_PLACEHOLDER": "Foydalanuvchi nomini kiriting",
+    "PASSWORD": "Parol",
+    "PASSWORD_PLACEHOLDER": "Parolni kiriting",
+    "FILL_ALL": "Barcha maydonlarni to'ldiring",
+    "SIGNIN": "Tizimga kirish",
+    "TEST_DATA": "Sinov ma'lumotlari",
+    "LOGIN": "Login:",
+    "PASS": "Parol:"
+  },
+  "COMMON": {
+    "BACK_TO_LIST": "Ro'yxatga qaytish",
+    "SAVE": "Saqlash",
+    "ADD": "Qo'shish",
+    "CANCEL": "Bekor qilish",
+    "NO_NAME": "Nomsiz",
+    "N": "T/r",
+    "DATE": "Sana",
+    "ACTIONS": "Amallar",
+    "EDIT": "Tahrirlash",
+    "DELETE": "O'chirish",
+    "CONFIRM_DELETE": "Yozuvni o'chirishni tasdiqlaysizmi?",
+    "CHECK_DATA": "Kiritilgan ma'lumotlarni tekshiring",
+    "STATUS": "Holat",
+    "ACTIVE": "Faol",
+    "BLOCKED": "Bloklangan",
+    "DETAILS": "Batafsil",
+    "DOWNLOAD": "Yuklab olish"
+  },
+  "ADS": {
+    "EDIT": {
+      "TITLE_EDIT": "Reklamani tahrirlash",
+      "TITLE_NEW": "Yangi reklama yozuvi",
+      "NAME": "Nomi",
+      "NAME_ERROR": "Nomini kiriting (kamida 2 belgi)",
+      "FILE": "Fayl (rasm)",
+      "CHOOSE_FILE": "Fayl tanlang",
+      "NO_FILE": "Fayl tanlanmagan",
+      "HINT": "PNG/JPG, tavsiya etilgan nisbat 16:9",
+      "PREVIEW": "Oldindan ko'rish",
+      "PREVIEW_EMPTY": "Fayl tanlangandan so'ng ko'rinadi",
+      "STATE_EDIT": "Tahrirlash",
+      "STATE_NEW": "Yangi yozuv"
+    },
+    "LIST": {
+      "TITLE": "Reklama",
+      "ADD": "Yozuv qo'shish",
+      "NAME": "Nomi"
+    },
+    "TITLE": "Bizning hamkorlar"
+  },
+  "NEWS": {
+    "TITLE": "Yangiliklar",
+    "POPULAR": "Ommabop",
+    "EDIT": {
+      "TITLE_EDIT": "Yangilikni tahrirlash",
+      "TITLE_NEW": "Yangilik yaratish",
+      "TITLE_RU": "Sarlavha (RU)",
+      "TITLE_UZ": "Sarlavha (UZ)",
+      "TITLE_EN": "Sarlavha (EN)",
+      "BODY_RU": "Matn (RU)",
+      "BODY_UZ": "Matn (UZ)",
+      "BODY_EN": "Matn (EN)",
+      "TITLE_REQUIRED": "Sarlavha majburiy",
+      "TITLE_MIN": "Kamida 3 belgi",
+      "BODY_REQUIRED": "Matn majburiy",
+      "BODY_MIN": "Kamida 10 belgi",
+      "FILE": "Fayl (rasm)",
+      "CHOOSE_FILE": "Fayl tanlang",
+      "NO_FILE": "Fayl tanlanmagan"
+    },
+    "LIST": {
+      "CREATE": "Yangilik yaratish",
+      "TITLE": "Sarlavha"
+    }
+  },
+  "ADMIN": {
+    "TITLE": "Admin panel",
+    "CONTENT": "Kontent",
+    "USERS": "Foydalanuvchilar",
+    "ROLES": "Rollar",
+    "SETTINGS": "Sozlamalar",
+    "LOGS": "Jurnallar",
+    "LOGOUT": "Chiqish"
+  },
+  "CONTACTS": {
+    "TITLE": "Aloqa",
+    "SUBTITLE": "Biz bilan bog'lanishning qulay yo'lini tanlang",
+    "ADDRESS": "Manzil",
+    "PHONE": "Telefon",
+    "MOBILE_PHONE": "Mobil telefon",
+    "INTERNAL_PHONE": "Ichki IP raqam",
+    "CALLCENTER": "Yagona call-markaz",
+    "ON_MAP": "Xaritada",
+    "TG_CHANNEL": "Telegram kanal",
+    "TG_CHAT": "Telegram chat",
+    "WEBSITE": "Web-sayt"
+  },
+  "ABOUT": {
+    "TITLE": "Jamiyat haqida",
+    "P1": "Davlat, biznes va fuqarolar o'rtasidagi hamkorlikning shaffofligi va samaradorligini oshirish uchun ochiq servislar va raqamli infratuzilmani rivojlantiramiz.",
+    "P2": "Ustuvor yo'nalishlar: ishonchlilik, xavfsizlik, foydalanuvchi qulayligi va ma'lumotlarning ochiqligi."
+  },
+  "PURPOSE": {
+    "TITLE": "Jamiyat faoliyatining predmeti va maqsadlari",
+    "INTRO": "\"Soliq-Servis\" aksiyadorlik jamiyati tijorat tashkiloti bo'lib, uning asosiy maqsadi moliyaviy-xo'jalik faoliyatidan foyda olishdir.",
+    "LEAD": "O'z faoliyatining maqsad va vazifalariga erishish uchun \"Soliq-Servis\" aksiyadorlik jamiyati quyidagi faoliyat turlarini amalga oshiradi:",
+    "ACTIVITY_1": "Soliq to'lovchilarga elektron hisobvaraq-fakturalarni yuritish qoidalari bo'yicha tushuntirish beradi",
+    "ACTIVITY_2": "Soliq to'lovchilarga soliq hisobotlarini to'g'ri to'ldirish bo'yicha ma'lumotlar beradi hamda interaktiv xizmatlarni amalga oshiradi",
+    "ACTIVITY_3": "Jismoniy va yuridik shaxslarga soliq qonunchiligi yuzasidan maslahatlar beradi",
+    "ACTIVITY_4": "\"Soliq-Servis\" aksiyadorlik jamiyati tomonidan soliq to'lovchilarga ko'rsatilayotgan servis xizmatlari sifatini oshirish maqsadida, faoliyatining ayrim jarayonlarini autsorsing shartnomalari asosida boshqa korxonalarga taqdim etadi",
+    "ACTIVITY_5": "Chet el fuqarolariga \"Tax free\" tizimi haqida batafsil ma'lumot beradi, QQS summasini qaytarish bilan bog'liq tartib-qoidalar haqida tushuntirish beradi",
+    "ACTIVITY_6": "O'tgan kalendar oyda chet el fuqarolari tomonidan soliq organlarining maxsus mobil ilovasida ro'yxatdan o'tkazilgan fiskal belgili cheklar to'g'risidagi axborot va ular bo'yicha qaytarilgan QQS summasi bo'yicha buyurtmalar haqqoniyligini tekshiradi",
+    "ACTIVITY_7": "Soliq to'lovchilarga soliq majburiyatlarini bajarishda texnik jihatdan ko'maklashadi",
+    "ACTIVITY_8": "Xo'jalik yurituvchi sub'ektlarga texnik xizmat ko'rsatish faoliyatini amalga oshiradi",
+    "ACTIVITY_9": "Marksheyderlik faoliyatini amalga oshiradi",
+    "ACTIVITY_10": "Jamiyat direktorining buyrug'i bilan aksiyadorlik jamiyati qoshida sport klublari va faoliyat yo'nalishiga doir sohaviy tuzilmalar tashkil etadi",
+    "ACTIVITY_11": "Qonunchilikda taqiqlanmagan boshqa barcha faoliyat turlari bilan shug'ullanish"
+  },
+  "AWARDS": {
+    "TITLE": "Jamiyat faoliyatining predmeti va maqsadlari",
+    "Y2024": "2024-yil brendi",
+    "Y2023": "Raqamlashtirishga qo'shgan hissasi uchun sohaviy mukofot.",
+    "Y2022": "Loyihaning ijtimoiy ahamiyati uchun hukumat minnatdorchiligi.",
+    "Y2021": "Ochiq ma'lumotlar bo'yicha eng yaxshi amaliyot uchun diplom."
+  },
+  "DATASETS": {
+    "TITLE": "Ochiq ma'lumotlar",
+    "CATALOG": "To'plamlar katalogi",
+    "CATALOG_DESC": "CSV, JSON, XLSX. Ochiq litsenziyalar, versiyalar, yangilanishlar.",
+    "API_DESC": "REST endpointlar, kalitlar, limitlar, SLA va so'rov namunalari.",
+    "DOCS": "Hujjatlar",
+    "DOCS_DESC": "Ma'lumotlar sxemalari, maydon ta'riflari, xato kodlari.",
+    "ITEMS": {
+      "I1": "2024-yil bo‘yicha Moliyaviy natijalar to'g'risidagi hisobot",
+      "I2": "2025-yil 1-chorak bo‘yicha Moliyaviy natijalar to'g'risidagi hisobot",
+      "I3": "2025-yil 2-chorak bo‘yicha Moliyaviy natijalar to'g'risidagi hisobot",
+      "I4": "Xaridlar 2024-yil",
+      "I5": "Biznes reja 2025-yil",
+      "I6": "Korxonalar va ularga qarashli korxonalarning nosohaviy aktivlari",
+      "I7": "Buxgalteriya balansi 2024-yil",
+      "I8": "2025-yildagi Asosiy ko‘rsatkichlarning yagona yig‘ma hisoboti",
+      "I9": "Bo‘sh ish o‘rinlari, ishga qabul qilish shartlari, nomzodlarga qo‘yiladigan talablar to‘g‘risidagi ma’lumotlar",
+      "I10": "Korxonaning lokal hujjatlari",
+      "I11": "Korxonaning affilangan shaxslari va yakuniy manfaatdor shaxslari (benefitsiarlari) roʻyxati",
+      "I12": "Korxonaning ichki hujjatlari",
+      "I13": "Yuqori turuvchi korxonalarning yigʻilish bayonnomalari oʻtkazilishi sanasi, vaqti, oʻtkaziladigan joyi, masalalar va qabul qilingan qarorlar toʻgʻrisidagi maʻlumotlar",
+      "I14": "Korxonalar tomonidan oʻtkaziladigan tanlovlar (tenderlar) yoki kimoshdi savdolari toʻgʻrisidagi maʻlumotlar",
+      "I15": "Korxonaning nosohaviy aktivlari va ular toʻgʻrisidagi asosiy axborotlar",
+      "I16": "Korxonaning boshqaruv sohasi boshqaruv qoidalariga muvofiqligi toʻgʻrisidagi axborotlar",
+      "I17": "Xaridlar va import evaziga xaridlarning toʻliq roʻyxati toʻgʻrisidagi maʻlumotlar",
+      "I18": "Korxonaning boshqaruv organlari umumiy yigʻilishida qabul qilingan qarorlar",
+      "I19": "Korxonaning faoliyatini baholash natijalari toʻgʻrisidagi axborotlar",
+      "I20": "Affillangan shaxslar bilan tuzilgan va yirik bitimlar toʻgʻrisidagi maʻlumotlar",
+      "I21": "Boshqaruv va nazorat organlariga toʻlangan ragʻbatlantirish miqdorlari toʻgʻrisidagi maʻlumotlar",
+      "I22": "Yirik bitimlar va manfaatdor/affillangan shaxslar bilan bitimlar tuzilganda"
+    }
+  },
+  "HQ": {
+    "TITLE": "Markaziy apparat",
+    "P1": {
+      "NAME": "Toshpulatov Akmal Shoniyoz o‘g‘li",
+      "ROLE": "Dasturiy mahsullar bilan ishlash va biznes jarayonlarini raqamlashtirish boʻlimi boshligʻi",
+      "PHONE": "+99871 202 32 82 (605)",
+      "ADDRESS": "Toshkent shahri,Chilonzor t., Muqimiy ko‘chasi, 166-uy"
+    },
+    "P2": {
+      "NAME": "Turisbekova Madinabonu Baymuratovna",
+      "ROLE": "Soliq xizmatining yagona axborot-maslahat \"Call-markazi\" bo'lim boshlig'i",
+      "PHONE": "+99871 202 32 82 (658)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P3": {
+      "NAME": "Boytemirov Abror Mahammadi o'g'li",
+      "ROLE": "Direktor o'rinbosari",
+      "PHONE": "+99871 202 32 82 (602)",
+      "ADDRESS": "Toshkent shahri,Chilonzor t., Muqimiy ko’chasi, 166-uy"
+    },
+    "P4": {
+      "NAME": "Sultonov Raxmatilla Xudaybergan o'g'li",
+      "ROLE": "Toʻlov tizimi va marketing boʻlimi boshlig’i",
+      "PHONE": "+99871 202 32 82 (606)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P5": {
+      "NAME": "Turg'unzoda Mohichehra Yunusali qizi",
+      "ROLE": "Bosh yuriskonsult",
+      "PHONE": "+99871 202 32 82 (616)",
+      "ADDRESS": "Toshkent shahri,Chilonzor t., Muqimiy ko’chasi, 166-uy"
+    },
+    "P6": {
+      "NAME": "To‘rayev Ibrat Akram o‘g‘li",
+      "ROLE": "Buxgalteriya hisobi boʻlimi boshlig‘i - bosh hisobchisi",
+      "PHONE": "+99871 202 32 82 (610)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P7": {
+      "NAME": "Xolmurodov Azamat Islom o'g'li",
+      "ROLE": "To'lov tizimini rivojlantirish sho'basi boshlig'i",
+      "PHONE": "+99871 202 32 82 (663)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P8": {
+      "NAME": "Raxmatullayev Shuxrat Abdumitalovich ",
+      "ROLE": "Komplayens nazorat sho'basi boshlig'i",
+      "PHONE": "+998(71)202-32-82(620)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P9": {
+      "NAME": "Tulayev Mirmaxmud Mirzaaxmadovich",
+      "ROLE": "Strategik rejalashtirish va yigʻma axborot-tahlil bo'limi boshligʻi",
+      "PHONE": "+99871 202 32 82 (619)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P10": {
+      "NAME": "Mustafakulova Nilufar Adhamovna",
+      "ROLE": "Kadrlar bilan ishlash bo‘yicha bosh mutaxassis",
+      "PHONE": "+998(71)202-32-82(618)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P11": {
+      "NAME": "Ismanov Farrux Turgunbayevich",
+      "ROLE": "Soliq toʻlovchilarga xizmat koʻrsatish boʻyicha hududiy boʻlinmalar faoliyatini muvofiqlashtirish boʻlimi boshlig‘i",
+      "PHONE": "+998(71)202-32-82(664)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P13": {
+      "NAME": "Vakant",
+      "ROLE": "Marksheyderlik xizmati boʻlimi boshlig‘i",
+      "PHONE": "+99871 202 32 82 (787)",
+      "ADDRESS": "Toshkent shahar,Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P14": {
+      "NAME": "Asadov Shuxrat Raupovich",
+      "ROLE": "Axborot-kommunikatsiya texnologiyalari va raqamlashtirish boshqarmasi boshlig‘i",
+      "PHONE": "+99871 202 32 82 (788)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P15": {
+      "NAME": "Xo'janazarov Mehron Firo'zzoda",
+      "ROLE": "Murojaatlar bilan ishlash va ijro nazorati boʻyicha bosh mutaxassisi",
+      "PHONE": "+99871 202 32 82 (604)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P16": {
+      "NAME": "Kabilova Shoista Maxmudjanovna",
+      "ROLE": "Chet el fuqarolariga qo‘shilgan qiymat solig‘ini qaytarish bo‘yicha “Tax free” filiali Qoʻshilgan qiymat soligʻini qaytarish boʻyicha xizmat koʻrsatish boʻlimi boshlig‘i",
+      "PHONE": "+99871 202 32 82 (617)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P17": {
+      "NAME": "Kodirov Ulug‘bek Xomitdjonovich",
+      "ROLE": "Ichki audit xizmati bosh auditor",
+      "PHONE": "+99871 202 32 82 (662)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P18": {
+      "NAME": "Xasanov Xojiakbar Akramdjanovich",
+      "ROLE": "Soliq xizmatining yagona axborot-maslahat \"Call-markazi\" bo'lim boshlig'i o'rinbosari",
+      "PHONE": "+99871 202 32 82 (659)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P19": {
+      "NAME": "Saydaliyev Fazliddin Ulugʻbekovich",
+      "ROLE": "Kadrlar bilan ishlash bo‘limi boshlig‘i",
+      "PHONE": "+99871 202 32 82 (618)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P20": {
+      "NAME": "Sultonov Jamshid Farmonovich",
+      "ROLE": "Tovar (xizmat)larning bozor narxini aniqlash boʻyicha xizmatlar koʻrsatish boʻlimi boshlig‘i",
+      "PHONE": "+99871 202 32 82 (612)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P21": {
+      "NAME": "Atakulov Asliddin Salaxitdinovich",
+      "ROLE": "Fermer xoʻjaliklariga xizmat koʻrsatish boʻyicha hududiy boʻlinmalar faoliyatini muvofiqlashtirish boʻlimi boshlig‘i",
+      "PHONE": "+99871 202 32 82 (705)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P22": {
+      "NAME": "Saidov Olimjon Malikovich",
+      "ROLE": "\"Soliq-servis\" aksiyadorlik jamiyati soliq toʻlovchilarga buxgalteriya xizmatlari koʻrsatish boʻlimi boshlig‘i",
+      "PHONE": "+99871 202 32 82 (461)",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P23": {
+      "NAME": "Sayqanov Zarif Yaxshiboyevich",
+      "ROLE": "\"Soliq-servis\" aksiyadorlik jamiyati Buxgalteriya hisobi boʻlimi bosh mutaxassisi",
+      "PHONE": "",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P24": {
+      "NAME": "Abdullayev Bunyod Nishonovich",
+      "ROLE": "\"Soliq-servis\" aksiyadorlik jamiyati Fermer xoʻjaliklariga xizmat koʻrsatish boʻyicha hududiy boʻlinmalar faoliyatini muvofiqlashtirish boʻlimi bosh mutaxassisi",
+      "PHONE": "",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P25": {
+      "NAME": "Qo‘chqarov Dilmurod Alijon o‘g‘li",
+      "ROLE": "\"Soliq-servis\" aksiyadorlik jamiyati Korporativ maslahatchi",
+      "PHONE": "",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P26": {
+      "NAME": "Rahmatullayev Umidjon Xayrulla o‘g‘li",
+      "ROLE": "\"Soliq-servis\" aksiyadorlik jamiyati soliq to‘lovchilarga xizmat ko‘rsatish markazi boshlig‘i",
+      "PHONE": "",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    },
+    "P27": {
+      "NAME": "Maxmudov Abduqahhor Xusanboyevich",
+      "ROLE": "\"Soliq-servis\" aksiyadorlik jamiyati soliq toʻlovchilarga xizmat koʻrsatish boʻyicha hududiy boʻlinmalar faoliyatini muvofiqlashtirish boʻlimi Dasturiy mahsullarni takomillashtirish boʻyicha loyiha menejerlari shoʻbasi boshlig‘i",
+      "PHONE": "",
+      "ADDRESS": "Toshkent shahar, Chilonzor t., Muqimiy koʼchasi, 166-uy"
+    }
+  },
+  "LEADERSHIP": {
+    "TITLE": "Rahbariyat",
+    "CHAIR": "Rais",
+    "CHAIR_DESC": "Umumiy boshqaruv, strategik tashabbuslar, davlat organlari bilan hamkorlik.",
+    "FIRST_DEP": "Birinchi o‘rinbosar",
+    "FIRST_DEP_DESC": "Raqamlashtirish loyihalari, arxitektura, standartlar va xavfsizlik.",
+    "DEP": "O‘rinbosar",
+    "DEP_DESC": "Hududlar bilan ishlash, operasion faoliyat, xizmatlar sifati.",
+    "SCHEDULE_WORKDAYS": "Ish vaqti",
+    "SCHEDULE_WORKDAYS_VALUE": "Dushanba – Juma, 9:00 – 18:00",
+    "SCHEDULE_LUNCH": "Tushlik vaqti",
+    "SCHEDULE_LUNCH_VALUE": "13:00 – 14:00",
+    "SCHEDULE_WEEKEND": "Dam olish kunlari",
+    "SCHEDULE_WEEKEND_VALUE": "Shanba, Yakshanba va bayram kunlari",
+    "SCHEDULE_RECEPTION": "Qabul kunlari",
+    "SCHEDULE_RECEPTION_VALUE": "Seshanba, 15:00 – 17:00",
+    "PROFILE": {
+      "NAME": "Bazarov Xurshid Mirzajanovich",
+      "POSITION": "Direktor",
+      "BIO": "Tarjimai hol",
+      "PHONE_TITLE": "Telefon raqami:",
+      "PHONE": "+99871 202 32 82 (600)",
+      "ADDRESS_TITLE": "Manzil:",
+      "ADDRESS": "Toshkent sh.,Chilonzor t., Muqimiy ko’chasi, 166-uy"
+    },
+    "BIO": {
+      "T1": {
+        "Y": "2006-2007 yy.",
+        "T": "Surxondaryo viloyati davlat soliq boshqarmasi Axborot tizimlari bo'limi davlat soliq bosh inspektori"
+      },
+      "T2": {
+        "Y": "2007-2008 yy.",
+        "T": "Surxondaryo viloyati davlat soliq boshqarmasi Respublika yo'l jamg'armasiga mablag'lar to'planishini tahlil va nazorat qilish sho'basi boshlig'i"
+      },
+      "T3": {
+        "Y": "2008-2011 yy.",
+        "T": "Surxondaryo viloyati davlat soliq boshqarmasi Axborot tizimlari bo'limi boshlig'i"
+      },
+      "T4": {
+        "Y": "2011-2012 yy.",
+        "T": "Surxondaryo viloyati Termiz shahar davlat soliq inspeksiyasi boshlig'i o'rinbosari"
+      },
+      "T5": {
+        "Y": "2012-2014 yy.",
+        "T": "Surxondaryo viloyati Termiz shahar davlat soliq inspeksiyasi boshlig'ining birinchi o'rinbosari"
+      },
+      "T6": {
+        "Y": "2014-2015 yy.",
+        "T": "Surxondaryo viloyati davlat soliq boshqarmasi Jismoniy shaxslarga soliq solish bo'limi boshlig'i"
+      },
+      "T7": {
+        "Y": "2015-2016 yy.",
+        "T": "Surxondaryo viloyati Termiz tumani davlat soliq inspeksiyasi boshlig'i"
+      },
+      "T8": {
+        "Y": "2016-2017 yy.",
+        "T": "Surxondaryo viloyati Oltinsoy tumani davlat soliq inspeksiyasi boshlig'i"
+      },
+      "T9": {
+        "Y": "2017-2018 yy.",
+        "T": "Surxondaryo viloyati Termiz shahar davlat soliq inspeksiyasi boshlig'i"
+      },
+      "T10": {
+        "Y": "2018-2020 yy.",
+        "T": "Surxondaryo viloyati davlat soliq boshqarmasi boshlig'ining birinchi o'rinbosari"
+      },
+      "T11": {
+        "Y": "2020-2020 yy.",
+        "T": "Yirik soliq to'lovchilar bo'yicha hududlararo davlat soliq inspeksiyasi boshlig'ining birinchi o'rinbosari"
+      },
+      "T12": {
+        "Y": "2020-2023 yy.",
+        "T": "Davlat soliq qo'mitasi Soliq to'lovchilarga xizmat ko'rsatish departamenti direktori"
+      },
+      "T13": {
+        "Y": "2023-2023 yy.",
+        "T": "Iqtisodiyot va moliya vazirligi Fiskal siyosat departamenti direktorining birinchi o'rinbosari"
+      },
+      "T14": {
+        "Y": "2023-2023 yy.",
+        "T": "Yirik soliq to'lovchilar bo'yicha hududlararo soliq inspeksiyasi boshlig'ining birinchi o'rinbosari"
+      },
+      "T15": {
+        "Y": "2023-2023 yy.",
+        "T": "Soliq qo'mitasi Soliq solish metodologiyasi departamenti Soliq solish bo'yicha maslahat bo'limi boshlig'i"
+      },
+      "T16": {
+        "Y": "2025-y. 2025-y.",
+        "T": "“Soliq-servis” davlat unitar korxonasi direktorning birinchi o'rinbosari"
+      },
+      "T17": {
+        "Y": "2025-y. – h/v",
+        "T": "“Soliq-servis” aksiyadorlik jamiyati direktori"
+      }
+    }
+  },
+  "LEADERSHIP1": {
+    "TITLE": "Rahbariyat",
+    "CHAIR": "Rais",
+    "CHAIR_DESC": "Umumiy boshqaruv, strategik tashabbuslar, davlat organlari bilan hamkorlik.",
+    "FIRST_DEP": "Birinchi o‘rinbosar",
+    "FIRST_DEP_DESC": "Raqamlashtirish loyihalari, arxitektura, standartlar va xavfsizlik.",
+    "DEP": "O‘rinbosar",
+    "DEP_DESC": "Hududlar bilan ishlash, operasion faoliyat, xizmatlar sifati.",
+    "PROFILE": {
+      "NAME": "Rustamov Sobirjon Maxmudovich",
+      "POSITION": "Direktorning birinchi o'rinbosari",
+      "BIO": "Tarjimai hol",
+      "PHONE_TITLE": "Telefon raqami:",
+      "PHONE": "+99871 202 32 82 (601)",
+      "ADDRESS_TITLE": "Manzil:",
+      "ADDRESS": "Toshkent sh.,Chilonzor t., Muqimiy ko’chasi, 166-uy"
+    },
+    "BIO": {
+      "T1": {
+        "Y": "1986-1986 yy.",
+        "T": "Samarqand viloyati Kattaqo'rg'on shahar 23-sonli qurilish tashkiloti suvoqchi-bo'yoqchisi"
+      },
+      "T2": {
+        "Y": "1986–1987 yy.",
+        "T": "Toshkent Xalq xo‘jaligi instituti talabasi"
+      },
+      "T3": {
+        "Y": "1987-1989 yy.",
+        "T": "Harbiy xizmatda"
+      },
+      "T4": {
+        "Y": "1991–1993 yy.",
+        "T": "Toshkent Moliya instituti talabasi"
+      },
+      "T5": {
+        "Y": "1993–1993 yy.",
+        "T": "Samarqand viloyati Kattaqo‘rg‘on shahar davlat soliq inspeksiyasi, yuridik shaxslarni soliqqa tortish, tushumlarni tahlil va nazorat qilish bo‘limi davlat soliq bosh inspektor"
+      },
+      "T6": {
+        "Y": "1995–1997 yy.",
+        "T": "Samarqand viloyati Kattaqo‘rg‘on shahar davlat soliq inspeksiyasi, yuridik shaxslarni soliqqa tortish, tushumlarni tahlil va nazorat qilish bo‘limi bosh mutaxassis-taftishchisi"
+      },
+      "T7": {
+        "Y": "1997–1997 yy.",
+        "T": "Samarqand viloyati Kattaqo‘rg‘on shahar davlat soliq inspeksiyasi hisobga olish, tahlil qilish va soliq statistikasi bo‘limi boshlig‘i – boshliq o‘rinbosari"
+      },
+      "T8": {
+        "Y": "1997–1999 yy.",
+        "T": "Samarqand viloyati Kattaqo‘rg‘on shahar davlat soliq inspeksiyasi boshlig‘i"
+      },
+      "T9": {
+        "Y": "1999–2000 yy.",
+        "T": "Samarqand viloyati Siyob tumani davlat soliq inspeksiyasi boshlig‘i"
+      },
+      "T10": {
+        "Y": "2000–2001 yy.",
+        "T": "Samarqand viloyati Kattaqo‘rg‘on tumani davlat soliq inspeksiyasi boshlig‘i"
+      },
+      "T11": {
+        "Y": "2001–2002 yy.",
+        "T": "Samarqand viloyati davlat soliq boshqarmasi boshlig‘ining o‘rinbosari"
+      },
+      "T12": {
+        "Y": "2002–2003 yy.",
+        "T": "Samarqand viloyati davlat soliq boshqarmasi hisobga olish, tahlil qilish va soliq statistikasi bo‘limi davlat soliq katta inspektori"
+      },
+      "T13": {
+        "Y": "2003–2003 yy.",
+        "T": "Samarqand viloyati Kattaqo‘rg‘on tumani davlat soliq inspeksiyasi boshlig‘ining birinchi o‘rinbosari"
+      },
+      "T14": {
+        "Y": "2003–2006 yy.",
+        "T": "Samarqand viloyati Bulung‘ur tumani davlat soliq inspeksiyasi boshlig‘i"
+      },
+      "T15": {
+        "Y": "2006–2009 yy.",
+        "T": "Samarqand viloyati Pastdarg‘om tumani davlat soliq inspeksiyasi boshlig‘i"
+      },
+      "T16": {
+        "Y": "2009–2010 yy.",
+        "T": "Samarqand viloyati davlat soliq boshqarmasi yuridik shaxslarga soliq solish bo‘limi boshlig‘i"
+      },
+      "T17": {
+        "Y": "2010–2011 yy.",
+        "T": "Samarqand viloyati davlat soliq boshqarmasi yuridik shaxslarga soliq solish bo‘limi boshlig‘i o‘rinbosari"
+      },
+      "T18": {
+        "Y": "2011–2012 yy.",
+        "T": "Samarqand viloyati davlat soliq boshqarmasi jismoniy shaxslarga soliq solish bo‘limi boshlig‘i"
+      },
+      "T19": {
+        "Y": "2012–2014 yy.",
+        "T": "Samarqand viloyati davlat soliq boshqarmasi soliq bo‘yicha qarzlarni majburiy undirishni tashkil etish bo‘limi boshlig‘i"
+      },
+      "T20": {
+        "Y": "2014–2017 yy.",
+        "T": "Samarqand viloyati davlat soliq boshqarmasi soliq bo‘yicha qarzlarni majburiy undirish bo‘limi davlat soliq bosh inspektori"
+      },
+      "T21": {
+        "Y": "2017–2018 yy.",
+        "T": "Samarqand shahar davlat soliq inspeksiyasi boshlig‘i o‘rinbosari"
+      },
+      "T22": {
+        "Y": "2018–2018 yy.",
+        "T": "Samarqand shahar davlat soliq inspeksiyasi boshlig‘i o‘rinbosari vazifasini bajaruvchi"
+      },
+      "T23": {
+        "Y": "2017–2018 yy.",
+        "T": "Samarqand shahar davlat soliq inspeksiyasi boshlig‘i o‘rinbosari"
+      },
+      "T24": {
+        "Y": "2018–2019 yy.",
+        "T": "Samarqand viloyati Kattaqo‘rg‘on shahar davlat soliq inspeksiyasi boshlig‘i"
+      },
+      "T25": {
+        "Y": "2019–2020 yy.",
+        "T": "Samarqand shahar davlat soliq inspeksiyasi boshlig‘i"
+      },
+      "T26": {
+        "Y": "2020–2020 yy.",
+        "T": "Vaqtincha ishsiz"
+      },
+      "T27": {
+        "Y": "2020-2020 yy.",
+        "T": "Davlat soliq qo‘mitasi Qo‘shilgan qiymat solig‘i ma’murchiligi boshqarmasi boshlig‘i"
+      },
+      "T28": {
+        "Y": "2020–2020 yy.",
+        "T": "Davlat soliq qo‘mitasi Soliq to‘lovchilarga xizmat ko‘rsatish departamenti Qo‘shilgan qiymat solig‘i ma’murchiligi boshqarmasi boshlig‘i"
+      },
+      "T29": {
+        "Y": "2020–2022 yy.",
+        "T": "Davlat soliq qo‘mitasi Soliq to‘lovchilarga xizmat ko‘rsatish departamenti direktorining o‘rinbosari"
+      },
+      "T30": {
+        "Y": "2022–2022 yy.",
+        "T": "Yirik soliq to‘lovchilar bo‘yicha hududlararo davlat soliq inspeksiyasi boshlig‘ining birinchi o‘rinbosari"
+      },
+      "T31": {
+        "Y": "2022–2023 yy.",
+        "T": "Yirik soliq to‘lovchilar bo‘yicha hududlararo davlat soliq inspeksiyasi boshlig‘i vazifasini bajaruvchi"
+      },
+      "T32": {
+        "Y": "2023–2023 yy.",
+        "T": "Iqtisodiyot va moliya vazirligi huzuridagi Soliq qo‘mitasi Yirik soliq to‘lovchilar bo‘yicha hududlararo soliq inspeksiyasi inspeksiya boshlig'ining birinchi o'rinbosari"
+      },
+      "T33": {
+        "Y": "2023–2025 yy.",
+        "T": "Yangi texnologiyalar ilmiy-axborot markazida Fuqarolik-huquqiy tusdagi shartnoma asosida"
+      },
+      "T34": {
+        "Y": "2025-y. – h/v",
+        "T": "“Soliq-servis” aksiyadorlik jamiyati direktori birinchi o'rinbosari"
+      }
+    }
+  },
+  "LEADERSHIP2": {
+    "TITLE": "Rahbariyat",
+    "CHAIR": "Rais",
+    "CHAIR_DESC": "Umumiy boshqaruv, strategik tashabbuslar, davlat organlari bilan hamkorlik.",
+    "FIRST_DEP": "O‘rinbosar",
+    "FIRST_DEP_DESC": "Raqamlashtirish loyihalari, arxitektura, standartlar va xavfsizlik.",
+    "DEP": "Direktor o‘rinbosari",
+    "DEP_DESC": "Hududlar bilan ishlash, operasion faoliyat, xizmatlar sifati.",
+    "PROFILE": {
+      "NAME": "Boytemirov Abror Mahammadi o'g'li",
+      "POSITION": "Direktor o'rinbosari",
+      "BIO": "Tarjimai hol",
+      "PHONE_TITLE": "Telefon raqami:",
+      "PHONE": "+99871 202 32 82 (602)",
+      "ADDRESS_TITLE": "Manzil:",
+      "ADDRESS": "Toshkent sh.,Chilonzor t., Muqimiy ko’chasi, 166-uy"
+    },
+    "BIO": {
+      "T1": {
+        "Y": "2011-2012 yy.",
+        "T": "O'zbekiston Respublikasi Davlat soliq Qo'mitasi Soliq deklaratsiyalarini qayta ishlash markazi yetakchi mutaxassisi"
+      },
+      "T2": {
+        "Y": "2012-2016 yy.",
+        "T": "Soliq akademiyasi talabasi"
+      },
+      "T3": {
+        "Y": "2016-2017 yy.",
+        "T": "Toshkent shahar Uchtepa tumani davlat soliq inspeksiyasi Soliq va majburiy to'lovlar tushumlarini hisobga olish, tahlil qilish, ma'lumotlar bazasiga xizmat ko'rsatish bo'limi davlat soliq inspektori"
+      },
+      "T4": {
+        "Y": "2017-2018 yy.",
+        "T": "Toshkent shahar Uchtepa tumani davlat soliq inspeksiyasi Chakana savdo va xizmat ko'rsatish sohasidagi huquqbuzarliklarni profilaktika qilish bo'limi davlat soliq inspektori"
+      },
+      "T5": {
+        "Y": "2018-2019 yy.",
+        "T": "Toshkent shahar Uchtepa tumani davlat soliq inspeksiyasi Soliq majburiyatlarini hisobini yuritish bo'limi davlat soliq inspektori"
+      },
+      "T6": {
+        "Y": "2019-2020 yy.",
+        "T": "Toshkent shahar Uchtepa tumani davlat soliq inspeksiyasi Soliq sohasidagi huquqbuzarliklar profilaktikasi bo'limi Profilaktik tadbirlarni o'tkazish sho'basi davlat soliq inspektori"
+      },
+      "T7": {
+        "Y": "2020-2021 yy.",
+        "T": "Toshkent shahar Uchtepa tumani davlat soliq inspeksiyasi Sayyor soliq tekshiruvi bo'limi Profilaktik tadbirlarni o'tkazish sho'basi davlat soliq inspektori"
+      },
+      "T8": {
+        "Y": "2021-2021 yy.",
+        "T": "Toshkent shahar Shayxontohur tumani davlat soliq inspeksiyasi Soliq nazorati bo'limi Kameral soliq tekshiruvlari sho'basi davlat soliq katta inspektori"
+      },
+      "T9": {
+        "Y": "2021-2021 yy.",
+        "T": "Toshkent shahar Uchtepa tumani davlat soliq inspeksiyasi Soliq nazorati bo'limi Sayyor soliq tekshiruvlari sho'basi davlat soliq katta inspektori"
+      },
+      "T10": {
+        "Y": "2021-2022 yy.",
+        "T": "Toshkent shahar Bektemir tumani davlat soliq inspeksiyasi Jismoniy shaxslarga xizmat ko'rsatish bo'limi davlat soliq bosh inspektori hisobidan davlat soliq katta inspektori"
+      },
+      "T11": {
+        "Y": "2022-2022 yy.",
+        "T": "Davlat soliq qo'mitasi huzuridagi ''Soliq-servis'' davlat unitar korxonasi Davlat soliq xizmatining yagona axborot-maslahat Call-markazi bosh mutaxassisi"
+      },
+      "T12": {
+        "Y": "2022-2024 yy.",
+        "T": "Davlat soliq qo'mitasi huzuridagi ''Soliq-servis'' davlat unitar korxonasi Davlat soliq xizmatining yagona axborot-maslahat Call-markazi boshlig'i o'rinbosari vazifasini bajaruvchisi"
+      },
+      "T13": {
+        "Y": "2024-2024 yy.",
+        "T": "O'zbekiston Respublikasi Vazirlar mahkamasi huzuridagi Soliq qoʻmitasi ''Soliq-servis'' davlat unitar korxonasi Davlat soliq xizmatining yagona axborot-maslahat ''Call-markazi'' boʻlimi boshlig‘i o‘rinbosari"
+      },
+      "T14": {
+        "Y": "2024-2024 yy.",
+        "T": "O'zbekiston Respublikasi Vazirlar mahkamasi huzuridagi Soliq qoʻmitasi ''Soliq-servis'' davlat unitar korxonasi Chet el fuqarolariga qo‘shilgan qiymat solig‘ini qaytarish bo‘yicha “Tax free” filiali boshlig‘i vazifasini bajaruvchisi"
+      },
+      "T15": {
+        "Y": "2024-2025 yy.",
+        "T": "Soliq qo‘mitasi huzuridagi “Soliq-servis” davlat unitar korxonasi Chet el fuqarolariga qo‘shilgan qiymat solig‘ini qaytarish bo‘yicha “Tax free” filiali Qoʻshilgan qiymat soligʻini qaytarish boʻyicha xizmat koʻrsatish boʻlimi boshlig‘i"
+      },
+      "T16": {
+        "Y": "2025-y. – h/v",
+        "T": "“Soliq-servis” aksiyadorlik jamiyati direktori o‘rinbosari"
+      }
+    }
+  },
+  "LEADERSHIP3": {
+    "TITLE": "Rahbariyat",
+    "CHAIR": "Rais",
+    "CHAIR_DESC": "Umumiy boshqaruv, strategik tashabbuslar, davlat organlari bilan hamkorlik.",
+    "FIRST_DEP": "O‘rinbosar",
+    "FIRST_DEP_DESC": "Raqamlashtirish loyihalari, arxitektura, standartlar va xavfsizlik.",
+    "DEP": "Direktor o‘rinbosari",
+    "DEP_DESC": "Hududlar bilan ishlash, operasion faoliyat, xizmatlar sifati.",
+    "PROFILE": {
+      "NAME": "Xakimov Shuhrat Toshpulatovich",
+      "POSITION": "Direktor o'rinbosari",
+      "BIO": "Tarjimai hol",
+      "PHONE_TITLE": "Telefon raqami:",
+      "PHONE": "+99871 202 32 82 (704)",
+      "ADDRESS_TITLE": "Manzil:",
+      "ADDRESS": "Toshkent sh.,Chilonzor t., Muqimiy ko’chasi, 166-uy"
+    }
+  },
+  "LICENSES": {
+    "TITLE": "Litsenziyalar",
+    "LIC_PERM": "Litsenziyalar va ruxsatnomalar",
+    "LIC_PERM_DESC": "Amaldagi litsenziyalar va ruxsat hujjatlari ro'yxati.",
+    "CERT": "Sertifikatlash",
+    "CERT_DESC": "Moslik sertifikatlari, ISO va tarmoq standartlari.",
+    "COMPLIANCE": "Moslik siyosati",
+    "COMPLIANCE_DESC": "Tartiblar va reglamentlar, audit va sifat nazorati."
+  },
+  "REGIONS": {
+    "TITLE": "Hududiy bo'linmalar",
+    "SCHEDULE_TITLE": "Ish tartibi",
+    "SCHEDULE_WORKDAYS": "Ish vaqti",
+    "SCHEDULE_WORKDAYS_VALUE": "Dushanba – Juma, 9:00 – 18:00",
+    "SCHEDULE_LUNCH": "Tushlik vaqti",
+    "SCHEDULE_LUNCH_VALUE": "13:00 – 14:00",
+    "SCHEDULE_WEEKEND": "Dam olish kunlari",
+    "SCHEDULE_WEEKEND_VALUE": "Shanba, Yakshanba va bayram kunlari",
+    "P1": {
+      "NAME": "Davurov Davronbek Formonovich",
+      "ROLE": "Samarqand viloyat markazi bo‘limi boshlig‘i",
+      "PHONE": "+99893-333-52-72",
+      "ADDRESS": "Samarqand shahri, Gagarin ko’chasi, 85-А uy"
+    },
+    "P3": {
+      "NAME": "Maxammadjonov Isroiljon Maribjon o‘g‘l",
+      "ROLE": "Andijon viloyat markazi bo’lim boshlig’i",
+      "PHONE": "",
+      "ADDRESS": "Andijon shahri, A. Navoiy shox ko’chasi, 37-uy"
+    },
+    "P4": {
+      "NAME": "Zokirov Ulug'bek Musojanovich",
+      "ROLE": "Namangan viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+998944378833",
+      "ADDRESS": "Namangan shahri, A. Navoiy ko’chasi, 32-uy"
+    },
+    "P5": {
+      "NAME": "Xujamqulov Muhammadjon Asatillayevich",
+      "ROLE": "Samarqand viloyat markazi bo‘limi boshlig‘i"
+    },
+    "P6": {
+      "NAME": "Po’latov Ulug’bek Mardonovich",
+      "ROLE": "Buxoro viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+998934507333",
+      "ADDRESS": "Buxoro shahri, Muhammad Iqbol ko’chasi, 14-uy"
+    },
+    "P7": {
+      "NAME": "Xudayberdiyev Umid Quvondiqovich",
+      "ROLE": "Surxondaryo viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+998997152727",
+      "ADDRESS": "Termiz shahri, Shukrona ko’chasi, 4-uy"
+    },
+    "P8": {
+      "NAME": "Abdullayev Murod Abdurashid o'g'li",
+      "ROLE": "Toshkent viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+994090401",
+      "ADDRESS": "Toshkent viloyati, Nurafshon shahar, Tashkent yo'li ko'chasi 88-uy"
+    },
+    "P9": {
+      "NAME": "Begimqulov Istam Tog’aymuratovich",
+      "ROLE": "Jizzax viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+998941967807",
+      "ADDRESS": "Jizzax shahri, Shifokorlar ko’chasi, 50-uy"
+    },
+    "P10": {
+      "NAME": "Egamberdiyev Mansurbek Atabekovich",
+      "ROLE": "Qoraqalpog’iston Respublikasi markazi bo’lim boshlig’i",
+      "PHONE": "+998913036700",
+      "ADDRESS": "Nukus shahri, T. Kayipbegenov ko’chasi, 23-uy"
+    },
+    "P11": {
+      "NAME": "Boʻyboʻsinov Jahongir Ahmadovich",
+      "ROLE": "Farg’ona viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+998909010382",
+      "ADDRESS": "Farg’ona shahri, Shodiyona ko’chasi, 75-uy"
+    },
+    "P12": {
+      "NAME": "Xudaybergenov Qudrat Baltabayevich",
+      "ROLE": "Xorazm viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+998912765536",
+      "ADDRESS": "Urganch shahri, I. Karimov ko’chasi, 121-uy"
+    },
+    "P13": {
+      "NAME": "Ergashev Abdumurod Rustam o‘g‘li",
+      "ROLE": "Toshkent shahar markazi bo’lim boshlig’i",
+      "PHONE": "",
+      "ADDRESS": "Toshkent shahar, Mukimiy koʼchasi, 166 uy"
+    },
+    "P14": {
+      "NAME": "Hasanov Suhrob Quvvatovich",
+      "ROLE": "Qashqadaryo viloyat markazi bo’lim boshlig’i",
+      "PHONE": "+998998939001",
+      "ADDRESS": "Qarshi shahri, I. Karimov shox ko’chasi, 805-uy"
+    },
+    "P15": {
+      "NAME": "Allaberdiev Jahonmirzo Abdurashid o'g'li",
+      "ROLE": "Sirdaryo viloyat markazi bo’lim boshlig’i",
+      "PHONE": "",
+      "ADDRESS": "Guliston shahri, I. Karimov ko’chasi, 41-uy"
+    },
+    "P16": {
+      "NAME": "Vakant",
+      "ROLE": "Navoiy viloyati markazi bo’lim boshlig’i",
+      "PHONE": "",
+      "ADDRESS": "Navoiy shahri, G'alaba ko'chasi 151A-uy"
+    }
+  },
+  "STRUCTURE": {
+    "TITLE": "Tuzilma",
+    "TITLE1": "“Soliq-servis” aksiyadorlik jamiyatining tashkiliy tuzilmasi",
+    "DEPARTMENTS": "Departamentlar",
+    "DEPARTMENTS_DESC": "Asosiy yo‘nalishlar va kompetensiyalar.",
+    "DIVISIONS": "Boshqarmalar",
+    "DIVISIONS_DESC": "Vazifalar va mas’uliyat zonalari.",
+    "PMO": "Loyiha ofislari",
+    "PMO_DESC": "Kross-funksional jamoalar va tashabbuslar."
+  },
+  "VACANCIES": {
+    "TITLE": "Bo'sh ish o'rinlari",
+    "APPLY": "Ariza yuborish",
+    "IS_SECURITY_SPECIALIST": "Qonunchilikka rioya etish va axborot xavfsizligi bo‘limi bosh mutaxassisi",
+    "STRATEGY_HEAD": "Strategik rejalashtirish va yig‘ma axborot hamda tahlil bo‘limi boshlig‘i",
+    "SURVEY_SPECIALIST": "Marksheyderlik xizmati bo‘limi bosh mutaxassisi",
+    "PAY_MAKETING": "To'lov tizimi va marketing bo'limi, bosh mutaxassis (IT yo'nalishi bo'yicha)",
+    "TAX_INFO": "Soliq xizmatining yagona axborot-maslahat boʻlimi, bo‘lim boshlig‘i o‘rinbosari",
+    "PAY_PHONE": "Soliq xizmatining ishoch telefon xizmati bo'limi, bosh mutaxassis",
+    "INFO_PAY": "Ахborot xizmati bo'limi, bosh mutaxassis",
+    "TAX_FREE": "'Tax-free' bo'limi, bosh mutaxassis",
+    "HELP_WORKER": "Yordamchi xodimlar tarkibi,  turli ishlarni bajaruvchi ishchi ",
+    "REGION_WORKER": "Toshkent viloyati bo'limi , Chirchiq shahar bosh mutaxasssisi",
+    "DIGITIZATION_SPECIALIST": "Biznes jarayonlarini raqamlashtirish va raqamli mahsulotlar bo‘limi bosh mutaxassisi"
+  },
+  "VACANCY_APPLY": {
+    "TITLE": "Ariza qoldiring",
+    "POSITION": "Lavozim",
+    "NAME": "Ism",
+    "SURNAME": "Familiya",
+    "MIDNAME": "Otasining ismi",
+    "BIRTHDATE": "Tug‘ilgan sana",
+    "PHONE": "Telefon",
+    "PHONE_PREFIX": "+998",
+    "EMAIL": "Email",
+    "PINFL": "PINFL",
+    "RECOMMENDATION": "Tavsiyanoma",
+    "RESUME": "Ma'lumotnoma yuklang:",
+    "SAMPLE": "Ma'lumotnoma na'munasi",
+    "NO_FILE": "Fayl tanlanmagan",
+    "ATTACH": "Fayl biriktirish",
+    "SUBMIT": "Arizani yuborish",
+    "SUCCESS": "Ariza yuborildi!",
+    "VALIDATION": {
+      "REQUIRED": "Majburiy maydon",
+      "EMAIL": "Email formati notoʻgʻri",
+      "MINLENGTH": "Qiymat juda qisqa"
+    }
+  },
+  "VIDEO": {
+    "TITLE": "Video galereya",
+    "HEADING": "Hurmatli soliq to‘lovchilar!",
+    "TAXFREE_TITLE": "Tax Free O’zbekistonda",
+    "PRESENTATION": "Servislar taqdimoti",
+    "PRESENTATION_DESC": "Asosiy imkoniyatlarning qisqacha sharhi.",
+    "API": "API integratsiya",
+    "API_DESC": "Ochiq ma'lumotlardan foydalanish misoli.",
+    "MORE": "Ba'tafsil",
+    "LESS": "Ba'tafsil"
+  },
+  "RESCERT": {
+    "TITLE": "Rezidentlik sertifikati",
+    "SUBTITLE": "Soliq rezidentligi holatini tasdiqlash",
+    "REQS": "Talablar",
+    "REQS_DESC": "Hujjatlar va shartlar ro'yxati.",
+    "APPLY": "Ariza berish",
+    "APPLY_DESC": "Onlayn ariza topshirish tartibi.",
+    "ISSUE": "Berish",
+    "ISSUE_DESC": "Ko'rib chiqish va sertifikat berish muddatlari.",
+    "GUIDE": {
+      "DESCRIPTION": "Tashqi iqtisodiy faoliyatni amalga oshiruvchi O‘zbekiston Respublikasi rezidentlari — yuridik va jismoniy shaxslarning doimiy joylashuvi (rezidentlik) faktini rasmiy tasdiqlab berish bo‘yicha davlat xizmatidan foydalanish yo‘riqnomasi"
+    },
+    "STEP": "Qadam",
+    "STEPS": {
+      "S1": "My3.soliq.uz veb-sayti orqali shaxsiy kabinetga so‘rovnoma yuboruvchi tomonidan elektron raqamli imzo yordamida kiriladi va asosiy oynadagi “Xizmatlar” tugmasi bosiladi.",
+      "S2": "Xizmatlar bo‘limidan “Yuridik (jismoniy) shaxslarning rezidentlik sertifikati” xizmati tanlanadi.",
+      "S3": "Rezidentlik sertifikati xizmati tanlangach, “Arizani rasmiylashtirish” oynasi ochiladi.",
+      "S4": "Arizadagi barcha ma’lumotlar to‘liq to‘ldirilgandan so‘ng, pastki qismdan “Yuborish” tugmasi bosiladi.",
+      "S5": "Yuborilgan so‘rovnoma “Soliq-servis” AJ tomonidan 3 ish kuni ichida ko‘rib chiqiladi va natijasiga ko‘ra rezidentlik faktini tasdiqlovchi hujjat beriladi."
+    },
+    "DOCS": {
+      "GUIDE_MAIN": "Rezidentlik yo‘riqnomasi",
+      "GUIDE_1": "Rezidentlik yo‘riqnomasi (1-qism)",
+      "GUIDE_2": "Rezidentlik yo‘riqnomasi (2-qism)"
+    },
+    "EXTRA_INFO": "Quyidagi hujjatlar orqali Rezidentlik yo‘riqnomasi haqida batafsil ma’lumot olishingiz mumkin."
+  },
+  "TAXPAY": {
+    "TITLE": "Quyoshli xonadon va ijtimoiy keshbek",
+    "SUBTITLE": "Soliq ekotizimida xavfsiz toʻlovlar va keshbeklar",
+    "P1": "TaxPay — “\"SOLIQ-SERVIS\" AJning Soliq mobil ilovasida elektron oʻtkazmalar, keshbek, subsidiyalar va boshqa toʻlovlar uchun xizmati.",
+    "P2": "Tax Pay to’lov tizimi “Soliq-servis” AJ tomonidan yaratilgan bo’lib, ‘“Soliq” mobil ilovasida elektron to’lovlarni amalga oshirish hamda ilovada keshbek summalarini o’tkazish, subsidiyalar va boshqa davlat imtiyozlaridan samarali foydalanishda to’lov tizimi sifatida xizmati qiladi.",
+    "INTEGRATIONS": {
+      "TITLE": "Integratsiyalar",
+      "PROCESSING": {
+        "TITLE": "Yagona protsessing markazi",
+        "DESC": "Tranzaksiyalarni qayta ishlash va xavfsiz tizimlararo almashinuv."
+      },
+      "HUMO": {
+        "TITLE": "HUMO toʻlov tizimi",
+        "DESC": "Banklararo oʻtkazmalar va HUMO kartalarini qoʻllab-quvvatlash."
+      }
+    },
+    "STATS": {
+      "TITLE": "Toʻlovlar: 2025 yil 1-chorak",
+      "I1": "2 xil xizmat boʻyicha toʻlovlar qabul qilindi: E-imzo va fiskal modul",
+      "I2": "1 ta ijtimoiy keshbek toʻlandi",
+      "I3": "“Quyoshli uy” dasturi boʻyicha subsidiyalar",
+      "I4": "35 000 dan ortiq foydalanuvchi xizmat ko‘rsatildi",
+      "I5": "Jami summa: 14 015 984 046,70 soʻm"
+    },
+    "FORM": {
+      "TITLE": "Integratsiya soʻrov qoldiring",
+      "FULL_NAME": {
+        "LABEL": "F.I.Sh.",
+        "PH": "Ali Valiev"
+      },
+      "COMPANY_NAME": {
+        "LABEL": "Korxona nomi",
+        "PH": "Misol MCHJ"
+      },
+      "ADDRESS": {
+        "LABEL": "Manzil",
+        "PH": "Toshkent, Misol ko‘ch., 1"
+      },
+      "PHONE": {
+        "LABEL": "Telefon",
+        "PH": "+998 (99) 000-00-00"
+      },
+      "EMAIL": {
+        "LABEL": "Email",
+        "PH": "example@company.uz"
+      },
+      "PURPOSE": {
+        "LABEL": "Maqsad",
+        "PH": "Toʻlovlarni qabul qilish uchun integratsiya"
+      },
+      "SAMPLE_BTN": "Namunani toʻldirish",
+      "SUBMIT": "Soʻrov yuborish",
+      "SUCCESS": "Soʻrov yuborildi!",
+      "VALIDATION": {
+        "REQUIRED": "Majburiy maydon",
+        "MINLENGTH": "Kamida {{count}} ta belgi",
+        "EMAIL": "Email formati notoʻgʻri",
+        "PHONE": "Telefon formati notoʻgʻri",
+        "CHECK": "Qiymatni tekshiring"
+      },
+      "SAMPLE": {
+        "FULL_NAME": "Ali Valiev",
+        "COMPANY_NAME": "Misol MCHJ",
+        "ADDRESS": "Toshkent, Misol ko‘ch., 1",
+        "PHONE": "+998 (99) 000-00-00",
+        "EMAIL": "example@company.uz",
+        "PURPOSE": "Mobil ilovada TaxPay orqali toʻlovlarni qabul qilish uchun integratsiya."
+      }
+    },
+    "PROGRAMS": {
+      "DOCS_TITLE": "🔊 Qarorlar va ma’lumotlar",
+      "SOLAR": {
+        "TITLE": "Quyoshli xonadon",
+        "DESC": "Aholi uchun quyosh panellarini o‘rnatishni qo‘llab-quvvatlash, energiya tejamkorligini oshirish va davlat tomonidan ajratiladigan kompensatsiyalar haqida ma’lumot.",
+        "DOC1": "Prezident qarori bilan umumiy quvvati 50 kVt gacha bo‘lgan quyosh panellarini o‘rnatgan jismoniy shaxslarga davlat budjetidan subsidiya ajratilishi belgilandi.",
+        "DOC2": "Subsidiya har oyda “Soliq” mobil ilovasi orqali fuqarolarga to‘lab beriladi.",
+        "DOC3": "Qayta tiklanuvchi energiya manbalarini o‘rnatganlarga soliq imtiyozlari beriladi."
+      },
+      "CASHBACK": {
+        "TITLE": "Ijtimoiy keshbek",
+        "DESC": "Aholining ijtimoiy toifadagi xarajatlarini qoplash va onlayn to‘lovlarda keshbek olish imkoniyatlari.",
+        "DOC1": "“Ijtimoiy himoya yagona reestri”ga kiritilgan fuqarolar 12% keshbekka ega bo‘ladi",
+        "DOC2": "QQS summasini 12% miqdorida qaytarib olish mumkin.",
+        "DOC3": "2024-yildan yana 4 turdagi mahsulotlar ro‘yxatga qo‘shildi.",
+        "DOC4": "Bugungi kunda QQS qaytariladigan mahsulotlar ro‘yxati:",
+        "DOC5": "1. Qo‘y go‘shti",
+        "DOC6": "2. Parranda go‘shti",
+        "DOC7": "3. Mol go‘shti va tuxum",
+        "MORE": "Batafsil"
+      }
+    },
+    "MORE": "Batafsil",
+    "VIDEO_NOT_SUPPORTED": "Sizning brauzeringiz video formatini qo‘llab-quvvatlamaydi.",
+    "SOLAR": {
+      "TITLE": "“Quyoshli xonadon” dasturi qanday ishlaydi?",
+      "FACT1": "Quyosh — energiyaning eng toza manbai. Quyosh panellariga ega bo‘lganlar nafaqat o‘z ehtiyojini qoplaydi, balki ortiqcha energiya orqali daromad ham oladi. Shu kungacha 153,6 mlrd so‘mdan ortiq subsidiya ajratilgan.",
+      "FACT2": "Quyosh panellarini o‘rnatgan jismoniy shaxslar umumiy elektr tizimiga uzatilgan har bir kVt·soat uchun 1 000 so‘m subsidiya olishlari mumkin.",
+      "FACT3": "2025-yilning 9 oyida 35,2 ming nafar fuqaro dasturdan foydalandi va 153 mlrd 643 mln so‘m subsidiya oldi."
+    },
+    "CASHBACK": {
+      "LIMITS": {
+        "TITLE": "Oylik xarid summasidan keshbek olish bo‘yicha chegaralar",
+        "ITEM1": "Iste'molchilar bir oyda <a href=\"https://t.me/soliqnews/11967\" target=\"_blank\">BHMning 60 baravaridan</a> oshmagan xaridlari uchun <strong>247 200 so‘m</strong> keshbek olishi mumkin."
+      },
+      "SOCIAL": {
+        "TITLE": "Ijtimoiy himoya reestri uchun keshbek chegaralari",
+        "ITEM1": "“<a href=\"https://lex.uz/docs/-5688101#-5691607\" target=\"_blank\">Ijtimoiy himoya yagona reestri</a>”ga kiritilgan shaxslar bir oyda <a href=\"https://t.me/soliqnews/11967\" target=\"_blank\">BHMning 10 baravaridan</a> oshmagan xaridlari uchun <strong>441 428 so‘m</strong> olishi mumkin."
+      }
+    }
+  },
+  "VCASH": {
+    "TITLE": "Virtual kassa",
+    "VK_TITLE": "Virtual-kassa bo'yicha video qo'llanma",
+    "SUBTITLE": "Hisob-kitob ma’lumotlarini onlayn uzatish, fiskal hujjatlar va integratsiya",
+    "P1": "“Virtual kassa” — savdo nuqtalaridagi hisob-kitoblar (naqd va bank kartalari) toʻgʻrisidagi ma’lumotlarni Davlat soliq qo‘mitasiga onlayn uzatish funksiyasiga ega ma’lumot almashish platformasi.",
+    "P2": "Chakana savdo shoxobchalarida (xizmat ko‘rsatish shoxobchalarida) aholi bilan naqd pul va (yoki) plastik kartochkalar orqali amalga oshirilgan hisob-kitoblar aylanmasi ma’lumotlarini onlayn rejimda uzatish funksiyasiga ega bo‘lgan ma’lumotlar almashinuvi platformasini o’rnatish va unga xizmat ko’rsatish.“Virtual kassa” dasturiy taʼminoti Davlat soliq qoʼmitasi huzuridagi “Yangi texnologiyalar” ilmiy-axborot markazi tomonidan tadbirkorlik suʼbeklari savdo, xizmat koʼrsatish faoliyatini yuritishini taʼminlash maqsadida tadbirkorlik suʼbeklariga bepul taqdim etiladigan dasturiy mahsulot.Virtual kassa dasturiy taʼminoti – bu fiskal modulga bogʼlanish imkoniyatiga ega boʼlgan, fiskal hujjatlarni hosil qiluvchi va hosil qilingan fiskal hujjatlarni fiskal maʼlumotlar operatoriga real vaqt rejimida uzatishni taʼminlovchi, cheklarni qog'ozga chop etish yoki ularni elektron shaklda yuborish funktsiyasiga ega boʼlgan dasturiy mahsulot.",
+    "P3": "Loyiha Prezident Farmoni (06.09.2019) va VM Qarori (23.11.2019) asosida onlayn nazorat hamda nazorat-kassa texnikasi va virtual kassa tizimidan foydalanish bo‘yicha ishlab chiqilgan.",
+    "FEATURES": {
+      "TITLE": "Funktsional imkoniyatlar",
+      "I1": "Cheklarni chop etish va elektron yuborish",
+      "I2": "Fiskallashtirish va FDO ga ma’lumot uzatish",
+      "I3": "Fiskal modul bilan integratsiya"
+    },
+    "LAW": {
+      "TITLE": "Me’yoriy-huquqiy baza",
+      "DESC": "Amaldagi hujjatlar va onlayn nazorat talablariga muvofiqlik."
+    },
+    "REQS": {
+      "TITLE": "Texnik talablar",
+      "OS": "OT: Windows 7 / 8 / 10",
+      "CPU": "Protsessor: ≥ 2 yadro, L2 kesh ≥ 2 MB, chastota ≥ 1.04 GHz",
+      "RAM": "Operativ xotira: ≥ 2 GB",
+      "DISK": "Disk: ≥ 540 MB bo‘sh joy",
+      "NET": "Internet: ≥ 1 Mbit/s",
+      "HW": "Uskuna: 80 mm termoprinter, klaviatura/sichqoncha, fiskal modul, shtrix-kod skaneri (ixtiyoriy)"
+    },
+    "VK": {
+      "FULL_GUIDE": {
+        "TITLE": "Virtual kassa — to‘liq qo‘llanma",
+        "DESC": "Yangi virtual kassa yordamida oylik to‘lovni amalga oshirish"
+      },
+      "CLICK": {
+        "TITLE": "Click",
+        "DESC": "Click yordamida Virtual kassa uchun to‘lovni amalga oshirish"
+      },
+      "UZUM": {
+        "TITLE": "Uzum",
+        "DESC": "Uzum yordamida Virtual kassa uchun to‘lovni amalga oshirish"
+      }
+    },
+    "BUSINESS": {
+      "TITLE": "Biz quyidagi bizneslar uchun mos kelamiz",
+      "MORE": "Batafsil",
+      "ITEM1": {
+        "TITLE": "Oziq-ovqat",
+        "DESC": "Supermarket, do‘kon va bozorlar uchun",
+        "FEATURE1": "Inventar boshqaruvi",
+        "FEATURE2": "Muddati cheklangan mahsulotlar",
+        "FEATURE3": "Avtomatik buyurtma"
+      },
+      "ITEM2": {
+        "TITLE": "Mebel do‘konlari",
+        "DESC": "Mebel savdosi va dekoratsiya",
+        "FEATURE1": "Katta hajmli tovarlar",
+        "FEATURE2": "Buyurtma asosida ishlov",
+        "FEATURE3": "Showroom boshqaruvi"
+      },
+      "ITEM3": {
+        "TITLE": "Dorixona",
+        "DESC": "Dori-darmon va tibbiy asboblar",
+        "FEATURE1": "Retsept boshqaruvi",
+        "FEATURE2": "Muddat nazorati",
+        "FEATURE3": "Tibbiy hisobot"
+      },
+      "ITEM4": {
+        "TITLE": "Elektronika",
+        "DESC": "Texnika va gadjetlar savdosi",
+        "FEATURE1": "Kafolat tizimi",
+        "FEATURE2": "Texnik xizmat",
+        "FEATURE3": "Aksessuarlar boshqaruvi"
+      },
+      "ITEM5": {
+        "TITLE": "Kiyim do‘konlari",
+        "DESC": "Moda va tekstil mahsulotlari",
+        "FEATURE1": "Razmerlar boshqaruvi",
+        "FEATURE2": "Mavsum kolleksiyasi",
+        "FEATURE3": "Trend tahlili"
+      }
+    },
+    "STEPS": {
+      "TITLE": "Dasturdan foydalanish",
+      "HIGHLIGHT": "qadamlari",
+      "SUBTITLE": "Biznesingizni avtomatlashtirish uchun oddiy va samarali yo‘l"
+    },
+    "STEPS_LINE": {
+      "STEP1": "Qadam 1",
+      "STEP2": "Qadam 2",
+      "STEP3": "Qadam 3",
+      "STEP4": "Qadam 4"
+    },
+    "STEPS_CARDS": {
+      "STEP": "Qadam",
+      "NEXT": "Keyingi qadam",
+      "STEP1": {
+        "TITLE": "Admin paneldan ro‘yxatdan o‘ting",
+        "DESC": "Bir necha daqiqada ro‘yxatdan o‘ting va hisobingizni faollashtiring"
+      },
+      "STEP2": {
+        "TITLE": "Biznesni qo‘shib qo‘ying",
+        "DESC": "Biznesingiz haqida ma’lumotlarni kiriting va sozlamalarni boshqaring"
+      },
+      "STEP3": {
+        "TITLE": "Soliq modulini oling",
+        "DESC": "Avtomatlashtirilgan soliq hisobot modulini faollashtiring"
+      },
+      "STEP4": {
+        "TITLE": "Kassir apparatini oling",
+        "DESC": "Kassir apparatini ulang va operatsiyalarni boshlang"
+      }
+    },
+    "CONTACT": {
+      "TITLE": "Biz bilan bog‘laning",
+      "SUBTITLE": "Biznesingizni keyingi bosqichga olib chiqish uchun mutaxassislarimiz sizga yordam berishga tayyor.",
+      "POINT1": "24 soat ichida bepul konsultatsiya",
+      "POINT2": "Shaxsiy menejer tayinlash",
+      "POINT3": "14 kunlik bepul sinov muddati",
+      "PRIVACY": "Barcha shaxsiy ma’lumotlaringiz maxfiy saqlanadi va uchinchi shaxslarga oshkor etilmaydi",
+      "FORM": {
+        "TITLE": "Ro‘yxatdan o‘tish",
+        "NAME_LABEL": "Ismingiz",
+        "NAME_PLACEHOLDER": "Familiya Ism Sharifingiz",
+        "PHONE_LABEL": "Telefon raqamingiz",
+        "PHONE_PLACEHOLDER": "+998 XX XXX XX XX",
+        "MESSAGE_LABEL": "Xabaringiz",
+        "MESSAGE_PLACEHOLDER": "Qo‘shimcha ma’lumotlar yoki savollaringiz...",
+        "SUBMIT": "Ro‘yxatdan o‘tish"
+      }
+    }
+  },
+  "SURVEY": {
+    "TITLE": "Marksheyderlik xizmati",
+    "SUBTITLE": "O‘lchovlar, muvofiqlik nazorati va yer osti boyliklari uchun hujjatlar",
+    "P1": "2025-yil 11-martdagi №-3-«s» qaroriga muvofiq, AJ “Soliq-servis” tarkibida yangi bo‘linma tashkil etildi Marksheyderlik xizmati bo‘limi yer uchastkalari, konlar, qurilish obyektlari va infratuzilma loyihalarida geodezik hamda marksheyderlik ishlarini belgilangan me’yoriy-huquqiy hujjatlar asosida amalga oshiradi.Bo‘lim faoliyati o‘lchov ishlarining aniqligi, ishonchliligi va o‘z vaqtida bajarilishini ta’minlashga qaratilgan bo‘lib, zamonaviy texnika va innovatsion texnologiyalar asosida tashkil etilgan.",
+    "NAV": {
+      "WORKS": "Ishlar",
+      "BASICS": "Asoslar",
+      "OFFER": "Takliflarimiz",
+      "ALL": "Marksheydrlik xizmati"
+    },
+    "BASICS": {
+      "NETS": "Marksheyderlik tarmoqlari",
+      "NETS_DESC_1": "Kon ishlarining hajm hisobi uchun marksheyderlik o‘lchash xizmati",
+      "NETS_DESC_2": "Ishlab chiqarishda marksheyderlik loyihalarni tayyorlash",
+      "NETS_DESC_3": "Marksheyderlik o‘lchovi dalolatnomasi (AKT)",
+      "NETS_DESC_4": "O‘lchov ishlari uchun geodezik punktlar tarmog‘ini yaratish",
+      "MARKS": "Marksheyderlik belgilari",
+      "MARKS_DESC": "Qazish jarayonida punktlar va yo‘nalishlarni uzoq muddatli mustahkamlash konstruktsiyalari.",
+      "MARKS_DESC_1": "Kon ishlari hisobi uchun oylik marksheyderlik o‘lchov ishlari",
+      "MARKS_DESC_2": "Kon ajratmasining chegara nuqtalari joyda belgilab berish",
+      "MARKS_DESC_3": "Topografik o‘lchash ishlari",
+      "MARKS_DESC_4": "Kar’erlar, chiqindi uyumlari, omborlar xaritalarini yaratish",
+      "SOFTWARE": "Dasturiy ta’minot va tahlil",
+      "SOFTWARE_DESC": "Hisob-kitoblar, hajmlar tahlili va hisobotlar uchun dasturiy mahsulotlar.",
+      "SOFTWARE_DESC_1": "Kon ishlarining parametrlarini aniqlash va loyiha asosida nazorat qilish",
+      "SOFTWARE_DESC_2": "Kon ajratmalarining holatini kuzatish va ularning chegaralarini nazorat qilish",
+      "SOFTWARE_DESC_3": "Kon qazib olish hajmini hisoblash va hisobini yuritish",
+      "SOFTWARE_DESC_4": "Konchilik grafik hujjatlarini tayyorlash",
+      "SOFTWARE_DESC_5": "Statistik hisobot shakllarini to‘ldirish va yuritish"
+    },
+    "WORKS": {
+      "TITLE": "Marksheyderlik xizmati asosiy vazifalari",
+      "I1": "Marksheyderlik xizmati bo‘limining asosiy vazifalari quyidagilardan iborat:",
+      "I2": "Yer usti va yer osti obyektlarida marksheyderlik o‘lchov ishlarini amalga oshirish;",
+      "I3": "Topografik-geodezik materiallarni tayyorlash va yangilab borish;",
+      "I4": "Konlar va qurilish obyektlarida hajm, masofa va balandliklarni aniqlash;",
+      "I5": "Dron qurilmalari yordamida masofaviy o‘lchov ishlarini bajarish;",
+      "I6": "O‘lchov natijalarini qayta ishlash va belgilangan tartibda hujjatlashtirish;",
+      "I7": "Buyurtmachilarga texnik xulosalar va hisobotlar taqdim etish."
+    },
+    "OFFER": {
+      "TITLE": "“Soliq-servis” aksiyadorlik jamiyati bilan hamkorlik qilishning avzalliklari:",
+      "I1": "Yuqori malakaga ega mutaxassislar.",
+      "I2": "Zamonaviy va yuqori aniqlikdagi maxsus asboblar (muvofiqlik sertifikatiga ega).",
+      "I3": "Maxsus sertifikatga ega dasturiy ta’minot.",
+      "I4": "Ishni tez va sifatli bajarilishi.",
+      "I5": "Iqtisodiy samaradorlikni oshirish (foydali qazilmalarni aniq hisoblash, qazib olish ilshlarini optimizatsiyalash barcha bosqichlarda daromadni oshirish va harajatlarni kamaytirishga yordam beradi);",
+      "I6": "Ishlab chiqarishni rejalashtirish va boshqarish;",
+      "I7": "Loyihalashtirishni osonlashtiradi;",
+      "I8": "Marksheyderlar er uchastkalarini aniq chegaralarini belgilaydi, bu esa mulkiy huquqni himoya qilish uchun muhimdir. "
+    },
+    "ALL": {
+      "TITLE": "Barcha xizmatlar",
+      "I1": "Marksheyderlik o‘lchov ishlari va karerlarni xizmat ko‘rsatish",
+      "I2": "Karerlarda ishlar hajmini hisoblash",
+      "I3": "Marksheyderlik loyihalarini ishlab chiqish",
+      "I4": "Marksheyderlik AKTini tuzish",
+      "I5": "Topografik o‘lchov ishlari",
+      "I6": "Karerlar, chiqindi uyumlari, omborlar xaritalarini yaratish",
+      "I7": "Parametrlarni aniqlash va loyihalarga muvofiqlik nazorati",
+      "I8": "Karerlar holatini va ularning chegaralarini kuzatish",
+      "I9": "Ishlab chiqarish hajmlarini hisoblash va hisobini yuritish",
+      "I10": "Konchilik uchun grafik hujjatlarni ishlab chiqish",
+      "I11": "Statistik hisobotlarni to‘ldirish va yuritish"
+    },
+    "GALLERY": {
+      "TITLE": "Ish jarayonidan lavhalar",
+      "ALT1": "Dalada marksheyderlik o‘lchovlari",
+      "CAP1": "Nazorat punktlarini dalada o‘lchash va belgilash",
+      "ALT2": "Loyihaviy hujjatlarga muvofiqlik nazorati",
+      "CAP2": "Kon ishlarining loyihaviy hujjatlarga muvofiqligi nazorati",
+      "ALT3": "Ma’lumotlarni qayta ishlash va grafik hujjatlar tayyorlash",
+      "CAP3": "Ma’lumotlarni qayta ishlash, hisob-kitoblar va grafik hujjatlar tayyorlash"
+    }
+  },
+  "TAXFREE": {
+    "TITLE": "Tax Free",
+    "SUBTITLE": "Oʻzbekistonda xaridlar uchun chet elliklar uchun QQS qaytarish",
+    "P1": "2022‑yil 8‑noyabrdagi 653‑son VM qaroriga muvofiq, 2023‑yil 1‑yanvardan Tax Free tizimi tajriba tariqasida joriy etildi. Operator — “Soliq-servis” AJ.",
+    "P2": "Toshkent, Samarqand, Buxoro, Farg‘ona va Urganch xalqaro aeroportlarida xizmat ko‘rsatish punktlari joylashgan.",
+    "HOW": {
+      "TITLE": "Qanday foydalanish",
+      "I1": "Soliq mobil ilovasini oʻrnating",
+      "I2": "Xarid cheklarini roʻyxatdan oʻtkazing",
+      "I3": "Joʻnab ketishdan oldin Tax Free punktiga murojaat qiling"
+    },
+    "DOCS": {
+      "TITLE": "Me’yoriy hujjatlar",
+      "I1": "Tax Free xizmati boʻyicha yoʻriqnoma",
+      "I2": "Rezidentlik sertifikati xizmati boʻyicha yoʻriqnoma",
+      "I3": "Rezidentlikni tasdiqlash bo‘yicha davlat xizmati pasporti",
+      "I4": "Chet elliklarga QQS qaytarish bo‘yicha davlat xizmati pasporti",
+      "VAT_REFUND": "QQS summasini qaytarish tartibi",
+      "MOBILE_APP": "Tax Free mobil ilovada",
+      "DECISION": "“Tax Free” haqidagi qaror"
+    },
+    "MAP": {
+      "TITLE": "Tax Free punktlari joylashuvi",
+      "DESC": "Aeroportlar: Toshkent, Samarqand, Buxoro, Farg‘ona, Urganch.",
+      "TASHKENT": "Toshkent aeroporti",
+      "SAMARKAND": "Samarqand aeroporti",
+      "BUKHARA": "Buxoro aeroporti",
+      "FERGANA": "Farg‘ona aeroporti",
+      "URGENCH": "Urganch aeroporti"
+    },
+    "HERO": {
+      "TITLE": "Tax Free — sayohatingiz uchun yoqimli bonus!",
+      "INTRO": "Dunyo bo‘ylab sayohat qilgan sayohatchilar bilishadiki, xorijda xarid qilganingizda to‘langan soliqning bir qismini qaytarib olish imkoniyati mavjud. Bu tizim Tax Free deb ataladi va u turli davlatlarda turlicha ishlasa-da, maqsad bitta — sayyohlar xarajatlarini yengillashtirish va ularni ko‘proq xarid qilishga rag‘batlantirish."
+    },
+    "SECTIONS": {
+      "WHAT": {
+        "TITLE": "Tax Free nima o‘zi?",
+        "P1": "Tax Free — bu chet ellik turistlar tomonidan xarid qilingan tovarlar uchun to‘langan qo‘shilgan qiymat solig‘ini (QQS) qaytarish tizimi. Xaridni amalga oshirasiz, QR kodli chekni olasiz va ketayotganingizda aeroportda soliq summasining bir qismini xalqaro kartangizga qaytarib olish uchun ro'yxatdan o'tasiz."
+      },
+      "WHY_POPULAR": {
+        "TITLE": "Nega bu tizim turistlar orasida mashhur?",
+        "B1": "Arzonroq xarid qilish imkoniyati. Tax Free orqali siz sotib olgan mahsulot yanada tejamli narxga tushadi.",
+        "B2": "Quvonchli bonus hissi. Sayohatni yakunlar ekansiz, pulingizning bir qismi qaytishi ko‘pchilikka yoqadi.",
+        "B3": "Brend mahsulotlarini hamyonbop narxda olish. Ayniqsa elektronika, kiyim-kechak va kosmetikada katta chegirmalar seziladi."
+      },
+      "HOW_IT_WORKS": {
+        "TITLE": "Tax Free qanday ishlaydi?",
+        "S1": "QQS to‘lovchisi hisoblangan do‘kondan xarid qilasiz.",
+        "S2": "Xarid chog‘ida QR kodli chek rasmiylashtiriladi.",
+        "S3": "Mamlakatdan chiqishdan oldin aeroportda Tax Free ofisiga hujjatlaringizni taqdim etib ro'yxatdan o'tasiz."
+      },
+      "WHO_CAN_USE": {
+        "TITLE": "Kimlar Tax Free’dan foydalana oladi?",
+        "B1": "Mamlakatda doimiy yashamaydigan chet ellik sayyohlar.",
+        "B2": "Xarid qilingan tovar mamlakat hududida ishlatilmagan bo‘lishi kerak.",
+        "B3": "Xarid summasi belgilangan minimal miqdordan oshgan bo‘lishi lozim."
+      },
+      "WHY_COUNTRIES": {
+        "TITLE": "Nega davlatlar Tax Free tizimini joriy qiladi?",
+        "B1": "Turistlar ko‘proq xarid qiladi → iqtisodiyot rivojlanadi.",
+        "B2": "Turizm jozibadorligi oshadi → sayyohlar soni ko‘payadi."
+      },
+      "CONCLUSION": {
+        "TITLE": "Tax Free — turistlar uchun katta imkoniyat!",
+        "P1": "Ko‘plab sayohatchilar bu imkoniyatdan bexabar. Ammo bilganlar xaridlarida sezilarli tejashga erishadi. Shu sababli xarid qilganingizda albatta QR kodli chekni talab qiling va Tax Free tizimida ro'yxatdan o'ting."
+      }
+    },
+    "DOWNLOAD": "Soliq mobil ilovasi yuklab oling",
+    "EXTRA_TITLE": "Qo‘shimcha ma’lumotlar",
+    "EXTRA_INFO": "Quyidagi hujjatlar orqali Tax Free tizimi, qo‘llaniladigan tartib va sayyohlar uchun talablar haqida batafsil ma’lumot olishingiz mumkin."
+  },
+  "ESF": {
+    "TITLE": "EHF — Elektron hisob-fakturalar",
+    "INTRO1": "bu elektron hujjatlarni yaratish, imzolash va yuborish jarayonini soddalashtiruvchi platforma. Tizim tezkor ishlaydi, xavfsiz va yirik tashkilotlar hamda kichik biznes uchun moslashtirilgan.",
+    "INTRO2": "Huquqiy ahamiyatga ega hujjatlarni yaratish, yuborish, qabul qilish, imzolash va saqlash (EIMZO).",
+    "DOCS": {
+      "TITLE": "Qo‘llab-quvvatlanadigan hujjatlar",
+      "INVOICE": "Hisobvaraq-faktura",
+      "POWER_OF_ATTORNEY": "Ishonchnoma",
+      "POWER_OF_ATTORNEY_2": "Ishonchnoma 2",
+      "CONTRACT": "Shartnoma",
+      "TTY2": "TTY2",
+      "ACT": "Dalolatnoma",
+      "RECONCILIATION_ACT": "Solishtirma dalolatnoma",
+      "FREE_FORM": "Erkin shakldagi hujjatlar",
+      "INVOICE_REFERENCE": "Hisobvaraq-faktura ma’lumotnomasi",
+      "CALCULATION_TABLE": "Hisob-kitob jadvali",
+      "TRANSFER_ACCEPTANCE_ACT": "Topshirish-qabul qilish dalolatnomasi",
+      "CONSIGNMENT_NOTE": "Yuk xati",
+      "CONSTRUCTION_WORK_ACT": "Bajarilgan qurilish-montaj ishlari HF",
+      "LETTER": "Xat",
+      "COMBINED_EHF_TTY": "EHF va TTYu birlashgan hujjat"
+    },
+    "START": {
+      "TITLE": "Qanday boshlash kerak ?",
+      "DESC": "‘new.soliqservis.uz’ — bu elektron hujjatlarni yaratish, imzolash va yuborish jarayonini soddalashtiruvchi platforma. Tizim tezkor ishlaydi, xavfsiz va yirik tashkilotlar hamda kichik biznes uchun moslashtirilgan."
+    },
+    "FEATURES": {
+      "TITLE": "Tizim imkoniyatlari",
+      "SEND_RECEIVE": "Hujjatlarni yaratish, yuborish va qabul qilish",
+      "SECURE": "Huquqiy ahamiyat va xavfsizlik (EIMZO)",
+      "CONTROL": "Holatlarni nazorat qilish va bildirishnomalar",
+      "SUPPORT": "Texnik va foydalanuvchi qo‘llab-quvvatlash",
+      "EXCEL": "Excel formalari orqali hujjat yaratish",
+      "FILIAL": "Filiallarni boshqarish",
+      "DOCS": "Hujjatlarni ommaviy yuborish, imzolash va rad etish",
+      "JSH": "Jismoniy shaxsga vakolat berish",
+      "KADD": "Komissionerlar qo‘shish",
+      "BALANS": "Balansni qulay to‘ldirish",
+      "INTG": "Boshqa tizimlar bilan integratsiya qilish"
+    },
+    "ADVANTAGES": {
+      "TITLE": "Afzalliklar",
+      "ITEM1": "Eng maqbul narxlar",
+      "ITEM2": "Eng tezkor hujjat yuborish",
+      "ITEM3": "Serverlar Soliq qo‘mitasi hududida joylashgan",
+      "ITEM4": "Ko‘plab Excel shakllari mavjud",
+      "ITEM5": "Hujjatlarni ommaviy yuborish va imzolash imkoniyati",
+      "ITEM6": "Hujjatlarni ommaviy rad etish va boshqarish imkoniyati"
+    },
+    "TARGET": {
+      "TITLE": "Xizmat kimlar uchun?",
+      "ITEM1": "Elektron hujjatlarni yuborish yoki qabul qilishga ehtiyoji bo‘lgan barcha tashkilot va foydalanuvchilar uchun",
+      "ITEM2": "Yuridik shaxslar va tadbirkorlar",
+      "ITEM3": "Hisobchilar va buxgalteriya xizmatlari",
+      "ITEM4": "Davlat tashkilotlari va ularning pudratchilari"
+    },
+    "STEPS": {
+      "STEP1": "Elektron kalit (ERI) orqali tizimga kiring.",
+      "STEP2": "Agar birinchi marta kirayotgan bo‘lsangiz, ofertani imzolab Soliq-servisni operator sifatida tanlang.",
+      "STEP3": "Asosiy sahifadagi yashil “Yaratish” tugmasini bosing.",
+      "STEP4": "Hujjat shaklini to‘ldiring, saqlang va tekshiring.",
+      "STEP5": "Hujjatni imzolab yuboring."
+    },
+    "PRICING": {
+      "TITLE": "Elektron hujjatlar uchun tariflar",
+      "SUBTITLE": "Narx oyiga yuboriladigan hujjatlar soniga bog‘liq: hajm qancha ko‘p bo‘lsa, bitta hujjat shuncha arzon.",
+      "INCOMING_TITLE": "Kiruvchi hujjatlar — bepul",
+      "INCOMING_DESC": "Kontragentlaringizdan kelayotgan barcha hujjatlar uchun to‘lov yo‘q.",
+      "PER_MONTH": "Oyiga",
+      "RANGE": "{{from}} dan {{to}} donagacha",
+      "RANGE_PLUS": "{{from}} donadan ortiq",
+      "FREE": "Bepul",
+      "CURRENCY": "so‘m",
+      "UNIT": "so‘m / hujjat"
+    },
+    "FAQ": {
+      "TITLE": "Ko‘p beriladigan savollar",
+      "SUBTITLE": "Elektron hujjat aylanishiga oid eng muhim savollarga qisqa javoblar.",
+      "Q1": {
+        "TITLE": "Elektron hujjat aylanishi nima?",
+        "ANSWER": "Elektron hujjat aylanishi — bu hujjatlarni raqamli formatda yaratish, yuborish, imzolash va boshqarish jarayonidir. U qog‘oz xarajatlarini kamaytiradi, jarayon tezligini oshiradi va xatoliklar ehtimolini pasaytiradi."
+      },
+      "Q2": {
+        "TITLE": "new.soliqservis.uz tizimiga qanday ulanish mumkin?",
+        "ANSWER": "ERI olinadi → saytga ERI orqali kiriladi → ommaviy oferta imzolanadi → Sozlamalar bo‘limidan Soliq-servis operator sifatida tanlanadi."
+      },
+      "Q3": {
+        "TITLE": "Qaysi hujjat turlari qo‘llab-quvvatlanadi?",
+        "ANSWER": "Hisobvaraq-faktura, Ishonchnoma, Shartnoma, Dalolatnoma, Yuk xati, Xat, Solishtirma dalolatnoma, erkin shakldagi hujjatlar, bajarilgan ishlar HF, HF ma’lumotnoma, hisob-kitob jadvallari, topshirish-qabul qilish dalolatnomasi va boshqa hujjatlar."
+      }
+    }
+  },
+  "TARIFFS": {
+    "TITLE": "Buxgalteriya xizmati tariflari",
+    "SUBTITLE": "«Soliq-servis» AJ tomonidan ko‘rsatiladigan buxgalteriya xizmatlari uchun tasdiqlangan tariflar",
+    "REGION": "Hudud",
+    "TASHKENT": "Toshkent shahri",
+    "REGIONS": "Boshqa hududlar",
+    "RECOMMENDED": "Tavsiya etiladi",
+    "SUM": "so‘m",
+    "PER_MONTH": "oyiga",
+    "NEGOTIABLE": "Kelishilgan holda",
+    "SERVICES_INCLUDED": "ta xizmat kiradi",
+    "COMPARE": "Tariflarni taqqoslash",
+    "SEARCH": "Xizmatni qidirish…",
+    "SERVICE": "Xizmat nomi",
+    "INCLUDED": "Tarifga kiradi",
+    "NOT_INCLUDED": "Tarifga kirmaydi",
+    "NOT_FOUND": "Hech narsa topilmadi",
+    "NOT_IN_TIER": "Bu tarifga kirmaydigan xizmatlar",
+    "BY_AGREEMENT": "Kelishuv asosida ko‘rsatiladigan xizmatlar",
+    "CTA_TITLE": "Tarif tanlashda yordam kerakmi?",
+    "CTA_TEXT": "Mutaxassislarimiz korxonangiz uchun mos tarifni tanlashga yordam beradi.",
+    "CALL_CENTER": "Call-markaz",
+    "SOURCE": "Manba: «Soliq-servis» AJ direktori tomonidan tasdiqlangan tariflar (sentabr 2026-yil). Narxlar oyiga, so‘mda ko‘rsatilgan."
+  },
+  "HELP": {
+    "TITLE": "Soliq to‘lovchilarga yordam va buxgalteriya xizmati",
+    "SUBTITLE": "Soliq majburiyatlarini bajarish uchun texnik va axborot yordami hamda buxgalteriya xizmatlari",
+    "SERVICES_TITLE": "Xizmat yo‘nalishlari",
+    "TAB_HELP": "Soliq to‘lovchilarga yordam",
+    "TAB_TARIFFS": "Buxgalteriya xizmati tariflari",
+    "BLOCK1": {
+      "TITLE": "Soliq solish munosabatlari va majburiyatlari bilan bog‘liq xizmatlar bo‘yicha tushuntirish hamda og‘zaki maslahatlar berish",
+      "I1": "Hisobot va deklaratsiyalarni qabul qilish",
+      "I2": "Maslahatlar",
+      "I3": "Amaliy yordam",
+      "I4": "Jarayonlarni tashkil etish"
+    },
+    "BLOCK2": {
+      "TITLE": "Rezidentlik sertifikatini chop etib berish",
+      "I1": "Dasturiy ta’minotni sozlash",
+      "I2": "Diagnostika va xizmat ko‘rsatish",
+      "I3": "Yangilanishlar va litsenziyalar",
+      "I4": "Foydalanuvchilarni o‘qitish"
+    },
+    "BLOCK3": {
+      "TITLE": "Hujjatdan nusxa olish (bir tomon)",
+      "I1": "Shaxsiy kabinet",
+      "I2": "Onlayn xizmatlar",
+      "I3": "Qabul va murojaatlar",
+      "I4": "Qo‘llanmalar va ma’lumotnomalar"
+    },
+    "BLOCK4": {
+      "TITLE": "Hujjatdan nusxa olish (ikki tomon)",
+      "I1": "Shaxsiy kabinet",
+      "I2": "Onlayn xizmatlar",
+      "I3": "Qabul va murojaatlar",
+      "I4": "Qo‘llanmalar va ma’lumotnomalar"
+    },
+    "BLOCK5": {
+      "TITLE": "Hujjatni skaner qilib berish (bir tomon)",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK6": {
+      "TITLE": "Matnni elektron terib berish (A4)",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK7": {
+      "TITLE": "Elektron matnni chop etish (A4)",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK8": {
+      "TITLE": "Yuridik shaxslar va yakka tartibdagi tadbirkorlarga soliq qarzi to‘g‘risida ma’lumotnoma chop etib berish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK9": {
+      "TITLE": "Jismoniy shaxslarga soliq qarzi to‘g‘risida ma’lumotnoma chop etib berish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK10": {
+      "TITLE": "Yuridik shaxslar va yakka tartibdagi tadbirkorlarga solishtirma dalolatnoma (akt-sverka) chop etib berish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK11": {
+      "TITLE": "Yuridik shaxslar va yakka tartibdagi tadbirkorlar tomonidan taqdim etilgan ma’lumotIar asosida elektron soliq hisobotlarini tayyorlash va soliq organlariga yuborish 1(bir) marta:",
+      "I1": "1. Aylanma soliq to‘lovchi korxonalar uchun",
+      "I2": "2. Qo‘shilgan qiymat solig‘ini to‘lovchi korxonalar uchun",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK12": {
+      "TITLE": "Jismoniy shaxslarning jami yillik daromadi to‘g‘risidagi deklaratsiyani tuzish va soliq organlariga yuborish (1(bir) marta)",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK13": {
+      "TITLE": "Boshqa xizmatlar",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK14": {
+      "TITLE": "Jismoniy shaxslarga mol-mulkini ijaraga berish shartnomasini tayyorlab berish va e-ijara.soliq.uz saytida ro‘yxatdan o‘tkazish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK15": {
+      "TITLE": "Yuridik shaxslar va yakka tartibdagi tadbirkorlarning mol-mulkini ijaraga berish shartnomasini tayyorlab berish va e- ijara.soliq.uz saytida ro‘yxatdan o‘tkazish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK16": {
+      "TITLE": "Yuridik va jismoniy shaxslarning mol-mulkini ijaraga berish shartnomasini bekor qilish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK17": {
+      "TITLE": "Yuridik shaxslar va yakka tartibdagi tadbirkorlarning hisobvaraq - fakturalarini tayyorlash va yuborish  10 tagacha va  10 tadan yuqorisi",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK18": {
+      "TITLE": "O‘zini-o‘zi band qilgan jismoniy shaxslarga ma’lumotnoma berish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK19": {
+      "TITLE": "Yakka tartibdagi tadbirkorlarning yollanma xodimlarini hisobga olish va ularga ma’lumotnoma berish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK20": {
+      "TITLE": "Jismoniy shaxslarga hisoblangan sug‘urta badali bo‘yicha ma‘lumotnoma berish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK21": {
+      "TITLE": "Nazorat kassa mashinasini ro‘yxatdan o‘tkazish (chiqarish)",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK22": {
+      "TITLE": "Virtual kassa dasturiy mahsuli bo‘yicha texnik xizmat ko‘rsatish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK23": {
+      "TITLE": "Yuridik va jismoniy shaxslarga elektron raqamli imzo olishga ko‘maklashish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK24": {
+      "TITLE": "Soliq to‘lovchilarning matritsali shtrix kod ma‘lumotnomasini shakllantirish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK25": {
+      "TITLE": "Yuridik shaxslar va yakka tartibdagi tadbirkorlarning litsenziya, ruxsatnoma yoki xabarnomasini olish uchun ariza yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK26": {
+      "TITLE": "Sug‘urta polisini rasmiylashtirish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK27": {
+      "TITLE": "Tadbirkorlik sub’yektlarini qo‘shilgan qiymat solig‘i bo‘yicha maxsus ro‘yxatdan o‘tkazish uchun ariza yuborish ",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK28": {
+      "TITLE": "Yuridik shaxslarning mol-mulkini baholash natijalarini taqdim etish ",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK29": {
+      "TITLE": "Tadbirkorlik sub’yektlarini avtomatlashtirilgan aylanmadan olinadigan soliq hisobotiga o‘zgartirish kiritish to‘g‘risida murojaat yuborish ",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK30": {
+      "TITLE": "Tadbirkorlik sub’yektlarini soliq imtiyozlaridan foydalanish to‘g‘risida murojaat yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK31": {
+      "TITLE": "Rezidentlik sertifikati olish uchun ariza yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK32": {
+      "TITLE": "mahsulotlarini xarid qilish dalolatnomasini rasmiylashtirish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK33": {
+      "TITLE": "Tadbirkorlik sub’yektlarinin hisob ma’lumotlarini o‘zgartirish uchun ariza yuborish ",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK34": {
+      "TITLE": "Tadbirkorlik sub’yektlarining soliq turlari bo‘yicha xisob varaqa ochish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK35": {
+      "TITLE": "Tadbirkorlik sub’yektlarini ro‘yxatdan chiqarish uchun ariza yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK36": {
+      "TITLE": "Tadbirkorlik sub’yektlarini manzil ma’lumotlarini o‘zgartirish ariza yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK37": {
+      "TITLE": "Tadbirkorlik sub’yektlarini boshqa tadbirkorlik sub’yektlariga qo‘shish uchun ariza yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK38": {
+      "TITLE": "Tadbirkorlik sub’yektlarining faoliyat turi  (IFUT kodi)ni o‘zgartirish uchun ariza yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "BLOCK39": {
+      "TITLE": "Tadbirkorlik sub’yektlarining tamaki va alkogol mahsulotlari bilan savdo qilishni boshlaganlik yoki tugatganlik haqida xabarnoma  yuborish",
+      "I1": "Elektron hisobot",
+      "I2": "E-imzo",
+      "I3": "Tax Free",
+      "I4": "Boshqa"
+    },
+    "REPORT": {
+      "TITLE": "Elektron hisobot",
+      "I1": "Soliq hisobotlarini tayyorlash va yuborish",
+      "I2": "YL/IP ma’lumotlari asosida tuzish (1 marta):",
+      "I2A": "Aylanmadan soliq to‘lovchi korxonalar uchun",
+      "I2B": "QQS to‘lovchi korxonalar uchun",
+      "I3": "Jismoniy shaxslar uchun yillik umumiy daromad deklaratsiyasi (1 marta)",
+      "I4": "Boshqa xizmatlar"
+    }
+  },
+  "SOLIQAPP": {
+    "TITLE": "“Soliq” mobil ilovasi",
+    "SUBTITLE": "Soliqlar, keshbek, servislar va ma’lumotnomalar — doimo qo‘lda",
+    "P1": "PQ‑5252 (2021‑yil 4‑oktabr) qaroriga muvofiq ishga tushirilgan. 1% keshbek bank kartalariga.",
+    "P2": "Soliqlarni to‘lash, cheklar va sayohatlar uchun keshbek, o‘zini o‘zi band qilish, qarzlar va ish haqi, mulk va ijara ma’lumotlari, markirovkani tekshirish, Tax Free va boshqalar.",
+    "NAV": {
+      "EMPLOYEES": "Xodimlarga",
+      "COMMON": "Umumiy",
+      "SELF": "O‘zini o‘zi band qilganlar",
+      "CHECKS": "Tekshiruvlar",
+      "PERSONAL": "Shaxsiy",
+      "PAYMENTS": "To‘lovlar"
+    },
+    "EMPLOYEES": {
+      "TITLE": "Xodimlarga",
+      "MAHALLA": "Mahalla",
+      "MAHALLA_DESC": "Mahalliy tashabbuslar va hamkorlik.",
+      "SURVEY": "So‘rovlar",
+      "SURVEY_DESC": "Fikr-mulohazalar va tahlil."
+    },
+    "COMMON": {
+      "TITLE": "Umumiy",
+      "CASHBACK": "Keshbek",
+      "CASHBACK_DESC": "Xariddan qisman qaytarish.",
+      "PARTNER": "Hamkorlar",
+      "PARTNER_DESC": "Chegirmalar va sodiqlik dasturlari.",
+      "MARKING": "Markirovka",
+      "MARKING_DESC": "Kod va haqiqiylikni tekshirish.",
+      "CATALOG": "Ma’lumotnomalar",
+      "CATALOG_DESC": "Tashkilotlar va xizmatlar bazalari.",
+      "YOUR_TAX": "Soliqlaringiz",
+      "YOUR_TAX_DESC": "Majburiyatlar bo‘yicha ma’lumot.",
+      "FAQ": "FAQ",
+      "FAQ_DESC": "Ko‘p beriladigan savollar."
+    },
+    "SELF": {
+      "TITLE": "O‘zini o‘zi band qilish",
+      "BECOME": "O‘zini o‘zi band qilish",
+      "BECOME_DESC": "Tezkor start va ro‘yxatdan o‘tish.",
+      "WHO": "Kimlar mumkin",
+      "WHO_DESC": "Talablar va cheklovlar.",
+      "HOW": "Qanday boshlash",
+      "HOW_DESC": "Qadam-baqadam qo‘llanma.",
+      "SURVEYS": "So‘rovlar",
+      "SURVEYS_DESC": "Asboblar va shakllar."
+    },
+    "CHECKS": {
+      "TITLE": "Tekshiruvlar",
+      "TAXPAYER": "Soliq to‘lovchilar",
+      "TAXPAYER_DESC": "STIR va holatni tekshirish.",
+      "ORDER": "Buyurtma",
+      "ORDER_DESC": "Nazorat va ijro.",
+      "TIN": "STIR",
+      "TIN_DESC": "STIRni qidirish va tekshirish.",
+      "TAXFREE_DESC": "Tax Free punktlari va shartlari."
+    },
+    "PERSONAL": {
+      "TITLE": "Shaxsiy",
+      "CONCERT": "Konsertlar",
+      "CONCERT_DESC": "Chiptalar va keshbek.",
+      "DEBTS": "Qarzlar",
+      "DEBTS_DESC": "Ko‘rish va to‘lash.",
+      "SALARY": "Ish haqi",
+      "SALARY_DESC": "To‘lovlar va ushlab qolishlar.",
+      "TOURISM": "Sayohat",
+      "TOURISM_DESC": "Sayohatlar uchun keshbek.",
+      "SOLAR": "Quyoshli uy",
+      "SOLAR_DESC": "Subsidiyalar va dastur.",
+      "RENT": "Ijara",
+      "RENT_DESC": "Shartnomalar va to‘lovlar.",
+      "OFFSET": "O‘tkazish",
+      "OFFSET_DESC": "Haq-huquqni o‘tkazish va o‘zaro hisob."
+    },
+    "PAYMENTS": {
+      "TITLE": "To‘lovlar",
+      "TAXES": "Soliqlar",
+      "TAXES_DESC": "Soliqlarni to‘lash.",
+      "PARENTS": "Ota-onalarga",
+      "PARENTS_DESC": "O‘tkazmalar va yordam."
+    },
+    "REGION_DATA": {
+      "TITLE": " ''Soliq-servis'' AJ hududiy bo'limlari joylashgan manzili bo‘yicha shakllantirilgan ma'lumot",
+      "DESC": "Hududingiz bo‘yicha soliq statistikasi va ko‘rsatkichlari.",
+      "VILOYAT": "Viloyat",
+      "TUMAN": "Tuman",
+      "SPESPERSON": "Mas'ul xodim",
+      "CALLREGION": "Qo'ng'iroq qilish",
+      "MAPOPEN": "Xaritada ochish",
+      "CHOOSE": "Respublika",
+      "EYEBROW": "Hududiy bo‘linmalar",
+      "HERO_TITLE": "Hududingizdagi mutaxassis bilan bog‘laning",
+      "SUBTITLE": "“Soliq-servis” AJning barcha viloyat va tumanlardagi mutaxassislari: ichki IP raqam, manzil va xaritadagi joylashuv.",
+      "SCHEDULE": "Ish tartibi",
+      "WORK_DAYS": "Dushanba – Juma",
+      "LUNCH": "Tushlik",
+      "DAYS_OFF": "Shanba, yakshanba va bayram kunlari — dam olish",
+      "STAT_REGIONS": "hudud",
+      "STAT_DISTRICTS": "tuman va shahar",
+      "STAT_STAFF": "mutaxassis",
+      "SEARCH": "Ism, tuman yoki ichki raqam bo‘yicha qidirish",
+      "FOUND": "{{count}} ta natija",
+      "RESET": "Tozalash",
+      "STAFF_COUNT": "{{count}} ta xodim",
+      "HEAD": "Bo‘lim rahbari",
+      "VACANT": "Vakant o‘rin",
+      "COPY": "Raqamdan nusxa olish",
+      "COPIED": "Nusxa olindi",
+      "NO_DATA_TITLE": "Hech narsa topilmadi",
+      "NO_DATA_DESC": "Boshqa ism yoki tuman nomi bilan qidirib ko‘ring."
+    }
+  },
+  "SOLIQ_ILOVA": {
+    "HERO": {
+      "TITLE": "Soliq Mobile Ilovasi",
+      "DESC": "Soliq to‘lovlarini oson va tez amalga oshiring. Barcha soliq xizmatlariga mobil ilovangiz orqali kirishning eng oson yo‘li.",
+      "STATS": {
+        "USERS": "Foydalanuvchi",
+        "RATING": "Reyting",
+        "SUPPORT": "Qo‘llab-quvvatlash"
+      }
+    },
+    "SERVICES": {
+      "TITLE": "Xizmatlar",
+      "SUBTITLE": "Soliq ishlari uchun barcha kerakli xizmatlar bir joyda",
+      "TABS": {
+        "ALL": "Hammasi",
+        "TAX": "Soliqlarim",
+        "CASHBACK": "Keshbek va imkoniyatlar",
+        "PERSONAL": "Personal xizmatlar",
+        "COMMON": "Umumiy xizmatlar",
+        "PAYMENT": "To‘lovlar",
+        "EMPLOYEE": "Xodimlar uchun"
+      }
+    },
+    "ITEMS": {
+      "TAX_PAYMENTS": "Soliq to‘lovlari",
+      "TAX_PENALTIES": "Soliq jarimalari",
+      "EDS_PAYMENT": "Elektron kalitga to‘lov",
+      "FISCAL_MODULE_PAYMENT": "Fiskal modulga to‘lov",
+      "MOBILE_OPERATORS": "Mobil operatorlar",
+      "PAY_TAXES": "Soliqlarni to‘lash",
+      "PAY_PARENTS_TAXES": "Ota-onam soliqlarini to‘lash",
+      "CLOSE_TAX_DEBT": "Soliq qarzini so‘ndirish",
+      "TAX_DEBT_INFO": "Soliq qarzlari ma’lumotlari",
+      "RENT_OUT": "Ijaraga berish",
+      "REGIONAL_ELECTRIC": "Hududiy elektr tarmoqlari",
+      "E_SIGNATURE": "Elektron raqamli imzo",
+      "SALARY_CERT": "Ish haqi to‘g‘risidagi ma’lumotnoma",
+      "RESIDENCY_CERT": "Rezidentlik sertifikati",
+      "COMMISSIONER": "Komissioner shakllantirish",
+      "TAX_PARTNER": "Soliq hamkor",
+      "SELF_EMPLOYED": "O‘zini o‘zi band qilish",
+      "CHECK_MARKING": "Markirovkani tekshirish",
+      "NATIONAL_CLASSIFIER": "Milliy tasnif",
+      "YOUR_TAX_SERVICE": "Sizning soliq xizmatingiz",
+      "TAXPAYER_INFO": "Soliq to‘lovchi ma’lumotlari",
+      "CHECK_ORDER": "Buyruqni tekshirish",
+      "MY_HOME": "Mening uyim",
+      "CASHBACK": "Keshbek",
+      "SOLAR_HOME": "Quyoshli xonadon",
+      "REFUND_OVERPAYMENT": "Ortiqcha to‘lovlarni qaytarish",
+      "TRAVEL_CASHBACK": "Sayohat uchun keshbek",
+      "TAX_FREE": "Tax Free",
+      "EMPLOYEE_SURVEY": "Xodimlar uchun so‘rovnoma",
+      "MY_MAHALLA": "Mening mahallam"
+    },
+    "DOWNLOAD": {
+      "TITLE": "Hoziroq yuklab oling",
+      "DESC": "Soliq Mobile ilovasini yuklab olib, soliq ishlari bilan bog‘liq barcha muammolarni hal qiling",
+      "GOOGLE_PLAY": "Google Play",
+      "APP_STORE": "App Store"
+    }
+  },
+  "MONTHS": {
+    "january": "Yanvar",
+    "february": "Fevral",
+    "march": "Mart",
+    "april": "Aprel",
+    "may": "May",
+    "june": "Iyun",
+    "july": "Iyul",
+    "august": "Avgust",
+    "september": "Sentabr",
+    "october": "Oktabr",
+    "november": "Noyabr",
+    "december": "Dekabr"
+  },
+  "TAXFREE-PAGE": {
+    "NAVBAR": {
+      "STEPS": "How it Works",
+      "REFUND": "Refund calculator",
+      "LOCATIONS": "Locations",
+      "VIDEOS": "Video gallery",
+      "FAQ": "FAQ"
+    },
+    "HERO": {
+      "BADGE": "🌍 Exclusive for Tourists",
+      "TITLE": "Refund on Your Purchases in Uzbekistan",
+      "DESCRIPTION": "Shopping in Uzbekistan just got better. Enjoy a seamless tax-free experience with the Soliq app. No limits, instant cash, or card refunds.",
+      "QR_BUTTON": "Get QR Code",
+      "DOWNLOAD": "Download Soliq App",
+      "CARD_TEXT": "Tax Free QR – Scan Once, You're Done",
+      "MODAL_TITLE": "Scan the QR code with your phone camera",
+      "PRIVACY": "Privacy Policy"
+    },
+    "ADVANTAGES": {
+      "TITLE": "Откройте налоговые преимущества Узбекистана",
+      "SUBTITLE": "Мы упростили процесс, чтобы вы могли наслаждаться красотой сокровищ Великого шелкового пути.",
+      "LIST": {
+        "STEPS": {
+          "TITLE": "Процедура возврата Tax Free",
+          "DESC": "Пошаговое руководство о том, как иностранные путешественники могут получить возврат Tax Free при выезде из Узбекистана."
+        },
+        "LOCATIONS": {
+          "TITLE": "Локации",
+          "DESC": "Найдите пункты обслуживания Tax Free в международных аэропортах Узбекистана."
+        },
+        "CALCULATOR": {
+          "TITLE": "Калькулятор возврата налога",
+          "DESC": "Быстро и легко рассчитайте сумму возврата Tax Free для ваших покупок."
+        },
+        "NEWS": {
+          "TITLE": "Новости",
+          "DESC": "Последние обновления и объявления о системе Tax Free и связанных услугах."
+        }
+      }
+    },
+    "PROCESS": {
+      "TITLE": "Простой процесс",
+      "SUBTITLE": "Четыре простых шага для получения возврата перед вылетом",
+
+      "STEPS": {
+        "STEP1": {
+          "TITLE": "Совершите покупку",
+          "DESC": "Покупайте одежду, электронику или сувениры.",
+          "NOTE": "Примечание: продукты питания не включаются"
+        },
+        "STEP2": {
+          "TITLE": "Получите чек с QR-кодом",
+          "DESC": "Попросите у кассира чек.",
+          "NOTE": "Он должен содержать специальный QR-код."
+        },
+        "STEP3": {
+          "TITLE": "Сканируйте в приложении Soliq",
+          "DESC": "Откройте приложение Soliq и отсканируйте QR-код.",
+          "NOTE": "Мгновенная регистрация."
+        },
+        "STEP4": {
+          "TITLE": "Получите возврат",
+          "DESC": "В аэропорту перед вылетом посетите стойку Tax Free.",
+          "NOTE": "Доступно во всех международных аэропортах"
+        }
+      },
+
+      "FULL": {
+        "TITLE": "Процедура возврата Tax Free в Узбекистане",
+        "SUBTITLE": "Пошаговое руководство для туристов",
+
+        "NOTES": {
+          "TITLE": "Важные примечания",
+          "LIST": {
+            "NOTE1": "Tax Free распространяется на большинство товаров, кроме продуктов питания.",
+            "NOTE2": "Товары должны быть в оригинальной упаковке и не использованы.",
+            "NOTE3": "QR-код должен быть отсканирован в течение 10 дней."
+          }
+        }
+      }
+    },
+    "REFUND_CALC": {
+      "TITLE": "Refund Calculator",
+      "DESCRIPTION": "Estimate how much you will save on your trip. Applies to all non-food items.",
+
+      "INPUTS": {
+        "UZS": "UZS",
+        "USD": "USD",
+        "EUR": "EUR",
+        "PLACEHOLDER_UZS": "Enter UZS",
+        "PLACEHOLDER_USD": "Enter USD",
+        "PLACEHOLDER_EUR": "Enter EUR",
+        "ERROR_MIN": "Minimum amount is 300 000 UZS"
+      },
+
+      "RATES": {
+        "USD": "1 USD",
+        "EUR": "1 EUR",
+        "EXCHANGE": "Exchange rate:"
+      },
+
+      "RIGHT": {
+        "TITLE": "Estimated Refund",
+        "CASH": "Cash",
+        "CARD": "Card",
+
+        "PROCESSING": "Processing:",
+        "PROCESSING_TIME": "Instant to 3 Days"
+      }
+    },
+    "AIRPORTS": {
+      "EYEBROW": "Точки возврата Tax Free",
+      "TITLE": "Основные аэропорты",
+      "SUBTITLE": "Официальные пункты возврата Tax Free доступны в крупнейших международных аэропортах Узбекистана. Все офисы работают круглосуточно для вашего удобства.",
+
+      "OPEN_MAP": "Открыть карту",
+
+      "HOURS": {
+        "FULL": "Круглосуточно",
+        "PLANNED": "Планируется"
+      }
+    },
+    "AIRPORT_LIST": {
+      "TASHKENT": {
+        "NAME": "Tashkent International Airport",
+        "LOCATION": "Sergeli District, Tashkent, Uzbekistan"
+      },
+      "SAMARKAND": {
+        "NAME": "Samarkand International Airport",
+        "LOCATION": "Samarkand, Uzbekistan"
+      },
+      "BUKHARA": {
+        "NAME": "Bukhara International Airport",
+        "LOCATION": "Bukhara, Uzbekistan"
+      },
+      "URGENCH": {
+        "NAME": "Urgench International Airport",
+        "LOCATION": "Urgench, Uzbekistan"
+      },
+      "NAVOI": {
+        "NAME": "Navoi International Airport",
+        "LOCATION": "Navoi Region, Uzbekistan"
+      },
+      "FERGANA": {
+        "NAME": "Fergana International Airport",
+        "LOCATION": "Fergana, Uzbekistan"
+      },
+      "NAMANGAN": {
+        "NAME": "Namangan Airport",
+        "LOCATION": "Namangan, Uzbekistan"
+      },
+      "ANDIJAN": {
+        "NAME": "Andijan Airport",
+        "LOCATION": "Andijan, Uzbekistan"
+      },
+      "QARSHI": {
+        "NAME": "Qarshi Airport",
+        "LOCATION": "Qarshi, Uzbekistan"
+      },
+      "TERMIZ": {
+        "NAME": "Termiz Airport",
+        "LOCATION": "Termiz, Uzbekistan"
+      },
+      "NUKUS": {
+        "NAME": "Nukus Airport",
+        "LOCATION": "Nukus, Uzbekistan"
+      }
+    },
+    "VIDEOS": {
+      "TITLE": "Видеогалерея"
+    },
+    "FAQ": {
+      "TITLE": "Frequently Asked Questions",
+      "LIST": {
+        "Q1": {
+          "Q": "Which items are not eligible for a refund?",
+          "A": "All food products are excluded."
+        },
+        "Q2": {
+          "Q": "Is there a minimum purchase amount?",
+          "A": "Yes, minimum purchase amount: 300,000 UZS (VAT included)."
+        },
+        "Q3": {
+          "Q": "How long does the card refund take?",
+          "A": "Funds will be credited within 3 business days."
+        },
+        "Q4": {
+          "Q": "Can I get a refund for luxury goods?",
+          "A": "Yes. Refunds are available for eligible goods such as clothing, jewelry, and electronics."
+        },
+        "Q5": {
+          "Q": "What documents are required?",
+          "A": "To receive a tax refund, you need: a receipt with a QR code, passport, boarding pass, and the purchased goods."
+        },
+        "Q6": {
+          "Q": "How long must I keep the goods?",
+          "A": "You must keep the goods until you leave Uzbekistan. They will be checked by Tax Free officers at the airport."
+        },
+        "Q7": {
+          "Q": "Can I get a refund for restaurant bills?",
+          "A": "No. Restaurant services and food are not eligible for a refund."
+        }
+      }
+    },
+    "LAST_UPDATES": {
+      "UPDATES": "UPDATES",
+      "LATEST_UPDATES_TITLE": "Latest Updates",
+      "LATEST_UPDATES_SUBTITLE": "Keep track of the significant milestones and improvements in the Tax Free Uzbekistan service."
+    },
+    "FOOTER": {
+      "FOOTER_NAV": {
+        "HOW_IT_WORKS": "How it Works",
+        "REFUND_CALC": "Refund Calculator",
+        "LOCATIONS": "Locations",
+        "FAQ": "FAQ"
+      },
+      "FOOTER_RESOURCES": {
+        "PRIVACY_POLICY": "Privacy Policy"
+      },
+      "FOOTER_BRAND": {
+        "TITLE": "Tax Free Uzbekistan",
+        "DESC": "Official tax refund operator for international tourists visiting the Republic of Uzbekistan. Making your Silk Road journey more rewarding."
+      },
+      "FOOTER_CONTACT": {
+        "CONTACT_INFORMATION": "Contact Information",
+        "OFFICIAL_WEBSITE": "Official Website"
+      },
+      "FOOTER_BOTTOM": "© {{year}} State Tax Committee of Uzbekistan. All rights reserved. Managed via Soliq Mobile Application."
+    }
+  },
+  "VR-KASSA-V2": {
+    "hero": {
+      "titleTop": "Biznesingizni",
+      "titleAccent": "avtomatlashtiring",
+      "descriptionLine1": "Zamonaviy Pos Virtual Kassa orqali savdoni oson boshqaring.",
+      "descriptionLine2": "Hisobotlar, analitika va ombor nazorati bir joyda.",
+      "imageAlt": "POS Virtual Kassa terminali",
+      "stats": [
+        { "value": "4000+", "label": "Faol foydalanuvchilar" },
+        { "value": "99.9%", "label": "Ishonchlilik" },
+        { "value": "24/7", "label": "Qo'llab-quvvatlash" }
+      ]
+    },
+    "business": {
+      "titlePrefix": "Biz quyidagi bizneslar uchun",
+      "titleAccent": "mos kelamiz",
+      "cards": [
+        {
+          "title": "Oziq-ovqat",
+          "description": "Supermarket, do'kon va bozorlar uchun",
+          "imageAlt": "Oziq-ovqat do‘koni",
+          "buttonText": "Batafsil"
+        },
+        {
+          "title": "Mebel do'konlari",
+          "description": "Mebel savdosi va dekoratsiya",
+          "imageAlt": "Mebel do‘koni",
+          "buttonText": "Batafsil"
+        },
+        {
+          "title": "Dorixona",
+          "description": "Dori-darmon va tibbiy asboblar",
+          "imageAlt": "Dorixona",
+          "buttonText": "Batafsil"
+        },
+        {
+          "title": "Elektronika",
+          "description": "Texnika va gadjetlar savdosi",
+          "imageAlt": "Elektronika do‘koni",
+          "buttonText": "Batafsil"
+        },
+        {
+          "title": "Kiyim do'konlari",
+          "description": "Moda va tekstil mahsulotlari",
+          "imageAlt": "Kiyim do‘koni",
+          "buttonText": "Batafsil"
+        },
+        {
+          "title": "Integratsiya",
+          "description": "Biznesingiz bilan integratsiya",
+          "imageAlt": "Integratsiya xizmati",
+          "buttonText": "Batafsil"
+        }
+      ]
+    },
+    "download": {
+      "titlePrefix": "Pos Virtual Kassa dasturini",
+      "titleAccent": "yuklab olish",
+      "subtitle": "Kompyuteringizga mos versiyani tanlang",
+      "downloadText": "Yuklab olish",
+      "items": [
+        {
+          "title": "Windows 10 va undan yuqori versiyalar uchun",
+          "subtitle": "4-Fiskal modul"
+        },
+        {
+          "title": "Barcha Windows versiyalarda ishlaydi (7 / 8 / 10 / 11)",
+          "subtitle": "3-Fiskal modul 32/64-bit"
+        },
+        {
+          "title": "Eski Windows versiyalarda ishlaydi (7 / 8)",
+          "subtitle": "3-Fiskal modul 32-bit"
+        },
+        {
+          "title": "Fiskal modul driver",
+          "subtitle": "3-Fiskal modul driver"
+        }
+      ]
+    },
+    "guide": {
+      "titlePrefix": "Pos Virtual Kassani o'rnatish bo'yicha",
+      "titleAccent": "yo'riqnoma",
+      "subtitle": "Quyida Pos Virtual Kassa dasturini o‘rnatish bo‘yicha batafsil video qo‘llanma va PDF hujjatini topishingiz mumkin. O‘zingizga qulay formatni tanlang va boshlang.",
+      "items": [
+        {
+          "badgeText": "PDF qo'llanma",
+          "title": "POS Virtual Kassa O'rnatish qo'llanmasi",
+          "description": "To‘liq o‘rnatish qo‘llanmasini PDF shaklda yuklab oling. Hujjatda barcha zarur ma’lumotlar, skrinshotlar va qadam-baqadam ko‘rsatmalar mavjud.",
+          "buttonText": "PDF yuklab olish",
+          "previewTitle": "POS Virtual Kassa O'rnatish qo'llanmasi"
+        },
+        {
+          "badgeText": "Video qo'llanma",
+          "title": "POS Virtual Kassa o'rnatish",
+          "description": "Video qo‘llanmada dasturni yuklab olish, o‘rnatish va sozlash bo‘yicha barcha bosqichlar batafsil ko‘rsatilgan.",
+          "buttonText": "Videoni yuklab olish",
+          "previewTitle": "POS Virtual Kassa o'rnatish"
+        }
+      ]
+    },
+    "dashboard": {
+      "titlePrefix": "Real vaqtda",
+      "titleAccent": "nazorat qiling",
+      "subtitle": "Biznesingizning barcha ko'rsatkichlari boshqaruv panelida kuzatib boring",
+      "imageAlt": "POS Virtual Kassa dashboard"
+    },
+    "pricing": {
+      "titlePrefix": "To'lovlar va",
+      "titleAccent": "bepul foydalanish",
+      "subtitle": "Moslashuvchan tarif va 1 oylik bepul sinov imkoniyati",
+      "cards": [
+        {
+          "title": "Bepul foydalanish",
+          "price": "1 oy",
+          "description": "Pos Virtual kassani 1 oy bepul sinab ko'ring"
+        },
+        {
+          "title": "Abonent to'lovi",
+          "price": "100 000 so‘m / oy",
+          "description": "Tizimdan doimiy foydalanish uchun oylik to'lov"
+        },
+        {
+          "title": "Fiskal modul",
+          "price": "412 000 so‘m / yil",
+          "description": "Fiskal moduldan foydalanish uchun yillik to‘lov"
+        }
+      ]
+    },
+    "certificate": {
+      "title": "Sertifikat",
+      "subtitle": "Bizning tizim rasmiy va sertifikatlangan",
+      "imageAlt": "POS Virtual Kassa sertifikati"
+    },
+    "contact": {
+      "title": "Savollaringiz bormi?",
+      "subtitle": "Biz bilan bog'laning. Operatorlarimiz 24/7 sizga yordam berishga tayyor.",
+      "actions": [
+        {
+          "text": "1198 / +998 71 202 32 82"
+        },
+        {
+          "text": "Telegram orqali bog'lanish"
+        }
+      ]
+    }
+  },
+  "NEWS1": {
+    "EXPAND": "Ko'proq o'qish",
+    "COLLAPSE": "Yig'ish"
+  },
+  "COMPANY_CHARTER": { "TITLE": "Jamiyat ustavi" },
+  "ISSUANCE_OF_SHARES": { "TITLE": "Aksiyalar chiqarilishi" },
+  "SUPERVISORY_BOARD": { "TITLE": "Kuzatuv kengashi" },
+  "AFFILIATED_PERSONS": { "TITLE": "Affillangan shaxslar" },
+  "DIVIDEND_AMOUNTS": { "TITLE": "Dividend summalari" },
+  "KEY_FACTS": { "TITLE": "Muhim faktlar" },
+  "ADOPTED_DECISIONS": { "TITLE": "Qabul qilingan qarorlar" },
+  "PURCHASE_OF_SHARES": { "TITLE": "Aksiyalarning sotib olinishi" },
+  "COMPANY_INTERNAL_DOCS": { "TITLE": "Jamiyatning ichki hujjatlari" },
+  "COMMITTEE": { "TITLE": "Qo'mita" },
+  "purchases": {
+    "TITLE": "Xaridlar",
+    "title": "Xaridlar ro'yxati",
+    "number": "Тр",
+    "productName": "Mahsulot nomi",
+    "description": "Tavsif",
+    "quantity": "Miqdor",
+    "empty": "Ma'lumot topilmadi"
+  },
+  "EHF.TITLE": "Elektron hisobvaraq-fakturaga kirish",
+  "EHF.SYSTEM": "new.soliqservis.uz tizimi",
+  "EHF.LOGIN": "Kirish",
+  "ORDER_MODAL": {
+    "HEADER": "Buyurtma berish usulini tanlang",
+
+    "OPERATOR": {
+      "TITLE": "Operator bilan bog'lanish",
+      "DESCRIPTION": "Bizning maxsus raqamimizga qo'ng'iroq qiling — operator xizmat bo'yicha buyurtmangizni qabul qiladi.",
+      "CALL": "Qo'ng'iroq qilish"
+    },
+
+    "CALLBACK": {
+      "TITLE": "Sizga qayta aloqaga chiqamiz",
+      "DESCRIPTION": "Telefon raqamingizni qoldiring — operatorimiz tez orada o'zi bog'lanadi.",
+      "PLACEHOLDER": "93 123 45 67",
+      "SEND": "Yuborish",
+      "INVALID_PHONE": "Telefon raqami 9 ta raqamdan iborat bo'lishi kerak"
+    },
+
+    "NOTE": "Buyurtma",
+    "NOTE_SUFFIX": "bo'limi bo'yicha yuborilyapti."
+  },
+  "PRODUCT_SERVICES": {
+    "BREADCRUMB_HOME": "Bosh sahifa",
+    "BREADCRUMB_TITLE": "Mahsulotlar va xizmatlar",
+
+    "PAGE_TITLE": "Mahsulotlar va xizmatlar",
+
+    "PAGE_DESCRIPTION": "Barcha xizmat va mahsulotlarimiz shu sahifada — pastga skroll qiling yoki o'ngdagi ro'yxatdan kerakli bo'limni tanlang.",
+
+    "LOADING": "Yuklanmoqda...",
+
+    "ERROR": {
+      "MESSAGE": "Ma'lumotlarni yuklashda xatolik yuz berdi.",
+      "RETRY": "Qayta urinish"
+    },
+
+    "EMPTY": "Hozircha xizmatlar mavjud emas.",
+
+    "TOC": {
+      "TITLE": "MAHSULOT / XIZMATLAR",
+      "NOTE": "Skroll qilinganda faol bo'lim avtomatik belgilanadi. Ro'yxatdan bosib ham o'sha bo'limga o'tish mumkin."
+    },
+
+    "BUTTONS": {
+      "DETAIL": "Batafsil",
+      "PROCUREMENT": "Davlat xaridlarida ko'rish"
+    },
+
+    "GOV_MODAL": {
+      "HEADER": "Davlat xaridlaridagi havolalar",
+      "OPEN": "Ochish",
+      "EMPTY_TITLE": "Hozircha havolalar mavjud emas",
+      "EMPTY_DESCRIPTION": "\"{{title}}\" bo'limi uchun havola tayyorlanmoqda.",
+      "NOTE": "Har bir mahsulot/xizmat kartochkasi uchun tegishli davlat xaridlari havolasi alohida bog'lanadi."
+    },
+
+    "TOAST": {
+      "SUCCESS": "Muvaffaqiyatli",
+      "ERROR": "Xatolik"
+    },
+    "DETAIL": {
+      "LOADING": "Yuklanmoqda...",
+      "ERROR": {
+        "MESSAGE": "Ma'lumotni yuklashda xatolik yuz berdi.",
+        "BACK": "Ro'yxatga qaytish"
+      },
+      "DESCRIPTION": "Tavsif",
+      "AUDIENCE": "Kimlar uchun",
+      "ADVANTAGES": "Afzalliklar",
+      "REQUIREMENTS": "Kerakli hujjatlar / texnik talablar",
+      "PRICE_LABEL": "Narx / tarif",
+      "ORDER": "Buyurtma berish",
+      "PROCUREMENT": "Elektron davlat xaridlaridagi havola",
+      "PAID_SERVICE": "Pullik xizmat",
+      "FREE_SERVICE": "Bepul"
+    },
+    "LEAD": {
+      "SUCCESS_SUMMARY": "Qabul qilindi",
+      "SUCCESS_DETAIL": "So'rovingiz qabul qilindi, tez orada bog'lanamiz.",
+      "ERROR_SUMMARY": "Xatolik",
+      "ERROR_DETAIL": "Yuborishda xatolik yuz berdi. Qaytadan urinib ko'ring."
+    }
+  }
+}

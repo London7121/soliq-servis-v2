@@ -1,0 +1,137 @@
+<section class="leaders-section">
+  <p-card
+    *ngFor="let leader of leaders; let i = index"
+    class="leader-card-modern"
+  >
+    <div class="leader-layout">
+      <!-- LEFT PHOTO -->
+      <div class="leader-photo">
+        <img [src]="leader.image" />
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="leader-content">
+        <h2 class="leader-name">
+          {{ leader.key + ".PROFILE.NAME" | translate }}
+        </h2>
+
+        <p-tag
+          severity="info"
+          class="leader-role"
+          value="{{ leader.key + '.PROFILE.POSITION' | translate }}"
+        >
+        </p-tag>
+
+        <div class="leader-info">
+          <div class="info-row">
+            <i class="pi pi-phone"></i>
+            <span>
+              {{ leader.key + ".PROFILE.PHONE" | translate }}
+            </span>
+          </div>
+
+          <div class="info-row">
+            <i class="pi pi-map-marker"></i>
+            <span>
+              {{ leader.key + ".PROFILE.ADDRESS" | translate }}
+            </span>
+          </div>
+        </div>
+
+        <div class="leader-schedule" *ngIf="i === 0">
+          <div class="ls-row">
+            <i class="pi pi-calendar"></i>
+            <span class="ls-label"
+              >{{ "LEADERSHIP.SCHEDULE_WORKDAYS" | translate }}:</span
+            >
+            <span class="ls-value">{{
+              "LEADERSHIP.SCHEDULE_WORKDAYS_VALUE" | translate
+            }}</span>
+          </div>
+          <div class="ls-row">
+            <i class="pi pi-briefcase"></i>
+            <span class="ls-label"
+              >{{ "LEADERSHIP.SCHEDULE_LUNCH" | translate }}:</span
+            >
+            <span class="ls-value">{{
+              "LEADERSHIP.SCHEDULE_LUNCH_VALUE" | translate
+            }}</span>
+          </div>
+          <div class="ls-row">
+            <i class="pi pi-moon"></i>
+            <span class="ls-label"
+              >{{ "LEADERSHIP.SCHEDULE_WEEKEND" | translate }}:</span
+            >
+            <span class="ls-value">{{
+              "LEADERSHIP.SCHEDULE_WEEKEND_VALUE" | translate
+            }}</span>
+          </div>
+          <div class="ls-row">
+            <i class="pi pi-users"></i>
+            <span class="ls-label"
+              >{{ "LEADERSHIP.SCHEDULE_RECEPTION" | translate }}:</span
+            >
+            <span class="ls-value">{{
+              "LEADERSHIP.SCHEDULE_RECEPTION_VALUE" | translate
+            }}</span>
+          </div>
+        </div>
+
+        <p-button
+          type="button"
+          icon="pi pi-book"
+          class=""
+          label="{{ leader.key + '.PROFILE.BIO' | translate }}"
+          (click)="openBio(leader)"
+          [disabled]="!leader.hasBio"
+        ></p-button>
+      </div>
+    </div>
+  </p-card>
+</section>
+
+<!-- DIALOG -->
+<p-dialog
+  [(visible)]="modalOpen"
+  [modal]="true"
+  [draggable]="false"
+  appendTo="body"
+  [resizable]="false"
+  [breakpoints]="{ '960px': '95vw' }"
+  [style]="{ width: '900px' }"
+  [dismissableMask]="true"
+  [baseZIndex]="10000"
+>
+  <div *ngIf="activeLeader" class="dialog-body">
+    <div class="dialog-header">
+      <h2>
+        {{ activeLeader.key + ".PROFILE.NAME" | translate }}
+      </h2>
+
+      <p-tag
+        severity="info"
+        value="{{ activeLeader.key + '.PROFILE.POSITION' | translate }}"
+      >
+      </p-tag>
+    </div>
+
+    <div class="timeline-modern">
+      <div
+        class="timeline-item"
+        *ngFor="let i of getTimeline(activeLeader.timelineCount)"
+      >
+        <div class="timeline-marker"></div>
+
+        <div class="timeline-content">
+          <span class="timeline-year">
+            {{ activeLeader.key + ".BIO.T" + i + ".Y" | translate }}
+          </span>
+
+          <p>
+            {{ activeLeader.key + ".BIO.T" + i + ".T" | translate }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>

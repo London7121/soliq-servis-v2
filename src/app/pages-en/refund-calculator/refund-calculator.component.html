@@ -1,0 +1,246 @@
+<section class="calc-section">
+  <div class="container">
+    <div class="calc-card">
+      <!-- LEFT SIDE -->
+      <div class="left">
+        <h2>Refund Calculator</h2>
+        <p>
+          Estimate how much you will save on your trip. Applies to all non-food
+          items.
+        </p>
+
+        <div class="input-group">
+          <label>UZS</label>
+          <input
+            type="text"
+            [value]="uzsDisplay"
+            (input)="onUzsInput($event)"
+            [class.input-error]="isInvalid"
+            class="currency-input"
+            placeholder="Enter the purchase amount in UZS"
+          />
+          <div class="error" *ngIf="isInvalid">
+            Minimum amount is 300 000 UZS
+          </div>
+
+          <label>USD</label>
+          <input
+            type="text"
+            [value]="usdDisplay"
+            (input)="onUsdInput($event)"
+            class="currency-input"
+            placeholder="Enter the purchase amount in USD"
+          />
+
+          <label>EUR</label>
+          <input
+            type="text"
+            [value]="eurDisplay"
+            (input)="onEurInput($event)"
+            class="currency-input"
+            placeholder="Enter the purchase amount in EUR"
+          />
+        </div>
+
+        <div class="rates">
+          <div class="rate-item">
+            <span>1 USD</span>
+            <b>{{ usdRate | number }} UZS</b>
+          </div>
+
+          <div class="rate-item">
+            <span>1 EUR</span>
+            <b>{{ eurRate | number }} UZS</b>
+          </div>
+        </div>
+
+        <div class="rates-box">
+          <div class="rate-item" *ngFor="let c of currencies">
+            <span>{{ c.Ccy }} <span class="fi" [ngClass]="c.flag"></span></span>
+            <b>{{ c.Rate | number: "1.2-2" }} UZS</b>
+            <span class="diff" [ngClass]="getDiffClass(c.Diff)">
+              <i *ngIf="c.Diff > 0" class="pi pi-arrow-up"></i>
+              <i *ngIf="c.Diff < 0" class="pi pi-arrow-down"></i>
+              <i *ngIf="c.Diff == 0" class="pi pi-circle"></i>
+              {{ c.Diff }}
+            </span>
+          </div>
+
+          <div class="rate-date">Exchange rate: {{ currencies[0]?.Date }}</div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="right-panel">
+        <p class="small">Estimated Refund</p>
+        <!-- Cash / Card tanlash -->
+        <!-- <div class="method-buttons">
+          <p-button
+            disabled="true"
+            [severity]="selectedMethod === 'cash' ? 'info' : 'secondary'"
+            (click)="selectMethod('cash')"
+            icon="pi pi-money-bill"
+            label="Cash"
+          >
+          </p-button>
+          <p-button
+            [severity]="selectedMethod === 'card' ? 'info' : 'secondary'"
+            (click)="selectMethod('card')"
+            icon="pi pi-credit-card"
+            label="Card"
+          >
+          </p-button>
+        </div> -->
+
+        <div class="method-buttons">
+  <div class="method-btn active">
+    <i class="pi pi-money-bill"></i>
+    <span>Cash</span>
+  </div>
+  <div class="method-btn active">
+    <i class="pi pi-credit-card"></i>
+    <span>Card</span>
+  </div>
+</div>
+
+        <div class="refund-box">
+          <div class="refund-item">
+            <span>UZS <span class="fi fi-uz"></span></span>
+            <b>{{ calculateRefund(uzs, "uzs") | number }}</b>
+          </div>
+
+          <div class="refund-item">
+            <span>USD <span class="fi fi-us"></span></span>
+            <b>{{ calculateRefund(usd, "usd") | number }}</b>
+          </div>
+
+          <div class="refund-item">
+            <span>EUR <span class="fi fi-eu"></span></span>
+            <b>{{ calculateRefund(eur, "eur") | number }}</b>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="info-box">
+          <div>
+            <span>Processing:</span>
+            <b>Instant to 3 Days</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- <div>
+  <app-home-btn></app-home-btn>
+  <section id="calculator" class="calc-section">
+    <div class="container">
+      <div class="calc-card">
+        <div class="left">
+          <h2>Refund Calculator</h2>
+
+          <p>
+            Estimate how much you will save on your trip. Remember, the applies
+            to all non-food items.
+          </p>
+
+          <label>Total Spending (UZS)</label>
+
+          <div class="input-wrapper">
+            <input
+              type="number"
+              placeholder="Enter amount"
+              (input)="onInput($event)"
+              [class.input-invalid]="isInvalid"
+              [class.input-valid]="isValid"
+            />
+
+            <i class="icon pi pi-calculator"></i>
+          </div>
+
+          <div class="limits" [class.min-error]="isInvalid">
+            <span>Min: {{ minAmount | number }} UZS</span>
+          </div>
+        </div>
+
+        <div class="right">
+          <p class="small">Estimated Refund</p>
+
+          <div class="refund">
+            {{ refund }}
+          </div>
+
+          <p class="desc">Calculated at VAT rate (uzs)</p>
+
+          <hr />
+
+          <div class="info">
+            <div>
+              <span>Method:</span>
+              <b>Cash / Card</b>
+            </div>
+
+            <div>
+              <span>Processing:</span>
+              <b>Instant to 3 Days</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div> -->
+
+<!-- <section class="calc-section">
+  <div class="container">
+    <div class="calc-card">
+      <div class="left">
+        <h2>Refund Calculator</h2>
+        <p>
+          Estimate how much you will save on your trip. Applies to all non-food
+          items.
+        </p>
+
+        <label>Total Spending</label>
+        <div class="input-wrapper">
+          <input
+            type="number"
+            [(ngModel)]="amount"
+            placeholder="Enter amount..."
+          />
+          <i class="icon pi pi-calculator"></i>
+        </div>
+
+        <label>Select Currency</label>
+        <div class="currency-selector">
+          <button
+            *ngFor="let c of currencies"
+            [class.active]="selectedCurrency === c"
+            (click)="selectedCurrency = c"
+          >
+            {{ c }}
+          </button>
+        </div>
+      </div>
+
+      <div class="right">
+        <p class="small">Estimated Refund</p>
+        <div class="refund">{{ refund }} {{ currencySymbol }}</div>
+        <p class="desc">Calculated at VAT rate</p>
+        <hr />
+        <div class="info">
+          <div>
+            <span>Method:</span>
+            <b>Cash / Card</b>
+          </div>
+          <div>
+            <span>Processing:</span>
+            <b>Instant to 10 Days</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->

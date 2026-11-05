@@ -1,0 +1,48 @@
+<div class="faktlar-page p-4">
+  <div class="faktlar-title">
+    <h1>{{ title }}</h1>
+    <p class="subtitle">{{ subtitle }}</p>
+  </div>
+
+  <div class="faktlar-grid">
+    @for (doc of docs; track doc.id) {
+      <p-card class="doc-card">
+        <div class="doc-icon-wrap">
+          <i [class]="doc.icon"></i>
+        </div>
+        <h3 class="doc-label">{{ doc.label }}</h3>
+        <p-button
+          label="Yuklab olish"
+          icon="pi pi-download"
+          [outlined]="true"
+          class="doc-btn"
+          (onClick)="downloadDoc(doc)"
+        >
+        </p-button>
+      </p-card>
+    }
+  </div>
+
+  <div class="faktlar-title">
+    <h1>{{ title1 }}</h1>
+  </div>
+
+  <div class="faktlar-grid1">
+    @for (doc of docs1; track doc.id) {
+      <p-card class="doc-card1">
+        <div class="doc-icon-wrap">
+          <i [class]="doc.icon"></i>
+        </div>
+        <h3 class="doc-label">{{ doc.label }}</h3>
+        <p-button
+          label="Yuklab olish"
+          icon="pi pi-download"
+          [outlined]="true"
+          class="doc-btn"
+          (onClick)="downloadDoc(doc)"
+        >
+        </p-button>
+      </p-card>
+    }
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<section class="tf-hero">
+  <!-- FULLSCREEN VIDEO BACKGROUND -->
+  <div class="tf-hero-video-bg">
+    <video
+      [src]="hero.video | safeUrl"
+      autoplay
+      [muted]="true"
+      loop
+      playsinline
+      preload="metadata"
+    ></video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- CONTENT TOP -->
+  <div class="container tf-hero-grid">
+    <!-- LEFT -->
+    <div class="tf-hero-left">
+      <h1>{{ hero.title | translate }}</h1>
+      <p class="tf-hero-text" *ngFor="let p of hero.intro">
+        {{ p | translate }}
+      </p>
+      <button class="btn-primary" (click)="openSite()">
+        {{ "Details" | translate }}
+        <!-- {{ "COMMON.DETAILS" | translate }} -->
+      </button>
+    </div>
+
+    <!-- RIGHT (empty or image if needed) -->
+    <div class="tf-hero-right"></div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="tf-grid">
+    <section class="tf-card" *ngFor="let sec of sections">
+      <h2 class="tf-title">{{ sec.title | translate }}</h2>
+
+      <!-- Paragraphs -->
+      <p *ngFor="let p of sec.paragraphs" class="tf-paragraph">
+        {{ p | translate }}
+      </p>
+
+      <!-- Bullets -->
+      <ul *ngIf="sec.bullets" class="tf-bullets">
+        <li *ngFor="let b of sec.bullets">{{ b | translate }}</li>
+      </ul>
+
+      <!-- Steps -->
+      <ol *ngIf="sec.steps" class="tf-steps">
+        <li *ngFor="let s of sec.steps">{{ s | translate }}</li>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<div class="container">
+  <section class="tf-main-video">
+    <div class="tf-main-video-frame">
+      <video
+        [src]="mainVideo.url | safeUrl"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
+  </section>
+</div>
+
+<div class="container">
+  <section class="tf-info-block">
+    <h2 class="tf-info-title">{{ "Additional information" | translate }}</h2>
+    <!-- <h2 class="tf-info-title">{{ 'TAXFREE.EXTRA_TITLE' | translate }}</h2> -->
+    <p class="tf-info-text">{{ extraInfo | translate }}</p>
+
+    <div class="tf-pdf-grid">
+      <div class="tf-pdf-card" *ngFor="let doc of docs">
+        <img src="assets/icons/feature/pdf.svg" class="tf-pdf-icon" alt="PDF" />
+        <div class="tf-pdf-body">
+          <h4 class="tf-pdf-name">{{ doc.title | translate }}</h4>
+          <a [href]="doc.link" target="_blank" class="tf-pdf-download">{{
+            "Download" | translate
+          }}</a>
+          <!-- <a [href]="doc.link" target="_blank" class="tf-pdf-download">{{"COMMON.DOWNLOAD" | translate}}</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

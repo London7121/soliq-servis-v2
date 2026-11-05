@@ -1,0 +1,72 @@
+<div class="card">
+  <div class="card-header">
+    <h2>{{ isEdit ? ('ADS.EDIT.TITLE_EDIT' | translate) : ('ADS.EDIT.TITLE_NEW' | translate) }}</h2>
+    <a class="btn" routerLink="/admin/ads">{{ 'COMMON.BACK_TO_LIST' | translate }}</a>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="save()" class="form">
+      <div class="grid">
+        <div class="col">
+          <label class="field">
+            <span class="label">{{ 'ADS.EDIT.NAME' | translate }}</span>
+            <input type="text" formControlName="name" />
+            <small class="error" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+              {{ 'ADS.EDIT.NAME_ERROR' | translate }}
+            </small>
+          </label>
+
+          <label class="field">
+            <span class="label">{{ 'ADS.EDIT.FILE' | translate }}</span>
+            <div class="file-input">
+              <input id="file" type="file" (change)="onFileChange($event)" accept="image/*,video/*" />
+
+              <label for="file" class="file-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 16v-8m0 0l-3 3m3-3l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                <span>{{ 'ADS.EDIT.CHOOSE_FILE' | translate }}</span>
+              </label>
+              <span class="file-name">{{ selectedFileName || ('ADS.EDIT.NO_FILE' | translate) }}</span>
+            </div>
+            <small class="hint">{{ 'ADS.EDIT.HINT' | translate }}</small>
+          </label>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">{{ isEdit ? ('COMMON.SAVE' | translate) : ('COMMON.ADD' |
+              translate) }}</button>
+            <a class="btn" routerLink="/admin/ads">{{ 'COMMON.CANCEL' | translate }}</a>
+          </div>
+        </div>
+
+        <div class="col preview-col">
+          <div class="preview-card">
+            <div class="preview-media">
+              <!-- IMAGE -->
+              <img *ngIf="previewType === 'image'; else videoOrEmpty" [src]="previewUrl"
+                [attr.alt]="('ADS.EDIT.PREVIEW' | translate)" />
+
+              <!-- VIDEO or EMPTY -->
+              <ng-template #videoOrEmpty>
+                <video *ngIf="previewType === 'video'; else emptyThumb" [src]="previewUrl" controls muted
+                  playsinline></video>
+
+                <ng-template #emptyThumb>
+                  <div class="empty">
+                    {{ 'ADS.EDIT.PREVIEW_EMPTY' | translate }}
+                  </div>
+                </ng-template>
+              </ng-template>
+            </div>
+
+            <div class="preview-meta">
+              <div class="name">{{ form.value.name || ('COMMON.NO_NAME' | translate) }}</div>
+              <div class="date">{{ isEdit ? ('ADS.EDIT.STATE_EDIT' | translate) : ('ADS.EDIT.STATE_NEW' | translate) }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

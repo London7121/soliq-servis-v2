@@ -1,0 +1,174 @@
+<div class="space"></div>
+
+<section class="container">
+  <app-segments></app-segments>
+</section>
+
+<section class="services-section container">
+  <app-services-component></app-services-component>
+
+  <div class="hero-parent-card">
+    <div class="hero-card">
+      <div class="card-row">
+        <!-- <div class="cash-icon"><i class="pi pi-qrcode"></i></div> -->
+        <span>{{ "QR_PAGE.DESCRIPTION" | translate }}</span>
+      </div>
+      <a [href]="storeLinkTaxfree" target="_blank">
+        <img
+          class="qr-code-tap-hero"
+          [src]="resources.link"
+          [alt]="resources.label"
+        />
+      </a>
+    </div>
+    <div class="hero-card ehf-card">
+      <h2>
+        {{ "EHF.TITLE" | translate }}
+      </h2>
+
+      <div class="ehf-select">
+        <i class="pi pi-file-edit"></i>
+
+        <span>
+          {{ "EHF.SYSTEM" | translate }}
+        </span>
+      </div>
+
+      <a
+        [href]="facturaLink"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ehf-login-btn"
+      >
+        {{ "EHF.LOGIN" | translate }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="news container">
+  <div class="news-row">
+    <div class="news-col">
+      <div class="news-head">
+        <p-button
+          icon="pi pi-arrow-circle-right"
+          iconPos="right"
+          [label]="'HOME.ALL_NEWS' | translate"
+          size="large"
+          routerLink="/news"
+        ></p-button>
+      </div>
+      <app-news-carousel [newsData]="newsData"></app-news-carousel>
+    </div>
+
+    <div class="stats-grid">
+      <div class="btn-box">
+        <p-button
+          icon="pi pi-chart-line"
+          iconPos="right"
+          [label]="'HOME.Performance_Indicators' | translate"
+          size="large"
+        ></p-button>
+      </div>
+
+      <div class="stat" *ngFor="let stat of stats">
+        <div class="stat-content">
+          <div class="label">
+            {{ stat.label | translate }}
+          </div>
+
+          <div class="stena">
+            <div class="num">
+              <span [countUp]="stat.value" [countUpOptions]="countOptions">
+              </span>
+              <p class="num-label">{{ stat.year_period | translate }}</p>
+            </div>
+
+            <div class="stenka"></div>
+
+            <div class="num">
+              <span [countUp]="stat.monthly" [countUpOptions]="countOptions">
+              </span>
+              <p class="num-label">{{ (stat.monthly_period || statsMonth) | translate }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-icon">
+          <!-- USERS -->
+          <svg
+            *ngIf="stat.icon === 'users'"
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+
+          <!-- SERVICES -->
+          <svg
+            *ngIf="stat.icon === 'services'"
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+            <line x1="16" x2="16" y1="2" y2="6" />
+            <line x1="8" x2="8" y1="2" y2="6" />
+            <line x1="3" x2="21" y1="10" y2="10" />
+          </svg>
+
+          <!-- CALLS -->
+          <svg
+            *ngIf="stat.icon === 'calls'"
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07
+              19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67
+              A2 2 0 0 1 4.11 2h3
+              a2 2 0 0 1 2 1.72
+              12.84 12.84 0 0 0 .7 2.81
+              2 2 0 0 1-.45 2.11
+              L8.09 9.91
+              a16 16 0 0 0 6 6
+              l1.27-1.27
+              a2 2 0 0 1 2.11-.45
+              12.84 12.84 0 0 0 2.81.7
+              A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- <section class="stats"> -->
+  </div>
+</section>
+<app-ads-carousel></app-ads-carousel>
+
+<app-performance-stats-modal [visible]="showStatsModal" (closed)="closeStats()">
+</app-performance-stats-modal>

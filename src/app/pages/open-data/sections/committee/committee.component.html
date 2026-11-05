@@ -1,0 +1,39 @@
+<div class="doc-page p-4">
+  <p-card class="doc-card">
+    <div class="doc-header">
+      <!-- <h1>{{ title }}</h1> -->
+      <p class="doc-date">{{ actualDate }}</p>
+    </div>
+
+    <div class="doc-table" *ngFor="let committee of committees">
+      <p-table
+        [value]="committee.members"
+        styleClass="p-datatable-gridlines committee-table"
+      >
+        <ng-template #caption>
+          <div class="committee-title">{{ committee.title }}</div>
+        </ng-template>
+
+        <ng-template #body let-member>
+          <tr>
+            <td class="col-num">{{ member.id }}.</td>
+            <td class="col-name">{{ member.fullName }}</td>
+            <td class="col-role">{{ member.role }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="doc-download">
+      <p-button
+        label="Ro'yxatni yuklab olish"
+        icon="pi pi-download"
+        [outlined]="true"
+        size="large"
+        class="download-btn"
+        (onClick)="downloadPdf()"
+      >
+      </p-button>
+    </div>
+  </p-card>
+</div>

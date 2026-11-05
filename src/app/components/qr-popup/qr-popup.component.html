@@ -1,0 +1,10 @@
+<div class="overlay" *ngIf="visible">
+  <div class="popup">
+    <button class="close" (click)="close()">✕</button>
+
+    <img src="assets/images/qr/qr.png" alt="QR code" />
+
+    <h3>{{ 'QR_POPUP.TITLE' | translate }}</h3>
+    <p>{{ 'QR_POPUP.DESCRIPTION' | translate }}</p>
+  </div>
+</div>

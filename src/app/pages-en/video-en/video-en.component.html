@@ -1,0 +1,29 @@
+<section class="video-section">
+  <h2 class="section-title">Video gallery</h2>
+
+  <div class="video-grid">
+    <div class="video-card" *ngFor="let video of videos">
+      <!-- MP4 -->
+      <ng-container *ngIf="video.type === 'mp4'">
+        <div class="media-wrapper">
+          <video controls preload="metadata">
+            <source [src]="video.url" type="video/mp4" />
+          </video>
+        </div>
+      </ng-container>
+
+      <!-- YOUTUBE -->
+      <ng-container *ngIf="video.type === 'youtube'">
+        <a class="media-wrapper yt" [href]="video.url" target="_blank">
+          <img [src]="getYoutubeThumb(video.url)" />
+          <span class="play-icon"></span>
+        </a>
+      </ng-container>
+
+      <div class="video-info">
+
+        <div [innerHTML]="formatDescription(video.description)"></div>
+      </div>
+    </div>
+  </div>
+</section>

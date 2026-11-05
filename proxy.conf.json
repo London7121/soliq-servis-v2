@@ -1,0 +1,9 @@
+{
+  "/api/v1": {
+    "target": "http://soliqservice.uz",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "info"
+  }
+}
+

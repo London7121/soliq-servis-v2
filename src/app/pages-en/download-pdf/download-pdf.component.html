@@ -1,0 +1,23 @@
+<div>
+  <app-home-btn></app-home-btn>
+<div class="container">
+  <section class="tf-info-block">
+    <h2 class="tf-info-title">{{ "Additional information" | translate }}</h2>
+    <!-- <h2 class="tf-info-title">{{ 'TAXFREE.EXTRA_TITLE' | translate }}</h2> -->
+    <p class="tf-info-text">{{ extraInfo | translate }}</p>
+
+    <div class="tf-pdf-grid">
+      <div class="tf-pdf-card" *ngFor="let doc of docs">
+        <img src="assets/icons/feature/pdf.svg" class="tf-pdf-icon" alt="PDF" />
+        <div class="tf-pdf-body">
+          <h4 class="tf-pdf-name">{{ doc.title | translate }}</h4>
+          <a [href]="doc.link" target="_blank" class="tf-pdf-download">{{
+            "Download" | translate
+          }}</a>
+          <!-- <a [href]="doc.link" target="_blank" class="tf-pdf-download">{{"COMMON.DOWNLOAD" | translate}}</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>

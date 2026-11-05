@@ -1,0 +1,184 @@
+<div class="rd">
+  <!-- HERO: sarlavha, ko'rsatkichlar va ish tartibi -->
+  <section class="rd-hero">
+    <div class="rd-hero__text">
+      <span class="rd-hero__eyebrow">
+        <i class="pi pi-map-marker" aria-hidden="true"></i>
+        {{ "SOLIQAPP.REGION_DATA.EYEBROW" | translate }}
+      </span>
+      <h1>{{ "SOLIQAPP.REGION_DATA.HERO_TITLE" | translate }}</h1>
+      <p>{{ "SOLIQAPP.REGION_DATA.SUBTITLE" | translate }}</p>
+
+      <ul class="rd-hours" [attr.aria-label]="'SOLIQAPP.REGION_DATA.SCHEDULE' | translate">
+        <li>
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>{{ "SOLIQAPP.REGION_DATA.WORK_DAYS" | translate }}</span>
+          <b>9:00 – 18:00</b>
+        </li>
+        <li>
+          <i class="pi pi-clock" aria-hidden="true"></i>
+          <span>{{ "SOLIQAPP.REGION_DATA.LUNCH" | translate }}</span>
+          <b>13:00 – 14:00</b>
+        </li>
+        <li>
+          <i class="pi pi-moon" aria-hidden="true"></i>
+          <span>{{ "SOLIQAPP.REGION_DATA.DAYS_OFF" | translate }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rd-stats">
+      <div class="rd-stat">
+        <b>{{ stats.regions }}</b>
+        <span>{{ "SOLIQAPP.REGION_DATA.STAT_REGIONS" | translate }}</span>
+      </div>
+      <div class="rd-stat">
+        <b>{{ stats.districts }}</b>
+        <span>{{ "SOLIQAPP.REGION_DATA.STAT_DISTRICTS" | translate }}</span>
+      </div>
+      <div class="rd-stat">
+        <b>{{ stats.staff }}</b>
+        <span>{{ "SOLIQAPP.REGION_DATA.STAT_STAFF" | translate }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTRLAR -->
+  <section class="rd-filters">
+    <div class="rd-filters__row">
+      <label class="rd-search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input
+          type="search"
+          [(ngModel)]="query"
+          (ngModelChange)="onQueryChange()"
+          [placeholder]="'SOLIQAPP.REGION_DATA.SEARCH' | translate"
+          [attr.aria-label]="'SOLIQAPP.REGION_DATA.SEARCH' | translate"
+        />
+      </label>
+
+      <label class="rd-select" *ngIf="districts.length > 0">
+        <i class="pi pi-map" aria-hidden="true"></i>
+        <select
+          [(ngModel)]="selectedDistrict"
+          (change)="onDistrictChange()"
+          [attr.aria-label]="'SOLIQAPP.REGION_DATA.TUMAN' | translate"
+        >
+          <option value="">{{ "NAV.ALL_DISTRICTS" | translate }}</option>
+          <option *ngFor="let d of districts" [value]="d">{{ d }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="rd-chips" role="group" [attr.aria-label]="'SOLIQAPP.REGION_DATA.VILOYAT' | translate">
+      <button
+        type="button"
+        class="rd-chip"
+        [class.is-active]="!selectedRegion"
+        [attr.aria-pressed]="!selectedRegion"
+        (click)="selectRegion('')"
+      >
+        {{ "SOLIQAPP.REGION_DATA.CHOOSE" | translate }}
+      </button>
+      <button
+        *ngFor="let chip of regionChips"
+        type="button"
+        class="rd-chip"
+        [class.is-active]="selectedRegion === chip.name"
+        [attr.aria-pressed]="selectedRegion === chip.name"
+        (click)="selectRegion(chip.name)"
+      >
+        {{ chip.name }}
+        <span class="rd-chip__count">{{ chip.count }}</span>
+      </button>
+    </div>
+
+    <p class="rd-found" aria-live="polite">
+      {{ "SOLIQAPP.REGION_DATA.FOUND" | translate: { count: resultCount } }}
+      <button
+        *ngIf="query || selectedRegion || selectedDistrict"
+        type="button"
+        class="rd-reset"
+        (click)="clearFilters()"
+      >
+        <i class="pi pi-times" aria-hidden="true"></i>
+        {{ "SOLIQAPP.REGION_DATA.RESET" | translate }}
+      </button>
+    </p>
+  </section>
+
+  <!-- NATIJALAR: hududlar bo'yicha guruh -->
+  <section class="rd-group" *ngFor="let group of groups; trackBy: trackByRegion">
+    <header class="rd-group__head">
+      <h2>{{ group.region }}</h2>
+      <span>{{ "SOLIQAPP.REGION_DATA.STAFF_COUNT" | translate: { count: group.staff } }}</span>
+    </header>
+
+    <div class="rd-grid">
+      <article
+        *ngFor="let item of group.items; trackBy: trackById"
+        class="rd-card"
+        [class.is-head]="isHead(item)"
+        [class.is-vacant]="isVacant(item)"
+      >
+        <div class="rd-card__top">
+          <div class="rd-avatar" aria-hidden="true">
+            <ng-container *ngIf="!isVacant(item); else vacantIcon">{{ initials(item) }}</ng-container>
+            <ng-template #vacantIcon><i class="pi pi-user-plus"></i></ng-template>
+          </div>
+          <div class="rd-card__who">
+            <span class="rd-badge" *ngIf="isHead(item)">
+              <i class="pi pi-star-fill" aria-hidden="true"></i>
+              {{ "SOLIQAPP.REGION_DATA.HEAD" | translate }}
+            </span>
+            <h3>{{ isVacant(item) ? ("SOLIQAPP.REGION_DATA.VACANT" | translate) : name(item) }}</h3>
+            <span class="rd-district" *ngIf="!isHead(item)">
+              <i class="pi pi-map-marker" aria-hidden="true"></i>{{ district(item) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="rd-card__info">
+          <div class="rd-ip" *ngIf="phone(item)">
+            <span class="rd-ip__label">{{ "CONTACTS.INTERNAL_PHONE" | translate }}</span>
+            <b class="rd-ip__value">{{ phone(item) }}</b>
+            <button
+              type="button"
+              class="rd-ip__copy"
+              (click)="copyPhone(item)"
+              [attr.aria-label]="'SOLIQAPP.REGION_DATA.COPY' | translate"
+              [title]="(copiedPhone === phone(item) ? 'SOLIQAPP.REGION_DATA.COPIED' : 'SOLIQAPP.REGION_DATA.COPY') | translate"
+            >
+              <i class="pi" [class.pi-check]="copiedPhone === phone(item)" [class.pi-copy]="copiedPhone !== phone(item)" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <p class="rd-address" *ngIf="address(item)" [title]="address(item)">
+            <i class="pi pi-home" aria-hidden="true"></i>
+            <span>{{ address(item) }}</span>
+          </p>
+        </div>
+
+        <div class="rd-card__actions" *ngIf="phone(item) || item.map">
+          <button type="button" class="rd-btn rd-btn--primary" *ngIf="phone(item)" (click)="callPhone(item)">
+            <i class="pi pi-phone" aria-hidden="true"></i>
+            {{ "SOLIQAPP.REGION_DATA.CALLREGION" | translate }}
+          </button>
+          <button type="button" class="rd-btn rd-btn--ghost" *ngIf="item.map" (click)="openInMaps(item)">
+            <i class="pi pi-map" aria-hidden="true"></i>
+            {{ "SOLIQAPP.REGION_DATA.MAPOPEN" | translate }}
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="rd-empty" *ngIf="resultCount === 0">
+    <i class="pi pi-search" aria-hidden="true"></i>
+    <h3>{{ "SOLIQAPP.REGION_DATA.NO_DATA_TITLE" | translate }}</h3>
+    <p>{{ "SOLIQAPP.REGION_DATA.NO_DATA_DESC" | translate }}</p>
+    <button type="button" class="rd-btn rd-btn--ghost" (click)="clearFilters()">
+      {{ "SOLIQAPP.REGION_DATA.RESET" | translate }}
+    </button>
+  </div>
+</div>

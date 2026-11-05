@@ -1,0 +1,13 @@
+<!-- <app-loader *ngIf="loader.loading$"></app-loader> -->
+
+<nb-layout-column>
+  <app-header ></app-header>
+
+  <main appSpeakOnSelect>
+    <router-outlet></router-outlet>
+  </main>
+
+  <app-scroll-to-top></app-scroll-to-top>
+  <app-telegram-fab [showBadge]="true"></app-telegram-fab>
+  <app-footer></app-footer>
+</nb-layout-column>

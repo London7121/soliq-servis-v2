@@ -1,0 +1,217 @@
+<div class="header-fixed">
+  <div class="page-head">
+    <div class="breadcrumb">
+      {{ "PRODUCT_SERVICES.BREADCRUMB_HOME" | translate }}
+      &nbsp;›&nbsp;
+      <b>
+        {{ "PRODUCT_SERVICES.BREADCRUMB_TITLE" | translate }}
+      </b>
+    </div>
+
+    <h1>
+      {{ "PRODUCT_SERVICES.PAGE_TITLE" | translate }}
+    </h1>
+
+    <p>
+      {{ "PRODUCT_SERVICES.PAGE_DESCRIPTION" | translate }}
+    </p>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="content" #contentScroll>
+    <!-- Loading -->
+    <div class="loading-wrap" *ngIf="loading">
+      <div class="section-card skeleton-card" *ngFor="let _ of [1, 2, 3]">
+        <p-skeleton width="48px" height="48px" styleClass="mb-3"></p-skeleton>
+
+        <p-skeleton width="60%" height="1.5rem" styleClass="mb-2"></p-skeleton>
+
+        <p-skeleton width="100%" height="3rem" styleClass="mb-3"></p-skeleton>
+
+        <p-skeleton width="40%" height="1rem"></p-skeleton>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="error-wrap" *ngIf="!loading && loadError">
+      <i class="pi pi-exclamation-triangle"></i>
+
+      <p>
+        {{ "PRODUCT_SERVICES.ERROR.MESSAGE" | translate }}
+      </p>
+
+      <button class="btn primary" (click)="loadServices()">
+        {{ "PRODUCT_SERVICES.ERROR.RETRY" | translate }}
+      </button>
+    </div>
+
+    <!-- Empty -->
+    <div class="empty-wrap" *ngIf="!loading && !loadError && !services.length">
+      <i class="pi pi-inbox"></i>
+
+      <p>
+        {{ "PRODUCT_SERVICES.EMPTY" | translate }}
+      </p>
+    </div>
+
+    <!-- Services -->
+    <div
+      class="section-card"
+      *ngFor="let service of services"
+      [id]="'service-' + service.id"
+      [attr.data-service-id]="service.id"
+      #sectionCard
+    >
+      <div class="eyebrow">
+        <div class="icon">
+          <p-image preview="true" [src]="service.icon" alt="image" />
+        </div>
+      </div>
+
+      <h2>
+        {{ service.title }}
+      </h2>
+
+      <p class="desc">
+        {{ service.description }}
+      </p>
+
+      <div class="meta-row">
+        <div class="meta">
+          <b>{{ service.priceLabel }}</b>
+          {{ service.priceValue }}
+        </div>
+
+        <div class="meta">
+          <b>{{ service.audienceLabel }}</b>
+          {{ service.audienceValue }}
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" (click)="openOrderModal(service)">
+          {{ service.primaryButtonLabel }}
+        </button>
+
+        <button
+          [routerLink]="['/services/product-and-services', service.id]"
+          class="btn ghost"
+          (click)="trackDetailClick(service.id)"
+        >
+          {{ "PRODUCT_SERVICES.BUTTONS.DETAIL" | translate }}
+        </button>
+
+        <button
+          class="btn outline"
+          *ngIf="service.procurementUrl"
+          (click)="openGovModal(service)"
+        >
+          {{ "PRODUCT_SERVICES.BUTTONS.PROCUREMENT" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc-wrap" *ngIf="!loading && services.length">
+    <div class="toc">
+      <div class="toc-title">
+        {{ "PRODUCT_SERVICES.TOC.TITLE" | translate }}
+      </div>
+
+      <div class="toc-list">
+        <button
+          type="button"
+          *ngFor="let service of services"
+          class="toc-item"
+          [class.active]="activeSectionId === service.id"
+          (click)="scrollToSection(service.id)"
+        >
+          <span class="dot"></span>
+
+          <span class="toc-text">
+            {{ service.title }}
+          </span>
+        </button>
+      </div>
+
+      <div class="toc-note">
+        {{ "PRODUCT_SERVICES.TOC.NOTE" | translate }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order modal -->
+<app-order-service-modal
+  [(visible)]="orderModalOpen"
+  [service]="selectedService"
+  [submitting]="submitting"
+  (call)="callOperator()"
+  (submit)="submitCallback($event)"
+/>
+
+<!-- Government procurement modal -->
+<p-dialog
+  [header]="'PRODUCT_SERVICES.GOV_MODAL.HEADER' | translate"
+  [(visible)]="govModalOpen"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [closable]="true"
+  [style]="{ width: '600px' }"
+  [breakpoints]="{ '640px': '92vw' }"
+>
+  <div class="gov-modal-body" *ngIf="selectedService as s">
+    <div class="gov-item" *ngFor="let link of selectedGovLinks">
+      <div class="g-ic">
+        <i class="pi pi-building"></i>
+      </div>
+
+      <div class="g-text">
+        <div class="name">
+          {{ link.name }}
+        </div>
+
+        <div class="lot">
+          {{ link.lot }}
+        </div>
+      </div>
+
+      <a
+        [href]="link.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="g-open"
+      >
+        {{ "PRODUCT_SERVICES.GOV_MODAL.OPEN" | translate }}
+
+        <i class="pi pi-external-link"></i>
+      </a>
+    </div>
+
+    <!-- Empty links -->
+    <div class="gov-item" *ngIf="!selectedGovLinks.length">
+      <div class="g-text">
+        <div class="name">
+          {{ "PRODUCT_SERVICES.GOV_MODAL.EMPTY_TITLE" | translate }}
+        </div>
+
+        <div class="lot">
+          {{
+            "PRODUCT_SERVICES.GOV_MODAL.EMPTY_DESCRIPTION"
+              | translate: { title: s.title }
+          }}
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-note">
+      {{ "PRODUCT_SERVICES.GOV_MODAL.NOTE" | translate }}
+    </div>
+  </div>
+</p-dialog>
+
+<p-toast></p-toast>

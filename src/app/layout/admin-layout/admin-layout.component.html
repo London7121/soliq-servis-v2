@@ -1,0 +1,23 @@
+<div class="admin-wrapper">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2 class="brand">Admin Panel</h2>
+
+    <p-panelMenu [model]="menuItems"></p-panelMenu>
+
+    <div class="sidebar-footer">
+      <button
+        pButton
+        type="button"
+        label="Logout"
+        icon="pi pi-sign-out"
+        class="p-button-danger"
+      ></button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

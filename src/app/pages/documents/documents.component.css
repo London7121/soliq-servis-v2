@@ -1,0 +1,56 @@
+.docs {
+  padding: 20px 20px;
+}
+
+.documents-card {
+  max-width: 100%;
+  margin: auto;
+}
+
+.title {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 20px 0;
+}
+
+.description {
+  color: #6b7280;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.accordion-title {
+  font-weight: 600;
+}
+
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.document-item:last-child {
+  border-bottom: none;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-icon {
+  color: #e53935;
+  font-size: 35px;
+}
+.word{
+  color: #1e88e5;
+  font-size: 35px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}

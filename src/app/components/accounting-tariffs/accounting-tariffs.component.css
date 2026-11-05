@@ -1,0 +1,522 @@
+:host {
+  --at-blue: #0a52ff;
+  --at-violet: #4a00e0;
+  --at-ink: #0f172a;
+  --at-muted: #5b6577;
+  --at-line: #e5eaf2;
+  --at-card: #ffffff;
+  --at-soft: #f4f7fd;
+  --at-sel: #eef3ff;
+  display: block;
+  color: var(--at-ink);
+}
+
+:host-context([data-theme='dark']) {
+  --at-ink: #e5e7eb;
+  --at-muted: #a3adbf;
+  --at-line: #24304a;
+  --at-card: #111a2e;
+  --at-soft: #0f1729;
+  --at-sel: #16244a;
+}
+
+.at {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Sarlavha va hudud ---------- */
+
+.at-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.at-head h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+}
+
+.at-head p {
+  margin: 0;
+  color: var(--at-muted);
+}
+
+.at-region {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--at-soft);
+  border: 1px solid var(--at-line);
+}
+
+.at-region__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--at-blue), var(--at-violet));
+  box-shadow: 0 6px 14px rgba(10, 82, 255, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.at-region__thumb.is-right {
+  transform: translateX(100%);
+}
+
+.at-region button {
+  position: relative;
+  padding: 9px 18px;
+  border: 0;
+  background: none;
+  color: var(--at-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.at-region button.is-active {
+  color: #fff;
+}
+
+/* ---------- Tarif kartochkalari ---------- */
+
+.at-tiers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1100px) {
+  .at-tiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .at-tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.at-tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 18px 16px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--at-line);
+  background: var(--at-card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.at-tier:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.at-tier.is-selected {
+  border-color: var(--at-blue);
+  box-shadow: 0 0 0 3px rgba(10, 82, 255, 0.15), 0 12px 28px rgba(10, 82, 255, 0.15);
+}
+
+.at-tier.is-recommended {
+  background: linear-gradient(160deg, var(--at-sel), var(--at-card) 60%);
+}
+
+.at-tier__badge {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--at-blue), var(--at-violet));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.at-tier__name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--at-blue);
+}
+
+.at-tier__price {
+  margin-top: 6px;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.at-tier__price small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--at-muted);
+}
+
+.at-tier__price--deal {
+  font-size: 18px;
+}
+
+.at-tier__period {
+  font-size: 12px;
+  color: var(--at-muted);
+}
+
+.at-tier__count {
+  margin-top: 10px;
+  padding-top: 10px;
+  width: 100%;
+  border-top: 1px dashed var(--at-line);
+  font-size: 13px;
+  color: var(--at-muted);
+}
+
+.at-tier__count b {
+  color: var(--at-ink);
+}
+
+/* ---------- Taqqoslash ---------- */
+
+.at-compare {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--at-line);
+  background: var(--at-card);
+}
+
+.at-compare__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.at-compare h3,
+.at-deal h3,
+.at-cta h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.at-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 340px);
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--at-line);
+  background: var(--at-soft);
+}
+
+.at-search svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: var(--at-muted);
+}
+
+.at-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.at-table-wrap {
+  /* Ichki skrol yo'q — barcha xizmatlar to'liq ko'rinadi; clip sticky sarlavhani buzmaydi */
+  overflow: clip;
+  border-radius: 12px;
+  border: 1px solid var(--at-line);
+}
+
+.at-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.at-table th,
+.at-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--at-line);
+  background: var(--at-card);
+}
+
+.at-table thead th {
+  position: sticky;
+  top: var(--header-offset, 114px);
+  z-index: 2;
+  background: var(--at-soft);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.at-table tbody tr:hover td {
+  background: var(--at-soft);
+}
+
+.col-no {
+  width: 44px;
+  color: var(--at-muted);
+  text-align: center !important;
+}
+
+.col-name {
+  min-width: 280px;
+}
+
+.col-tier {
+  width: 108px;
+  text-align: center !important;
+}
+
+.col-tier button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.at-table .col-tier.is-selected,
+.at-table tbody tr:hover .col-tier.is-selected {
+  background: var(--at-sel);
+}
+
+.at-table thead .col-tier.is-selected {
+  color: var(--at-blue);
+  box-shadow: inset 0 -3px 0 var(--at-blue);
+}
+
+.at-yes {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--at-blue), var(--at-violet));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.at-no {
+  color: #b6bfcd;
+}
+
+.at-qty {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(10, 82, 255, 0.1);
+  color: var(--at-blue);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.at-empty {
+  padding: 24px !important;
+  color: var(--at-muted);
+  text-align: center;
+}
+
+/* Telefon/planshet ko'rinishi */
+.at-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .at-table-wrap {
+    display: none;
+  }
+
+  .at-mobile {
+    display: block;
+  }
+
+  .at-compare {
+    padding: 14px;
+  }
+}
+
+.at-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.at-chips button {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--at-line);
+  background: var(--at-soft);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.at-chips button.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--at-blue), var(--at-violet));
+  color: #fff;
+}
+
+.at-mobile__summary {
+  margin: 12px 0 8px;
+  color: var(--at-muted);
+  font-size: 14px;
+}
+
+.at-mobile__summary b {
+  color: var(--at-ink);
+}
+
+.at-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.at-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--at-soft);
+  font-size: 14px;
+}
+
+.at-list .at-yes,
+.at-list .at-no {
+  flex: none;
+}
+
+.at-list__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.at-list--muted li {
+  color: var(--at-muted);
+}
+
+.at-excluded {
+  margin-top: 12px;
+}
+
+.at-excluded summary {
+  padding: 8px 2px;
+  color: var(--at-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Kelishuv va bog'lanish ---------- */
+
+.at-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .at-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+.at-deal,
+.at-cta {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--at-line);
+  background: var(--at-card);
+}
+
+.at-deal ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: var(--at-muted);
+}
+
+.at-deal li + li {
+  margin-top: 6px;
+}
+
+.at-cta {
+  background: linear-gradient(135deg, var(--at-blue), var(--at-violet));
+  border: 0;
+  color: #fff;
+}
+
+.at-cta p {
+  margin: 6px 0 14px;
+  opacity: 0.9;
+}
+
+.at-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.at-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.at-btn--primary {
+  background: #fff;
+  color: var(--at-blue);
+}
+
+.at-source {
+  margin: 0;
+  color: var(--at-muted);
+  font-size: 13px;
+}

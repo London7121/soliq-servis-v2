@@ -1,0 +1,31 @@
+<section class="video-section">
+  <h2 class="section-title">{{ "VIDEO.TITLE" | translate }}</h2>
+
+  <div class="video-grid">
+    <div class="video-card" *ngFor="let video of videos">
+      <!-- MP4 -->
+      <ng-container *ngIf="video.type === 'mp4'">
+        <div class="media-wrapper">
+          <video controls preload="metadata">
+            <source [src]="video.url" type="video/mp4" />
+          </video>
+        </div>
+      </ng-container>
+
+      <!-- YOUTUBE -->
+      <ng-container *ngIf="video.type === 'youtube'">
+        <a class="media-wrapper yt" [href]="video.url" target="_blank">
+          <img [src]="getYoutubeThumb(video.url)" />
+          <span class="play-icon"></span>
+        </a>
+      </ng-container>
+
+      <div class="video-info">
+        <h3 class="video-title">{{ video.title }}</h3>
+        <p *ngIf="video.description" class="video-description">
+          {{ video.description }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

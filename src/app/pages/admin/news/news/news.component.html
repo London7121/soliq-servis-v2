@@ -1,0 +1,86 @@
+<div class="container">
+  <header class="page-head">
+    <h1>{{ "NEWS.TITLE" | translate }}</h1>
+  </header>
+
+  <!-- SKELETON -->
+  <div class="news-grid" *ngIf="loading">
+    <p-card *ngFor="let i of [1, 2, 3, 4, 5, 6]">
+      <p-skeleton height="200px"></p-skeleton>
+      <p-skeleton width="60%" class="mt-2"></p-skeleton>
+      <p-skeleton width="90%" class="mt-2"></p-skeleton>
+    </p-card>
+  </div>
+
+  <!-- NEWS LIST -->
+  <div class="news-list">
+    <p-card *ngFor="let n of news" class="news-row-page">
+      <div class="row-content">
+        <!-- IMAGE -->
+        <div class="image-box">
+          <p-image
+            [src]="n.image || 'assets/no-image.png'"
+            [preview]="true"
+            [appendTo]="'body'"
+            class="row-image"
+          ></p-image>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="row-text">
+          <div class="meta">
+            <p-tag
+              severity="info"
+              value="{{ 'NEWS.TITLE' | translate }}"
+            ></p-tag>
+            <!-- <span class="date">
+              <i class="pi pi-calendar"></i>
+              {{ n.date | date: "d MMM y" }}
+            </span> -->
+
+            <span class="date">
+              <i class="pi pi-calendar"></i>
+              {{ getPreviousDay(n.date) | date: "d MMM y" }}
+            </span>
+          </div>
+
+          <h3 class="headline">{{ n.title }}</h3>
+
+          <!-- Abzasli matn -->
+          <div class="excerpt">
+            <ng-container *ngFor="let para of getBodyParagraphs(n)">
+              <p [innerHTML]="para | linkify"></p>
+            </ng-container>
+          </div>
+
+          <!-- Show more / less -->
+          <p-button
+            *ngIf="shouldShowToggle(n)"
+            class="show-more-btn"
+            (click)="toggleExpand(n)"
+            severity="secondary"
+          >
+            <i
+              class="pi"
+              [class.pi-chevron-down]="!n._expanded"
+              [class.pi-chevron-up]="n._expanded"
+            ></i>
+            {{
+              n._expanded
+                ? ("NEWS1.COLLAPSE" | translate)
+                : ("NEWS1.EXPAND" | translate)
+            }}
+          </p-button>
+        </div>
+      </div>
+    </p-card>
+  </div>
+
+  <!-- PAGINATION -->
+  <p-paginator
+    [rows]="limit"
+    [totalRecords]="total"
+    (onPageChange)="onPageChange($event)"
+    styleClass="news-paginator"
+  ></p-paginator>
+</div>

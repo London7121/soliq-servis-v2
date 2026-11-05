@@ -1,0 +1,165 @@
+{
+  "id": 334,
+  "date": "2026-06-26",
+  "type": "job",
+  "email": true,
+  "image": "",
+  "title": {
+    "en": "#Job Offer",
+    "ru": "#Предложение работы",
+    "uz": "#Ishga taklif"
+  },
+  "subtitle": {
+    "en": "",
+    "ru": "",
+    "uz": "Soliq to‘lovchilarga xizmat ko‘rsatish markazi bosh mutaxassisi"
+  },
+  "description": {
+    "en": "",
+    "ru": "",
+    "uz": "“Soliq-servis” aksiyadorlik jamiyati Soliq to‘lovchilarga xizmat ko‘rsatish markazi bo‘limiga bosh mutaxassis lavozimiga yuqori malakali nomzodlarni tanlov asosida ishga taklif etadi."
+  },
+  "benefits": [
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Barqaror va rivojlanayotgan tashkilotda ishlash imkoniyati"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Raqobatbardosh ish haqi"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Kasbiy rivojlanish va malaka oshirish imkoniyatlari"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Zamonaviy ish muhiti va doʻstona jamoa"
+    }
+  ],
+  "tasks": [
+    {
+      "en": "",
+      "ru": "",
+      "uz": "O‘zbekiston Respublikasining soliq qonunchiligi va soliq ma’murchiligi asoslarini bilishi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Soliq.uz, my3.soliq.uz veb-saytlari hamda “Soliq” mobil ilovasidagi barcha interaktiv xizmatlardan foydalanish bo‘yicha amaliy ko‘nikmalarga ega bo‘lishi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Kompyuter va ofis texnikasi (printer, skaner va boshqa ofis jihozlari) bilan ishlash ko‘nikmalariga ega bo‘lishi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Kompyuter savodxonligiga ega bo‘lishi, Microsoft Office dasturlari, jumladan, Microsoft Word va Microsoft Exctl dasturlarida ishlash ko‘nikmalarga ega bo‘lishi;"
+    }
+  ],
+  "requirements": [
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Oliy ma’lumot (iqtisod, moliya, menejment yoki davlat xaridlari yo‘nalishi ustunlik beradi);"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Davlat xaridlari sohasidagi amaldagi qonunchilikni bilish;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "MS Office dasturlarida erkin ishlay olish;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Hujjatlar bilan ishlash tajribasi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "O‘xshash lavozimda kamida 2 yillik ish tajribasi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Sohaga oid normativ-huquqiy hujjatlarni bilish;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "Mas’uliyatlilik, tashabbuskorlik va tahliliy fikrlash qobiliyatiga ega bo‘lish."
+    }
+  ],
+  "basic_functions": [
+    {
+      "en": "",
+      "ru": "",
+      "uz": "bozordagi tovar va xizmatlar narxlari toʻgʻrisida maʼlumotlar yigʻadi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "ochiq manbalar, elektron savdo maydonlari va yetkazib beruvchilardan narx maʼlumotlarini oladi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "narxlar boʻyicha taqqoslama tahlil oʻtkazadi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "oʻrtacha bozor narxini hisoblaydi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "talab va taklif holatini tahlil qiladi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "raqobat muhitini oʻrganadi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "logistika, transport va boshqa xarajatlarni hisobga olgan holda tahlil oʻtkazadi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "narx oʻzgarishiga taʼsir qiluvchi iqtisodiy omillarni aniqlaydi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "tovar va xizmatlar boʻyicha tahliliy maʼlumotnoma tayyorlaydi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "oʻrtacha bozor qiymati boʻyicha hisob-kitoblar qiladi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "tahlil natijalari asosida xulosa va takliflar ishlab chiqadi;"
+    },
+    {
+      "en": "",
+      "ru": "",
+      "uz": "tayyorlangan materiallarni rahbariyatga taqdim etadi."
+    }
+  ]
+}

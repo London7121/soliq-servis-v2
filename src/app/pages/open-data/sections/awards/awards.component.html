@@ -1,0 +1,20 @@
+<section class="purpose-section">
+  <div class="purpose-header">
+    <h2 class="purpose-title">{{ "PURPOSE.TITLE" | translate }}</h2>
+  </div>
+
+  <p class="purpose-intro">
+    {{ "PURPOSE.INTRO" | translate }}
+  </p>
+
+  <p class="purpose-lead">
+    {{ "PURPOSE.LEAD" | translate }}
+  </p>
+
+  <ul class="purpose-list">
+    <li *ngFor="let item of activityKeys">
+      <span class="purpose-marker"></span>
+      <span class="purpose-text">{{ "PURPOSE." + item | translate }}</span>
+    </li>
+  </ul>
+</section>

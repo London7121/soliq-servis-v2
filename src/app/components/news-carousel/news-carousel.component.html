@@ -1,0 +1,29 @@
+<p-carousel
+  [value]="newsData"
+  [numVisible]="1"
+  [numScroll]="1"
+  [circular]="true"
+  [autoplayInterval]="5000"
+  [showIndicators]="true"
+  [showNavigators]="true"
+  [responsiveOptions]="responsiveOptions"
+  styleClass="news-carousel"
+>
+  <ng-template pTemplate="item" let-n let-i="index">
+    <div
+      routerLink="/news"
+      class="news-slide"
+      [style.backgroundImage]="'url(' + getImage(n.image, i) + ')'"
+    >
+      <img [src]="getImage(n.image, i)" [alt]="n.title" />
+
+      <div class="news-content">
+        <div severity="secondary" class="news-title">{{ n.title }}</div>
+      </div>
+    </div>
+  </ng-template>
+</p-carousel>
+
+<!-- <p class="news-description" *ngIf="n.body">
+  {{ n.body }}
+</p> -->

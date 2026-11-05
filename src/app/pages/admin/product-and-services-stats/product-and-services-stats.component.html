@@ -1,0 +1,136 @@
+<p-toast></p-toast>
+
+<div class="page-wrapper">
+  <p-table
+    [value]="stats"
+    [lazy]="true"
+    (onLazyLoad)="loadStats($event)"
+    [paginator]="true"
+    [rows]="limit"
+    [totalRecords]="totalRecords"
+    [loading]="loading"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    dataKey="service_id"
+  >
+    <ng-template pTemplate="caption">
+      <div class="table-header">
+        <div class="table-header-titles">
+          <h2>Xizmatlar statistikasi</h2>
+          <p class="subtitle">
+            Bosishlar, buyurtmalar va lidlar bo'yicha hisobot
+          </p>
+        </div>
+
+        <div class="table-header-actions">
+          <p-datepicker
+            [(ngModel)]="fromDate"
+            (onSelect)="onFilterChange()"
+            placeholder="Boshlanish sanasi"
+            dateFormat="dd.mm.yy"
+            [showIcon]="true"
+            [showButtonBar]="true"
+          ></p-datepicker>
+
+          <p-datepicker
+            [(ngModel)]="toDate"
+            (onSelect)="onFilterChange()"
+            placeholder="Tugash sanasi"
+            dateFormat="dd.mm.yy"
+            [showIcon]="true"
+            [showButtonBar]="true"
+          ></p-datepicker>
+
+          <input
+            pInputText
+            type="number"
+            [(ngModel)]="serviceIdFilter"
+            (change)="onFilterChange()"
+            placeholder="Service ID"
+            class="service-id-input"
+          />
+
+          <button
+            pButton
+            icon="pi pi-filter-slash"
+            label="Tozalash"
+            class="p-button-outlined p-button-secondary"
+            (click)="clearFilters()"
+          ></button>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Xizmat nomi</th>
+        <th>Holati</th>
+        <th class="text-center">Batafsil</th>
+        <!-- <th class="text-center">Raqam qoldirganlar</th> -->
+        <th class="text-center">Qo'ng'iroq qilganlar</th>
+        <th class="text-center">Raqam qoldirganlar</th>
+        <th class="text-center">Xarid havolasi</th>
+        <th class="text-center">Jami</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-item>
+      <tr>
+        <td>
+          <span class="item-name">{{ item.name_uz }}</span>
+          <div class="contact-mini">
+            <span *ngIf="item.contact_phone"
+              ><i class="pi pi-phone"></i> {{ item.contact_phone }}</span
+            >
+            <span *ngIf="item.contact_email"
+              ><i class="pi pi-envelope"></i> {{ item.contact_email }}</span
+            >
+          </div>
+        </td>
+        <td>
+          <p-tag
+            [value]="item.is_public ? 'Faol' : 'NoFaol'"
+            [severity]="item.is_public ? 'success' : 'danger'"
+          ></p-tag>
+        </td>
+        <td class="text-center">
+          <span class="stat-badge stat-detail">{{ item.detail }}</span>
+        </td>
+        <!-- <td class="text-center">
+          <span class="stat-badge stat-order">{{ item.order_open }}</span>
+        </td> -->
+        <td class="text-center">
+          <span class="stat-badge stat-call">{{ item.call_click }}</span>
+        </td>
+        <td class="text-center">
+          <span class="stat-badge stat-leads">{{ item.leads }}</span>
+        </td>
+        <td class="text-center">
+          <span class="stat-badge stat-procurement">{{
+            item.procurement_click
+          }}</span>
+        </td>
+
+        <td class="text-center">
+          <span class="stat-total">{{ totalEngagement(item) }}</span>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" class="empty-row">
+          <i class="pi pi-chart-bar" style="font-size: 2rem"></i>
+          <p>Statistika topilmadi</p>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="loadingbody">
+      <tr *ngFor="let _ of [1, 2, 3, 4, 5]">
+        <td colspan="8">
+          <p-skeleton height="2rem"></p-skeleton>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

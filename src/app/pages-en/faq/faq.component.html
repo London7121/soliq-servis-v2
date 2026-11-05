@@ -1,0 +1,23 @@
+<div>
+    <app-home-btn></app-home-btn>
+    
+    <section class="faq-section">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+    
+        <p-accordion [multiple]="true">
+          <p-accordion-panel *ngFor="let f of faqs; let i = index" [value]="i">
+            <p-accordion-header>
+              {{ f.q }}
+            </p-accordion-header>
+    
+            <p-accordion-content>
+              <div class="answer">
+                {{ f.a }}
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+        </p-accordion>
+      </div>
+    </section>
+</div>

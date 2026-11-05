@@ -1,0 +1,257 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #0b5ed7;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #0a54c0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 94, 215, 0.3);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Специальные стили для кнопки "Создать новость" */
+.btn-create {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(30, 41, 59, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-create::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-create:hover {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(30, 41, 59, 0.4);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn-create:hover::before {
+  opacity: 1;
+}
+
+.btn-create:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(30, 41, 59, 0.3);
+}
+
+.btn-create svg {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-create span {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.table th, .table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+.table thead th {
+  background: #f1f5f9;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.table tbody tr:hover { background: #f9fafb; }
+.actions .link {
+  margin-right: 8px;
+  color: #0b5ed7;
+  text-decoration: none;
+}
+.actions .link.danger {
+  color: #dc2626;
+}
+
+.col-actions { width: 120px; }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #0b5ed7;
+  background: #eef4ff;
+  border: 1px solid #dbe7ff;
+  margin-right: 6px;
+  text-decoration: none;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:hover { background: #e3edff; }
+.icon-btn.danger { color: #b91c1c; background: #fee2e2; border-color: #fecaca; }
+.icon-btn.danger:hover { background: #ffcaca; }
+
+
+/* primecss */
+:host {
+  display: block;
+}
+
+/* Card umumiy */
+.p-card {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Card header */
+.header-sec {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--p-surface-border);
+}
+
+/* Header layout */
+.header-sec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Title */
+.p-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+/* Table umumiy */
+.p-datatable {
+  font-size: 14px;
+}
+
+/* Header */
+.p-datatable thead th {
+  background: var(--p-surface-50);
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 1px solid var(--p-surface-border);
+}
+
+/* Body cells */
+.p-datatable tbody td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+/* Hover */
+.p-datatable tbody tr:hover {
+  background: var(--p-surface-100);
+}
+
+/* Small variant */
+.p-datatable-sm tbody td {
+  padding: 10px 12px;
+}
+
+.p-tag {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+/* Action cell */
+td.flex {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Icon-only buttons */
+/* .btn-edit{
+  border: 1px solid red;
+  background-color: gray;
+} */
+.p-button.p-button-text.p-button-rounded {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.text-center {
+  text-align: center;
+}
+
+.text-color-secondary {
+  color: var(--p-text-color-secondary);
+  padding: 24px 0;
+}
+.p-paginator {
+  margin-top: 16px;
+  border-radius: 10px;
+  padding: 10px;
+}

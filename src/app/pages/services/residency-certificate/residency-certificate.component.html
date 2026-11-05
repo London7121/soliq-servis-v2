@@ -1,0 +1,109 @@
+<!-- <div class="container">
+  <h1>{{ 'RESCERT.TITLE' | translate }}</h1>
+  <p class="subtitle">{{ 'RESCERT.SUBTITLE' | translate }}</p>
+  <section class="grid">
+    <article class="card">
+      <h3>{{ 'RESCERT.REQS' | translate }}</h3>
+      <p>{{ 'RESCERT.REQS_DESC' | translate }}</p>
+    </article>
+    <article class="card">
+      <h3>{{ 'RESCERT.APPLY' | translate }}</h3>
+      <p>{{ 'RESCERT.APPLY_DESC' | translate }}</p>
+    </article>
+    <article class="card">
+      <h3>{{ 'RESCERT.ISSUE' | translate }}</h3>
+      <p>{{ 'RESCERT.ISSUE_DESC' | translate }}</p>
+    </article>
+  </section>
+</div> -->
+
+<div class="container">
+  <section class="esf-section">
+    <div class="main-title">
+      <img src="../../../../assets/icons/docs-file-svgrepo-com.svg" alt="">
+      <h2 class="esf-title">
+        {{ description | translate }}
+      </h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card" *ngFor="let item of stepsCards">
+
+        <div *ngIf="item?.img" class="step-img-wrapper" (click)="openImage(item.img)">
+
+          <img [src]="item?.img" class="step-img" alt="img" />
+
+          <!-- Hover icon (eye) -->
+          <div class="img-overlay">
+            <span class="eye-icon">
+              <img src="assets/icons/feature/zoom-out-fixed-svgrepo-com.svg" alt="img">
+            </span>
+          </div>
+
+        </div>
+
+        <div class="step-number"> {{ item.step}}</div>
+        <p class="step-text">{{ item.text | translate}}</p>
+
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- Img modal -->
+<!-- <div class="img-modal" *ngIf="modalImage" (click)="closeImage()">
+  <img [src]="modalImage" class="img-modal-content" />
+</div> -->
+<p-dialog [(visible)]="previewVisible" appendTo="body" baseZIndex="10000" [modal]="true" [closable]="true"
+  [draggable]="false" [resizable]="false" [dismissableMask]="true" [style]="{ width: '90vw', maxWidth: '1200px' }"
+  contentStyleClass="image-dialog-content" header="" (onHide)="previewVisible = false">
+  <img [src]="previewImage" class="dialog-image" />
+</p-dialog>
+
+<div class="container">
+  <section class="tf-main-video">
+    <!-- <h2 class="tf-main-video-title">{{ mainVideo.title }}</h2> -->
+
+    <div class="video-wrapper">
+
+      <!-- Poster (faqat play bosilmaguncha ko‘rinadi) -->
+      <div class="poster-layer" *ngIf="showPoster" (click)="playVideo()">
+        <img [src]="posterImage" alt="" class="poster-img" />
+
+        <!-- Overlay -->
+        <div class="poster-overlay"></div>
+
+        <!-- Play icon -->
+        <div class="play-button">
+          ▶
+        </div>
+      </div>
+
+      <!-- REAL VIDEO -->
+      <video #vid class="real-video" *ngIf="mainVideo.url" [src]="mainVideo.url | safeUrl" muted playsinline controls
+        preload="metadata" (pause)="onPause()" (play)="onPlay()">
+      </video>
+
+
+    </div>
+
+  </section>
+</div>
+
+<div class="container">
+  <section class="tf-info-block">
+    <h2 class="tf-info-title">{{ 'TAXFREE.EXTRA_TITLE' | translate }}</h2>
+    <p class="tf-info-text">{{ extraInfo | translate}}</p>
+
+    <div class="tf-pdf-grid">
+      <div class="tf-pdf-card" *ngFor="let doc of docs">
+        <img src="assets/icons/feature/pdf.svg" class="tf-pdf-icon" alt="PDF" />
+        <div class="tf-pdf-body">
+          <h4 class="tf-pdf-name">{{ doc.title | translate}}</h4>
+          <a [href]="doc.link" target="_blank" class="tf-pdf-download">{{"COMMON.DOWNLOAD" | translate}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

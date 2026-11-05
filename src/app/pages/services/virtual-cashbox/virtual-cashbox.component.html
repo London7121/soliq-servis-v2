@@ -1,0 +1,162 @@
+<section class="hero container">
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <h1 style="text-align: center;">{{ 'VCASH.TITLE' | translate }}</h1>
+    <p style="text-align: center;" class="subtitle">{{ 'VCASH.SUBTITLE' | translate }}</p>
+    <div class="hero__text">
+      <p>{{ 'VCASH.P1' | translate }}</p>
+      <div class="btn-section">
+        <button class="btn-primary" (click)="openSite()">
+          {{"COMMON.DETAILS" | translate}}
+        </button>
+        <!-- <app-vr-kassa-modules></app-vr-kassa-modules> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- <section class="video-section container">
+  <p class="video-title">{{ 'VCASH.VK_TITLE' | translate }}</p>
+
+  <div class="video-grid ">
+
+    <div class="video-card" *ngFor="let v of videos">
+
+      <div class="video-thumb">
+        <video controls preload="metadata">
+          <source [src]="v.apiId" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="video-info">
+        <h3 class="video-name">{{ v.title | translate}}</h3>
+
+        <p class="video-desc">{{ v.description | translate}}</p>
+
+        <div class="video-meta">
+          <span class="meta-item">📅 {{ v.date }}</span>
+          <span class="meta-item">👁 {{ v.views }} marta</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section> -->
+
+<section class="business-types container">
+  <h2 class="title">{{ 'VCASH.BUSINESS.TITLE' | translate }}</h2>
+
+  <div class="cards">
+
+    @for (item of businessList; track $index) {
+    <div class="biz-card">
+      <div class="image">
+        <img [src]="item.img" [alt]="item.title" />
+      </div>
+
+      <h3>{{ item.title | translate}}</h3>
+      <p>{{ item.desc | translate}}</p>
+
+      <ul>
+        @for (f of item.features; track $index) {
+        <li>{{ f | translate}}</li>
+        }
+      </ul>
+
+      <a class="btn-primary" [href]="item.link" target="_blank">
+        {{ 'VCASH.BUSINESS.MORE' | translate }}
+      </a>
+    </div>
+    }
+
+  </div>
+</section>
+
+<section class="steps-section container">
+
+  <h2 class="steps-title">
+    {{ 'VCASH.STEPS.TITLE' | translate }}
+    <span>{{ 'VCASH.STEPS.HIGHLIGHT' | translate }}</span>
+  </h2>
+
+  <p class="subtitle">
+    {{ 'VCASH.STEPS.SUBTITLE' | translate }}
+  </p>
+
+  <div class="steps-line">
+    <div class="line"></div>
+
+    @for (step of stepsLine; let i = $index; track i) {
+    <div class="step-item">
+      <div class="circle">
+        <img [src]="step.icon" alt="step icon" />
+      </div>
+      <span class="step-label">{{ step.label | translate }}</span>
+    </div>
+    }
+
+  </div>
+
+  <div class="steps-wrapper">
+    @for (step of steps; track $index) {
+    <div class="step-card">
+      <span class="step-label">
+        {{ 'VCASH.STEPS_CARDS.STEP' | translate }} {{ step.num }}
+      </span>
+
+      <h3>{{ step.title | translate }}</h3>
+      <p>{{ step.desc | translate }}</p>
+
+      <button (click)="openSite()" class="next-btn">
+        {{ step.btn | translate }} →
+      </button>
+    </div>
+    }
+  </div>
+
+</section>
+
+<!-- <section class="contact-section container">
+
+  <div class="contact-wrapper">
+
+    <div class="contact-info">
+      <h2>{{ 'VCASH.CONTACT.TITLE' | translate }}</h2>
+      <p>{{ 'VCASH.CONTACT.SUBTITLE' | translate }}</p>
+
+      <ul>
+        @for (item of contactPoints; track $index) {
+        <li>
+          <span class="check">✔</span> {{ item | translate }}
+        </li>
+        }
+      </ul>
+
+      <small>
+        {{ 'VCASH.CONTACT.PRIVACY' | translate }}
+      </small>
+    </div>
+
+    <form [formGroup]="contactForm" (ngSubmit)="submitForm()" class="register-form">
+
+      <h2>{{ 'VCASH.CONTACT.FORM.TITLE' | translate }}</h2>
+
+      <label>{{ 'VCASH.CONTACT.FORM.NAME_LABEL' | translate }}</label>
+      <input type="text" [placeholder]="'VCASH.CONTACT.FORM.NAME_PLACEHOLDER' | translate" formControlName="name" />
+
+      <label>{{ 'VCASH.CONTACT.FORM.PHONE_LABEL' | translate }}</label>
+      <input type="text" [placeholder]="'VCASH.CONTACT.FORM.PHONE_PLACEHOLDER' | translate" formControlName="phone" />
+
+      <label>{{ 'VCASH.CONTACT.FORM.MESSAGE_LABEL' | translate }}</label>
+      <textarea [placeholder]="'VCASH.CONTACT.FORM.MESSAGE_PLACEHOLDER' | translate"
+        formControlName="message"></textarea>
+
+      <button class="submit-btn" type="submit">
+        {{ 'VCASH.CONTACT.FORM.SUBMIT' | translate }}
+      </button>
+
+    </form>
+  </div>
+
+</section> -->

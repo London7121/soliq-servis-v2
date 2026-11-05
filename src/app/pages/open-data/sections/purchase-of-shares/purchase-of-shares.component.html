@@ -1,0 +1,40 @@
+<div class="info-page p-4">
+  <p-card class="info-card">
+    <div class="info-header">
+      <h1>{{ title }}</h1>
+    </div>
+
+    <div class="info-body">
+      <p class="intro-text">{{ intro }}</p>
+
+      <div class="conditions-list">
+        @for (cond of conditions; track cond.num) {
+          <div class="condition-item">
+            <div class="condition-main">
+              <span class="condition-num">{{ cond.num }}</span>
+              <p class="condition-text">{{ cond.text }}</p>
+            </div>
+
+            @if (cond.subConditions) {
+              <div class="sub-conditions">
+                @for (sub of cond.subConditions; track sub.letter) {
+                  <div class="sub-item">
+                    <span class="sub-letter">{{ sub.letter }})</span>
+                    <p class="sub-text">{{ sub.text }}</p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <p class="additional-text">{{ additionalInfo }}</p>
+
+      <div class="status-box">
+        <i class="pi pi-info-circle status-icon"></i>
+        <p class="status-text">{{ currentStatus }}</p>
+      </div>
+    </div>
+  </p-card>
+</div>

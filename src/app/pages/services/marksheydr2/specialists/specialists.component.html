@@ -1,0 +1,220 @@
+<!-- <div class="specialists-page">
+  <div class="specialists-container">
+    <button class="back-link" type="button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      <span>Bosh sahifaga qaytish</span>
+    </button>
+
+    <div class="heading-block">
+      <h1>Mutaxassis Professionallar</h1>
+      <p>
+        Kon operatsiyalarida keng tajribaga ega yuqori malakali mutaxassislar
+      </p>
+    </div>
+
+    <div class="specialists-grid">
+      <div class="specialist-card" *ngFor="let item of specialists">
+        <div class="image-wrapper">
+          <img [src]="item.images" [alt]="item.fullName" />
+        </div>
+
+        <div class="content">
+          <div class="name">{{ item.fullName }}</div>
+          <div class="position">{{ item.position }}</div>
+          <span class="regions" *ngIf="item.regions">
+            <p-tag *ngFor="let region of item.regions">{{ region }}</p-tag>
+          </span>
+
+          <div class="bottom">
+            <span class="experience">{{ item.experience }}</span>
+
+            <div class="contacts">
+              <div class="phone" (click)="call(item.centrall_phone)">
+                <i class="pi pi-phone"></i>
+                <span>+99871 202 32 82 (787)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- <div class="specialists-page">
+  <div class="specialists-container">
+    <button class="back-link" type="button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      <span>Bosh sahifaga qaytish</span>
+    </button>
+
+    <div class="heading-block">
+      <h1>Mutaxassis Professionallar</h1>
+      <p>
+        Kon operatsiyalarida keng tajribaga ega yuqori malakali mutaxassislar
+      </p>
+    </div>
+
+    <div class="specialists-grid">
+      <div class="specialist-card" *ngFor="let item of specialists">
+        <div class="carousel-wrapper">
+          <p-carousel
+            [value]="item.images"
+            [numVisible]="1"
+            [numScroll]="1"
+            [circular]="true"
+            [showIndicators]="true"
+            [showNavigators]="item.images.length > 1"
+          >
+            <ng-template #item let-img let-i="index">
+              <div
+                class="carousel-slide"
+                (click)="openLightbox(item.images, i)"
+              >
+                <img [src]="img" [alt]="item.fullName" class="carousel-img" />
+              </div>
+            </ng-template>
+          </p-carousel>
+        </div>
+
+        <div class="specialists-content">
+          <div class="name">{{ item.fullName }}</div>
+          <div class="position">{{ item.position }}</div>
+          <span class="regions" *ngIf="item.regions">
+            <p-tag *ngFor="let region of item.regions">{{ region }}</p-tag>
+          </span>
+
+          <div class="bottom">
+            <span class="experience">{{ item.experience }}</span>
+            <div class="contacts">
+              <div class="phone" (click)="call(item.centrall_phone)">
+                <i class="pi pi-phone"></i>
+                <span>+99871 202 32 82 (787)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="specialists-page">
+  <div class="specialists-container">
+    <div class="action-row">
+      <button class="back-link" type="button" (click)="goBack()">
+        <i class="pi pi-arrow-left"></i>
+        <span>Bosh sahifaga qaytish</span>
+      </button>
+      <button
+        class="btn-surveying-header"
+        type="button"
+        (click)="openApplication()"
+      >
+        <i class="pi pi-spin pi-cog"></i>
+        <span>Xizmatlardan foydalanish</span>
+      </button>
+    </div>
+
+    <div class="heading-block">
+      <h1>Mutaxassis Professionallar</h1>
+      <p>
+        Kon operatsiyalarida keng tajribaga ega yuqori malakali mutaxassislar
+      </p>
+    </div>
+    <p-divider/>
+
+    <div class="specialists-grid">
+      <div
+        class="specialist-card"
+        *ngFor="let item of specialists"
+        (click)="showDetails(item)"
+      >
+        <div class="image-wrapper">
+          <img [src]="item.image" [alt]="item.fullName" />
+        </div>
+
+        <div class="content-spec">
+          <div class="name">{{ item.fullName }}</div>
+          <div class="position">{{ item.position }}</div>
+          <span class="regions" *ngIf="item.regions">
+            <p-tag *ngFor="let region of item.regions">{{ region }}</p-tag>
+          </span>
+
+          <div class="bottom">
+            <span class="experience">{{ item.experience }}</span>
+
+            <div class="contacts">
+              <p-button
+                type="button"
+                icon="pi pi-info-circle"
+                label="Batafsil"
+                (click)="showDetails(item)"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  [(visible)]="displayDialog"
+  [modal]="true"
+  [dismissableMask]="true"
+  [style]="{ maxWidth: '450px' }"
+  header="Mutaxassis haqida"
+>
+  <div class="dialog-content" *ngIf="selectedSpecialist">
+    <div class="dialog-header">
+      <img
+        [src]="selectedSpecialist.image"
+        [alt]="selectedSpecialist.fullName"
+        class="dialog-image"
+      />
+      <div>
+        <div class="dialog-name">{{ selectedSpecialist.fullName }}</div>
+        <div class="dialog-position">{{ selectedSpecialist.position }}</div>
+      </div>
+    </div>
+    <p-divider />
+
+    <div class="dialog-info-row">
+      <i class="pi pi-graduation-cap"></i>
+      <span><strong>Ta'lim:</strong> {{ selectedSpecialist.education }}</span>
+    </div>
+    <p-divider />
+
+    <div class="dialog-info-row">
+      <i class="pi pi-briefcase"></i>
+      <span
+        ><strong>Ish tajribasi:</strong>
+        {{ selectedSpecialist.workExperience }}</span
+      >
+    </div>
+    <p-divider />
+
+    <div class="dialog-info-row">
+      <i class="pi pi-map-marker"></i>
+      <span
+        ><strong>Hududlar:</strong>
+        {{ selectedSpecialist.regions.join(", ") }}</span
+      >
+    </div>
+    <p-divider />
+
+    <div class="info-box">
+      <div
+        class="dialog-info-row phone-row"
+        (click)="call(selectedSpecialist.phone)"
+      >
+        <i class="pi pi-phone"></i>
+        <span>{{ selectedSpecialist.centrall_phone }}</span>
+      </div>
+      <div class="dialog-info-row phone-row-i">
+        <span>({{ selectedSpecialist.phone }})</span>
+      </div>
+    </div>
+  </div>
+</p-dialog>

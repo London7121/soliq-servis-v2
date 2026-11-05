@@ -1,0 +1,26 @@
+<p-dialog [baseZIndex]="10000" [(visible)]="visible" modal="true" [style]="{ width: '1100px' }" [draggable]="false" [resizable]="false"
+  [header]="'HOME.Performance_Indicators' | translate" (onHide)="close()">
+
+  <!-- STAT CARDS -->
+  <div class="stats-modal-grid">
+
+    <div class="modal-stat" *ngFor="let s of stats">
+      <div class="modal-icon" [style.background]="s.color">
+        <i [class]="s.icon"></i>
+      </div>
+
+      <div class="modal-info">
+        <div class="modal-value">{{ s.value }}</div>
+        <div class="modal-label">{{ s.labelKey | translate }}</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHART -->
+  <!-- <div class="chart-wrapper">
+    <p-chart type="doughnut" [data]="chartData" [options]="chartOptions">
+    </p-chart>
+  </div> -->
+
+</p-dialog>

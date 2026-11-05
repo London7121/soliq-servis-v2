@@ -1,0 +1,25 @@
+<section class="certificate-section">
+  <div class="certificate-section__container">
+    <button class="back-link" type="button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      <span>Bosh sahifaga qaytish</span>
+    </button>
+    <div class="certificate-section__header">
+      <h2 class="certificate-section__title">
+        {{ sectionCertData.title }}
+      </h2>
+
+      <p class="certificate-section__subtitle">
+        {{ sectionCertData.subtitle }}
+      </p>
+    </div>
+
+    <div class="certificate-section__image-wrapper">
+      <img
+        class="certificate-section__image"
+        [src]="sectionCertData.image"
+        [alt]="sectionCertData.imageAlt"
+      />
+    </div>
+  </div>
+</section>

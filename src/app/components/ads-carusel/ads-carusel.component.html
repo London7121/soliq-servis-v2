@@ -1,0 +1,17 @@
+<div class="container">
+  <h1 class="ads-title">{{ "ADS.TITLE" | translate }}</h1>
+
+  <section class="ads-carousel">
+    <div class="ads-track">
+      <!-- 1-set -->
+      <div class="ads-item" *ngFor="let ad of ads">
+        <img [src]="ad.image" alt="ads" />
+      </div>
+
+      <!-- 2-set (clone) -->
+      <!-- <div class="ads-item" *ngFor="let ad of ads">
+              <img [src]="ad.image" alt="ads" />
+           </div> -->
+    </div>
+  </section>
+</div>

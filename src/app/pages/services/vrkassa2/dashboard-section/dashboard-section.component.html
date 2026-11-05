@@ -1,0 +1,31 @@
+<section class="dashboard-section">
+  <div class="dashboard-section__container">
+    <button class="back-link" type="button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      <span>Bosh sahifaga qaytish</span>
+    </button>
+    <div class="dashboard-section__header">
+      <h2 class="dashboard-section__title">
+        <span class="dashboard-section__title-prefix">
+          {{ sectionDashboardData.titlePrefix }}
+        </span>
+
+        <span class="dashboard-section__title-accent">
+          {{ sectionDashboardData.titleAccent }}
+        </span>
+      </h2>
+
+      <p class="dashboard-section__subtitle">
+        {{ sectionDashboardData.subtitle }}
+      </p>
+    </div>
+
+    <div class="dashboard-section__image-wrapper">
+      <img
+        class="dashboard-section__image"
+        [src]="sectionDashboardData.image"
+        [alt]="sectionDashboardData.imageAlt"
+      />
+    </div>
+  </div>
+</section>

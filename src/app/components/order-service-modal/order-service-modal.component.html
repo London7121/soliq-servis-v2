@@ -1,0 +1,99 @@
+<p-dialog
+  [header]="'ORDER_MODAL.HEADER' | translate"
+  [visible]="visible"
+  (visibleChange)="onDialogVisibleChange($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [closable]="true"
+  [style]="{ width: '520px' }"
+  [breakpoints]="{ '640px': '92vw' }"
+>
+  <div class="order-modal-body" *ngIf="service as s">
+    <div class="opt-card active">
+      <div class="opt-head">
+        <div class="num">1</div>
+        <b>{{ "ORDER_MODAL.OPERATOR.TITLE" | translate }}</b>
+      </div>
+
+      <p>
+        {{ "ORDER_MODAL.OPERATOR.DESCRIPTION" | translate }}
+      </p>
+
+      <div class="phone-box">
+        <div class="phone-big">
+          <i class="pi pi-phone"></i>
+          {{ s.phone }}
+        </div>
+        <div *ngIf="s.ip_phone" class="phone-big">
+          <i class="pi pi-phone"></i>
+          {{ s.ip_phone }}
+        </div>
+      </div>
+
+      <div class="row">
+        <p-button
+          [label]="'ORDER_MODAL.OPERATOR.CALL' | translate"
+          icon="pi pi-phone"
+          severity="success"
+          (onClick)="call.emit()"
+        />
+      </div>
+    </div>
+
+    <div class="opt-card">
+      <div class="opt-head">
+        <div class="num">2</div>
+        <b>{{ "ORDER_MODAL.CALLBACK.TITLE" | translate }}</b>
+      </div>
+
+      <p>
+        {{ "ORDER_MODAL.CALLBACK.DESCRIPTION" | translate }}
+      </p>
+
+      <div class="callback-row">
+        <div
+          class="phone-wrapper"
+          [class.invalid]="callbackPhoneTouched && callbackPhone.length !== 9"
+        >
+          <span class="phone-prefix">+998</span>
+
+          <input
+            pInputText
+            type="tel"
+            id="callbackPhone"
+            [placeholder]="'ORDER_MODAL.CALLBACK.PLACEHOLDER' | translate"
+            maxlength="12"
+            inputmode="numeric"
+            autocomplete="tel"
+            [(ngModel)]="callbackPhone"
+            (input)="onPhoneInput($event)"
+            (blur)="callbackPhoneTouched = true"
+          />
+        </div>
+
+        <p-button
+          [label]="'ORDER_MODAL.CALLBACK.SEND' | translate"
+          icon="pi pi-send"
+          [disabled]="submitting"
+          (onClick)="submitCallback()"
+        />
+      </div>
+
+      <small
+        class="error-msg"
+        *ngIf="callbackPhoneTouched && callbackPhone.length !== 9"
+      >
+        <i class="pi pi-exclamation-circle"></i>
+        {{ "ORDER_MODAL.CALLBACK.INVALID_PHONE" | translate }}
+      </small>
+    </div>
+
+    <div class="modal-note">
+      {{ "ORDER_MODAL.NOTE" | translate }}
+      <strong>"{{ s.title }}"</strong>
+      {{ "ORDER_MODAL.NOTE_SUFFIX" | translate }}
+    </div>
+  </div>
+</p-dialog>
