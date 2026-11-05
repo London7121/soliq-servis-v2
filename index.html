@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Soliq Servis — Soliq xizmatlari</title>
+
+    <meta
+      name="description"
+      content="Soliq Servis — soliq xizmatlari, TaxPay, elektron hisob-faktura, keshbek, ochiq maʼlumotlar va boshqa davlat xizmatlaridan foydalanish uchun rasmiy platforma."
+    />
+    <meta name="theme-color" content="#0b5ed7" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://soliq-servis.uz/" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Soliq Servis" />
+    <meta property="og:title" content="Soliq Servis — Soliq xizmatlari va davlat servislar" />
+    <meta
+      property="og:description"
+      content="Soliq xizmatlari, elektron hisob-faktura, keshbek, ochiq maʼlumotlar va boshqa davlat servislaridan foydalaning."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uz_UZ" />
+    <meta property="og:url" content="https://soliq-servis.uz/" />
+    <meta property="og:image" content="https://soliq-servis.uz/assets/og-cover.png" />
+    <meta property="og:image:alt" content="Soliq Servis" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Soliq Servis — Soliq xizmatlari va davlat servislar" />
+    <meta
+      name="twitter:description"
+      content="Soliq xizmatlari, TaxPay, elektron hisob-faktura, keshbek va boshqa davlat servislar."
+    />
+    <meta name="twitter:image" content="https://soliq-servis.uz/assets/og-cover.png" />
+    <meta name="twitter:image:alt" content="Soliq Servis" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/images/icons/logo.svg" />
+    <link rel="apple-touch-icon" href="/assets/images/icons/logo.svg" />
+
+    <!-- Shriftlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Montserrat:wght@500..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "GovernmentOrganization",
+        "name": "Soliq Servis",
+        "url": "https://soliq-servis.uz/",
+        "logo": "https://soliq-servis.uz/assets/images/icons/logo.svg",
+        "description": "Soliq xizmatlari, elektron hisob-faktura, to‘lovlar, keshbek va boshqa davlat servislaridan foydalanish uchun rasmiy platforma.",
+        "address": { "@type": "PostalAddress", "addressCountry": "UZ" }
+      }
+    </script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5G3P406HF8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-5G3P406HF8');
+    </script>
+
+    <!-- Tema sahifa chizilishidan oldin qo'yiladi — oq "miltillash" bo'lmasin -->
+    <script>
+      try {
+        var t = localStorage.getItem('app_theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

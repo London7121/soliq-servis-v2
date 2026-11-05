@@ -1,0 +1,2450 @@
+{
+  "HEADER": {
+    "LOGIN": "Sign in",
+    "LOGO": "Soliq-servis",
+    "LOGOC": "Joint Stock Company",
+    "KALENDAR": "Tax calendar"
+  },
+  "NAV": {
+    "INDIVIDUALS": "Individuals",
+    "ENTREPRENEURS": "Individual entrepreneur",
+    "MOBILE-APP": "Download the Soliq.uz app",
+    "LEGAL": "Legal entities",
+    "OPEN_DATA": "Open data",
+    "NEWS": "News",
+    "ANNOUNCEMENTS": "Announcements",
+    "REGION_DATA": "Territorial divisions",
+    "CONTACTS": "Contacts",
+    "ALL_DISTRICTS": "All districts",
+    "DOCUMENTS": "Documents",
+    "CORRUPTION": "Anti-corruption",
+    "PRODANDSERVICES": "Products and Services"
+  },
+  "ANNOUNCEMENTS": {
+    "email": "Send your data to the email address servis@soliq.uz",
+    "tasks": "Key responsibilities",
+    "requirements": "Requirements",
+    "benefits": "Benefits",
+    "yoriqnoma": "Job description",
+    "annc_disabled": "This vacancy was closed on {{ date }}",
+    "annc_closed_info": "This announcement was closed from {{ date }}"
+  },
+  "FOOTER": {
+    "ABOUT": "About",
+    "CONTACTS": "Contacts",
+    "COMPANY": "\"Soliq-servis\" JSC",
+    "ADDRESS": "Tashkent, Mukimi 166",
+    "EMAIL": "Email:",
+    "PHONE": "Phone:",
+    "CALLCENTER": "Call center:",
+    "SOCIALS": "Follow us",
+    "LINKS": {
+      "HOME": "Home",
+      "SERVICES": "Services",
+      "SERVICES_ALL": "All services",
+      "ABOUT": "About us",
+      "JOBS": "Jobs",
+      "OFFER": "Public offer",
+      "CHARTER": "Company charter",
+      "PRIVACY": "Privacy",
+      "FAQ": "FAQ"
+    }
+  },
+  "QR_POPUP": {
+    "TITLE": "Scan the QR code",
+    "DESCRIPTION": "By scanning this QR code, you can get full information about our services."
+  },
+  "QR_PAGE": {
+    "TITLE": "Services via QR code",
+    "DESCRIPTION": "Go to our social media and regional addresses via QR code.",
+    "CLICK": "Click on the QR code",
+    "FEATURES": {
+      "FAST_INFO": "Fast information",
+      "OFFICIAL": "Official services",
+      "SECURE": "Secure and reliable"
+    }
+  },
+  "HOME": {
+    "SUPPORT": "Support",
+    "ONLINE_SERVICES": "Online services",
+    "AVAILABILITY": "Availability",
+    "USERS": "Users",
+    "NEWS": "News",
+    "ALL_NEWS": "All news",
+    "Performance_Indicators": "Performance indicators",
+    "PREV": "Previous",
+    "NEXT": "Next",
+    "PRODUCTS": "Products",
+    "DD": {
+      "PERSONAL": "Personal account",
+      "PAY_TAXES": "Pay taxes",
+      "KPP": "Find TIN",
+      "APPLY": "Submit application",
+      "RESIDENCY_PERSON": "Residency certificate (individuals)",
+      "ALL_PERSONAL": "All services for individuals",
+      "KKM_INFO": "Online info about CR and virtual cashbox",
+      "EDS_PAY": "Pay e‑signature",
+      "ALL_IE": "All services for entrepreneurs",
+      "ESF_SERVICE": "Electronic invoicing (ESF) service",
+      "ALL_LEGAL": "All services for legal entities",
+      "IP_PERSONAL": "Entrepreneur account",
+      "CALC_PATENT": "Calculate patent",
+      "ONLINE_REG": "Online registration",
+      "CLEAR_BUSINESS": "Transparent business",
+      "LEGAL_PERSONAL": "Legal entity account",
+      "CHECK_INVOICES": "Check invoices"
+    },
+    "PROD": {
+      "HELP": "Taxpayer assistance and accounting services",
+      "ESF": "Electronic document exchange",
+      "VCASH": "Virtual cashbox",
+      "APP": "Soliq mobile app",
+      "TAXPAY": "Sunny apartment and social cashback",
+      "TAXFREE": "Tax Free",
+      "SURVEYING": "Surveying services",
+      "RESIDENCY": "Residency certificate",
+      "CALL-CENTER": "Call-center"
+    },
+    "OPERATORS": {
+      "TITLE": "Status of the Tax Committee Call Center operators",
+      "BUSY": "Busy operators",
+      "FREE": "Free operators",
+      "ARIA_BUSY": "Busy operators {{percent}}",
+      "ARIA_FREE": "Free operators {{percent}}"
+    },
+    "MAP": {
+      "REGIONS": {
+        "UZB-AN": "Andijan",
+        "UZB-AS": "Karakalpakstan",
+        "UZB-BU": "Bukhara",
+        "UZB-FA": "Fergana",
+        "UZB-JI": "Jizzakh",
+        "UZB-NG": "Namangan",
+        "UZB-NW": "Navoi",
+        "UZB-QA": "Kashkadarya",
+        "UZB-QR": "Republic of Karakalpakstan",
+        "UZB-SA": "Samarkand",
+        "UZB-SI": "Syrdarya",
+        "UZB-SU": "Surkhandarya",
+        "UZB-TK": "Tashkent (city)",
+        "UZB-TO": "Tashkent",
+        "UZB-XO": "Khorezm"
+      },
+      "ADDRESSES": {
+        "UZB-TK": "Shaykhantakhur district, Abay street, 4"
+      },
+      "REGIONAL_MAP": {
+        "TITLE": "Regional Departments",
+        "MANAGEMENT": "Regional Departments",
+        "POSITION": "Position",
+        "ADDRESS": "Address",
+        "PHONE": "Phone",
+        "RECEPTION": "Reception days"
+      }
+    },
+    "REGIONAL_MAP": {
+      "TITLE": "Regional Divisions",
+      "MANAGEMENT": "Regional Divisions",
+      "POSITION": "Position",
+      "ADDRESS": "Address",
+      "PHONE": "Phone",
+      "RECEPTION": "Reception days",
+      "QR": {
+        "NAME": "Regional Division of the Republic of Karakalpakstan",
+        "POSITION": "Head of division",
+        "ADDRESS": "Nukus, T. Kayipbergenov st., 23",
+        "RECEPTION": "Mon–Fri 09:00 – 18:00"
+      },
+      "DATA": {
+        "uz-tk": {
+          "NAME": "Tashkent City Regional Division",
+          "DIRECTOR": "Vacant",
+          "POSITION": "Head of division",
+          "ADDRESS": "Shaykhontohur district, Abay street, house 4A, territorial division",
+          "PHONE": "",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-to": {
+          "NAME": "Tashkent Region Regional Division",
+          "DIRECTOR": "Vacant",
+          "POSITION": "Head of division",
+          "ADDRESS": "Nurafshon city, Yangiobod street",
+          "PHONE": "",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-sa": {
+          "NAME": "Samarkand Region Regional Division",
+          "DIRECTOR": "Davurov Davronbek Formonovich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Samarkand, Gagarin street, 85-A",
+          "PHONE": "+998(93) 333-52-72",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-nw": {
+          "NAME": "Navoi Region Regional Division",
+          "DIRECTOR": "Ruzimurodov Uchkǔn Norchayevich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Navoi, Navoi street, 27-b",
+          "PHONE": "+998(91) 632-65-73",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-an": {
+          "NAME": "Andijan Region Regional Division",
+          "DIRECTOR": "Vacant",
+          "POSITION": "Head of division",
+          "ADDRESS": "Andijan, Oltinkul street, 1",
+          "PHONE": "",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-ng": {
+          "NAME": "Namangan Region Regional Division",
+          "DIRECTOR": "Fazliddinov Mirjalol Fayzullo ogli",
+          "POSITION": "Head of division",
+          "ADDRESS": "Namangan, Margilan street, 14",
+          "PHONE": "+998(94) 437-88-33",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-bu": {
+          "NAME": "Bukhara Region Regional Division",
+          "DIRECTOR": "Pulatov Ulugbek Mardonovich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Bukhara, Muhammad Iqbol street, 14",
+          "PHONE": "+998(93) 450-07-33",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-su": {
+          "NAME": "Surkhandarya Region Regional Division",
+          "DIRECTOR": "Khudayberdiyev Umid Kuvondikovich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Termez, Taraqqiyot street, 9",
+          "PHONE": "+998(99) 715-27-27",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-ji": {
+          "NAME": "Jizzakh Region Regional Division",
+          "DIRECTOR": "Begimkulov Istam Togaymuratovich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Jizzakh, Sh. Rashidov street, 16",
+          "PHONE": "+998(94) 967-89-07",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-qr": {
+          "NAME": "Karakalpakstan Republic Regional Division",
+          "DIRECTOR": "Egamberdiev Mansurbek Atabekovich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Nukus, T. Kayipbergenov street, 23",
+          "PHONE": "+998(91) 303-67-00",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-fa": {
+          "NAME": "Fergana Region Regional Division",
+          "DIRECTOR": "Boybosinov Jahongir Ahmadovich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Fergana, Sayilgoh street, 31",
+          "PHONE": "+998(90) 901-03-82",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-xo": {
+          "NAME": "Khorezm Region Regional Division",
+          "DIRECTOR": "Khudaybergenov Kudrat Baltabayevich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Urgench, I. Karimov street, 124",
+          "PHONE": "+998(91) 276-55-36",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-qa": {
+          "NAME": "Kashkadarya Region Regional Division",
+          "DIRECTOR": "Khasanov Sukhrob Kuvvatovich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Qarshi, I. Karimov street, 805",
+          "PHONE": "+998(99) 893-90-01",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        },
+        "uz-si": {
+          "NAME": "Syrdarya Region Regional Division",
+          "DIRECTOR": "Ismanov Farrukh Turgunboyevich",
+          "POSITION": "Head of division",
+          "ADDRESS": "Gulistan, I. Karimov street, 41",
+          "PHONE": "+998(77) 070-99-69",
+          "RECEPTION": "Mon–Fri 09:00 – 18:00"
+        }
+      }
+    },
+    "STATS": {
+      "E_INVOICE_USERS": "Number of electronic invoice users",
+      "REGIONAL_SERVICES": "Number of services provided by regional staff",
+      "CALLS_TOTAL": "Number of requests received by the Call Centre",
+      "year_period": "2025 (annual)",
+      "year_period1": "2025 (year-end results)",
+      "month_period_oct": "2026 (as of October)"
+    }
+  },
+  "LOGIN": {
+    "ADMIN_PANEL": "Admin panel",
+    "USERNAME": "Username",
+    "USERNAME_PLACEHOLDER": "Enter username",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter password",
+    "FILL_ALL": "Fill all fields",
+    "SIGNIN": "Sign in",
+    "TEST_DATA": "Test credentials",
+    "LOGIN": "Login:",
+    "PASS": "Password:"
+  },
+  "COMMON": {
+    "BACK_TO_LIST": "Back to list",
+    "SAVE": "Save",
+    "ADD": "Add",
+    "CANCEL": "Cancel",
+    "NO_NAME": "Untitled",
+    "N": "No.",
+    "DATE": "Date",
+    "ACTIONS": "Actions",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "CONFIRM_DELETE": "Delete this record?",
+    "CHECK_DATA": "Check entered data",
+    "STATUS": "Status",
+    "ACTIVE": "Active",
+    "BLOCKED": "Blocked",
+    "DETAILS": "Details",
+    "DOWNLOAD": "Download"
+  },
+  "ADS": {
+    "EDIT": {
+      "TITLE_EDIT": "Edit advertisement",
+      "TITLE_NEW": "New advertisement",
+      "NAME": "Name",
+      "NAME_ERROR": "Please enter a name (min 2 chars)",
+      "FILE": "File (image)",
+      "CHOOSE_FILE": "Choose file",
+      "NO_FILE": "No file selected",
+      "HINT": "PNG/JPG, recommended aspect ratio 16:9",
+      "PREVIEW": "Preview",
+      "PREVIEW_EMPTY": "Preview will appear after selecting a file",
+      "STATE_EDIT": "Editing",
+      "STATE_NEW": "New record"
+    },
+    "LIST": {
+      "TITLE": "Advertisements",
+      "ADD": "Add record",
+      "NAME": "Name"
+    },
+    "TITLE": "Our partners"
+  },
+  "NEWS": {
+    "TITLE": "News",
+    "POPULAR": "Popular",
+    "EDIT": {
+      "TITLE_EDIT": "Edit news",
+      "TITLE_NEW": "Create news",
+      "TITLE_RU": "Title (RU)",
+      "TITLE_UZ": "Title (UZ)",
+      "TITLE_EN": "Title (EN)",
+      "BODY_RU": "Body (RU)",
+      "BODY_UZ": "Body (UZ)",
+      "BODY_EN": "Body (EN)",
+      "TITLE_REQUIRED": "Title is required",
+      "TITLE_MIN": "Minimum 3 characters",
+      "BODY_REQUIRED": "Body is required",
+      "BODY_MIN": "Minimum 10 characters",
+      "FILE": "File (image)",
+      "CHOOSE_FILE": "Choose file",
+      "NO_FILE": "No file selected"
+    },
+    "LIST": {
+      "CREATE": "Create news",
+      "TITLE": "Title"
+    }
+  },
+  "ADMIN": {
+    "TITLE": "Admin Panel",
+    "CONTENT": "Content",
+    "USERS": "Users",
+    "ROLES": "Roles",
+    "SETTINGS": "Settings",
+    "LOGS": "Logs",
+    "LOGOUT": "Logout"
+  },
+  "CONTACTS": {
+    "TITLE": "Contacts",
+    "SUBTITLE": "We are in touch — choose a convenient way",
+    "ADDRESS": "Address",
+    "PHONE": "Phone",
+    "MOBILE_PHONE": "Mobile phone",
+    "INTERNAL_PHONE": "Internal IP number",
+    "CALLCENTER": "Call center",
+    "ON_MAP": "We are on the map",
+    "TG_CHANNEL": "Telegram channel",
+    "TG_CHAT": "Telegram chat",
+    "WEBSITE": "Website"
+  },
+  "ABOUT": {
+    "TITLE": "About",
+    "P1": "We develop open services and digital infrastructure to improve transparency and efficiency of interaction between government, business and citizens.",
+    "P2": "Priorities: reliability, security, user convenience and data accessibility."
+  },
+  "AWARDS": {
+    "TITLE": "Our awards",
+    "Y2024": "Brand of the Year 2024",
+    "Y2023": "Industry award for contribution to digitalization.",
+    "Y2022": "Government gratitude for social significance of the project.",
+    "Y2021": "Diploma for best open data practice."
+  },
+  "DATASETS": {
+    "TITLE": "Open data",
+    "CATALOG": "Datasets catalog",
+    "CATALOG_DESC": "CSV, JSON, XLSX. Open licenses, versions, updates.",
+    "API_DESC": "REST endpoints, keys, limits, SLA and request examples.",
+    "DOCS": "Documentation",
+    "DOCS_DESC": "Data schemas, field descriptions, error codes.",
+    "ITEMS": {
+      "I1": "Statement of financial results for 2024",
+      "I2": "Statement of financial results for Q1 2025",
+      "I3": "Statement of financial results for Q2 2025",
+      "I4": "Procurements 2024",
+      "I5": "Business plan 2025",
+      "I6": "Non‑core assets of the enterprise and its subsidiaries",
+      "I7": "Balance sheet 2024",
+      "I8": "Consolidated report of key indicators for 2025",
+      "I9": "Vacancies, hiring conditions and candidate requirements",
+      "I10": "Company local documents",
+      "I11": "List of affiliated persons and ultimate beneficial owners",
+      "I12": "Company internal documents",
+      "I13": "Meetings of superior bodies: date, time, venue, agenda and decisions",
+      "I14": "Information on tenders/auctions conducted by enterprises",
+      "I15": "Company’s non‑core assets and key information about them",
+      "I16": "Information on compliance with corporate governance rules",
+      "I17": "Full list of procurements, including imports",
+      "I18": "Decisions adopted at general meetings of governing bodies",
+      "I19": "Results of performance evaluation of the company",
+      "I20": "Deals with affiliated parties and major transactions",
+      "I21": "Remuneration paid to management and supervisory bodies",
+      "I22": "On conclusion of major and interested/affiliated transactions"
+    }
+  },
+  "HQ": {
+    "TITLE": "Headquarters",
+    "P27": {
+      "NAME": "Maxmudov Abduqahhor Xusanboyevich",
+      "ROLE": "Head of the Software Product Improvement Project Managers Unit, Department for Coordination of Territorial Taxpayer Service Divisions, «Soliq-servis» JSC",
+      "PHONE": "",
+      "ADDRESS": "166 Muqimiy Street, Chilanzar District, Tashkent City"
+    },
+    "P1": {
+      "NAME": "Toshpulatov Akmal Shoniyoz ogli",
+      "ROLE": "Head of Software Products and Business Process Digitalization",
+      "PHONE": "+99871 202 32 82 (605)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P2": {
+      "NAME": "Turisbekova Madinabonu Baymuratovna",
+      "ROLE": "Head of Call Center Department",
+      "PHONE": "+99871 202 32 82 (658)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P3": {
+      "NAME": "Boytemirov Abror Mahammadi ogli",
+      "ROLE": "Deputy director",
+      "PHONE": "+99871 202 32 82 (602)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P4": {
+      "NAME": "Sultonov Rahmatilla Khudaybergan ogli",
+      "ROLE": "Head of Payment Systems and Marketing Department",
+      "PHONE": "+99871 202 32 82 (606)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P5": {
+      "NAME": "Turg'unzoda Mohichehra Yunusali qizi",
+      "ROLE": "Chief legal counsel",
+      "PHONE": "+99871 202 32 82 (616)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P6": {
+      "NAME": "Vacant",
+      "ROLE": "Head of Financial and Economic Department",
+      "PHONE": "+99871 202 32 82 (610)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P7": {
+      "NAME": "Xolmurodov Azamat Islom ogli",
+      "ROLE": "Head of Payment Systems Development Department",
+      "PHONE": "+99871 202 32 82 (663)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P8": {
+      "NAME": "Yuldashev Shuhrat Salimjanovich",
+      "ROLE": "Head of Compliance Control and Information Security Department",
+      "PHONE": "+998 (71) 202-32-82 (620)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P9": {
+      "NAME": "Hakimov Shuhrat Toshpulatovich",
+      "ROLE": "Head of Strategic Planning and Consolidated Information and Analysis",
+      "PHONE": "+99871 202 32 82 (619)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P10": {
+      "NAME": "Mustafakulova Nilufar Adhamovna",
+      "ROLE": "Chief HR specialist",
+      "PHONE": "+998 (71) 202-32-82 (618)",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "P11": {
+      "NAME": "Murod Abdullayev Abdurashid ugli",
+      "ROLE": "Head of the Territorial Coordination Department",
+      "PHONE": "+998(71)202-32-82(664)",
+      "ADDRESS": "166 Muqimiy Street, Chilanzar District, Tashkent"
+    },
+    "P13": {
+      "NAME": "Vacant",
+      "ROLE": "Head of the Mine Surveying Service Department",
+      "PHONE": "+998(71)202-32-82(787)",
+      "ADDRESS": "166 Muqimiy Street, Chilanzar District, Tashkent"
+    },
+    "P14": {
+      "NAME": "Asadov Shuxrat Raupovich",
+      "ROLE": "Head of the Department for Providing Services on Determining the Market Price of Goods (Services)",
+      "PHONE": "+99871 202 32 82 (788)",
+      "ADDRESS": "166 Muqimiy Street, Chilonzor District, Tashkent City"
+    },
+    "P15": {
+      "NAME": "Xo'janazarov Mehron Firo'zzoda",
+      "ROLE": "Chief Specialist for Handling Appeals and Execution Control",
+      "PHONE": "+99871 202 32 82 (604)",
+      "ADDRESS": "166 Muqimiy Street, Chilonzor District, Tashkent City"
+    },
+    "P16": {
+      "NAME": "Kabilova Shoista Maxmudjanovna",
+      "ROLE": "Head of the Department for Serving Residents of the International Digital Technology Center",
+      "PHONE": "+99871 202 32 82 (617)",
+      "ADDRESS": "166 Muqimiy Street, Chilonzor District, Tashkent City"
+    },
+    "P17": {
+      "NAME": "Kodirov Ulug‘bek Xomitdjonovich",
+      "ROLE": "Chief Auditor of the Internal Audit Service",
+      "PHONE": "+99871 202 32 82 (662)",
+      "ADDRESS": "166 Muqimiy Street, Chilonzor District, Tashkent City"
+    },
+    "P18": {
+      "NAME": "Xasanov Xojiakbar Akramdjanovich",
+      "ROLE": "Deputy Head of the Unified Information and Consulting \"Call Centre\" Department of the Tax Service",
+      "PHONE": "+99871 202 32 82 (659)",
+      "ADDRESS": "166 Muqimiy Street, Chilonzor District, Tashkent City"
+    },
+    "P19": {
+      "NAME": "Saydaliyev Fazliddin Ulugʻbekovich",
+      "ROLE": "Chief Specialist for Human Resources Management",
+      "PHONE": "+99871 202 32 82 (618)",
+      "ADDRESS": "166 Muqimiy Street, Chilonzor District, Tashkent City"
+    },
+    "P20": {
+      "NAME": "Sultonov Jamshid Farmonovich",
+      "ROLE": "Head of the VAT Refund Service Department",
+      "PHONE": "+99871 202 32 82 (612)",
+      "ADDRESS": "166 Muqimiy Street, Chilonzor District, Tashkent City"
+    },
+    "P21": {
+      "NAME": "Atakulov Asliddin Salakhitdinovich",
+      "ROLE": "Head of the Department for Coordination of Regional Units Serving Farm Enterprises",
+      "PHONE": "+99871 202 32 82 (705)",
+      "ADDRESS": "166 Muqimiy St., Chilanzar district, Tashkent city"
+    },
+    "P22": {
+      "NAME": "Saidov Olimjon Malikovich",
+      "ROLE": "Head of the Accounting Services Department for Taxpayers, \"Soliq-servis\" JSC",
+      "PHONE": "+99871 202 32 82 (461)",
+      "ADDRESS": "166 Muqimiy St., Chilanzar district, Tashkent city"
+    },
+    "P23": {
+      "NAME": "Sayqanov Zarif Yaxshiboyevich",
+      "ROLE": "Chief Specialist of the Accounting Department of «Soliq-servis» Joint Stock Company",
+      "PHONE": "",
+      "ADDRESS": "166 Muqimiy Street, Chilanzar District, Tashkent City"
+    },
+    "P24": {
+      "NAME": "Abdullayev Bunyod Nishonovich",
+      "ROLE": "Chief Specialist of the Department for Coordination of the Activities of Territorial Divisions Providing Services to Farms of «Soliq-servis» Joint Stock Company",
+      "PHONE": "",
+      "ADDRESS": "166 Muqimiy Street, Chilanzar District, Tashkent City"
+    }
+  },
+  "LEADERSHIP": {
+    "TITLE": "Leadership",
+    "CHAIR": "Chairman",
+    "CHAIR_DESC": "General management, strategic initiatives, government relations.",
+    "FIRST_DEP": "First deputy",
+    "FIRST_DEP_DESC": "Digitalization projects, architecture, standards and security.",
+    "DEP": "Deputy",
+    "DEP_DESC": "Regional operations, daily operations, service quality.",
+    "PROFILE": {
+      "NAME": "Bazarov Khurshid Mirzajanovich",
+      "POSITION": "Director",
+      "BIO": "Biography",
+      "PHONE_TITLE": "Phone:",
+      "PHONE": "+99871 202 32 82 (600)",
+      "ADDRESS_TITLE": "Address:",
+      "ADDRESS": "Tashkent, Mukimi street, 166"
+    },
+    "BIO": {
+      "T1": {
+        "Y": "2006–2007",
+        "T": "Senior state tax inspector, Information Systems Department, Surkhandarya Regional State Tax Administration"
+      },
+      "T2": {
+        "Y": "2007–2008",
+        "T": "Head of the unit for analysis and control of collections to the Republican Road Fund, Surkhandarya Regional STA"
+      },
+      "T3": {
+        "Y": "2008–2011",
+        "T": "Head of the Information Systems Department, Surkhandarya Regional STA"
+      },
+      "T4": {
+        "Y": "2011–2012",
+        "T": "Deputy Head, Termez City State Tax Inspectorate, Surkhandarya"
+      },
+      "T5": {
+        "Y": "2012–2014",
+        "T": "First Deputy Head, Termez City State Tax Inspectorate"
+      },
+      "T6": {
+        "Y": "2014–2015",
+        "T": "Head, Personal Income Tax Department, Surkhandarya Regional STA"
+      },
+      "T7": {
+        "Y": "2015–2016",
+        "T": "Head, Termez District State Tax Inspectorate"
+      },
+      "T8": {
+        "Y": "2016–2017",
+        "T": "Head, Oltinsoy District State Tax Inspectorate"
+      },
+      "T9": {
+        "Y": "2017–2018",
+        "T": "Head, Termez City State Tax Inspectorate"
+      },
+      "T10": {
+        "Y": "2018–2020",
+        "T": "First Deputy Head, Surkhandarya Regional State Tax Administration"
+      },
+      "T11": {
+        "Y": "2020",
+        "T": "First Deputy Head, Interregional State Tax Inspectorate for Large Taxpayers"
+      },
+      "T12": {
+        "Y": "2020–2023",
+        "T": "Director, Taxpayer Service Department, State Tax Committee"
+      },
+      "T13": {
+        "Y": "2023",
+        "T": "First Deputy Director, Fiscal Policy Department, Ministry of Economy and Finance"
+      },
+      "T14": {
+        "Y": "2023",
+        "T": "First Deputy Head, Interregional Tax Inspectorate for Large Taxpayers"
+      },
+      "T15": {
+        "Y": "2023",
+        "T": "Head, Tax Consulting Division, Department of Taxation Methodology, State Tax Committee"
+      },
+      "T16": {
+        "Y": "2025 – present",
+        "T": "First Deputy Director, State Unitary Enterprise “Soliq-servis” under the State Tax Committee"
+      },
+      "T17": {
+        "Y": "2025 – present",
+        "T": "Director of “Soliq-servis” Joint-Stock Company"
+      }
+    }
+  },
+  "LEADERSHIP1": {
+    "TITLE": "Leadership",
+    "CHAIR": "Chairman",
+    "CHAIR_DESC": "Overall management, strategic initiatives, cooperation with government bodies.",
+    "FIRST_DEP": "First Deputy",
+    "FIRST_DEP_DESC": "Digitalization projects, architecture, standards, and security.",
+    "DEP": "Deputy",
+    "DEP_DESC": "Regional coordination, operational activities, service quality.",
+    "PROFILE": {
+      "NAME": "Rustamov Sobirjon Maxmudovich",
+      "POSITION": "First Deputy Director",
+      "BIO": "Biography",
+      "PHONE_TITLE": "Phone number:",
+      "PHONE": "+99871 202 32 82 (601)",
+      "ADDRESS_TITLE": "Address:",
+      "ADDRESS": "Tashkent city, Chilanzar district, Muqimiy street, 166"
+    },
+    "BIO": {
+      "T1": {
+        "Y": "1986–1986",
+        "T": "Painter at Construction Organization No. 23, Kattakurgan city, Samarkand region"
+      },
+      "T2": {
+        "Y": "1986–1987",
+        "T": "Student of Tashkent Institute of National Economy"
+      },
+      "T3": {
+        "Y": "1987–1989",
+        "T": "Military service"
+      },
+      "T4": {
+        "Y": "1991–1993",
+        "T": "Student of Tashkent Institute of Finance"
+      },
+      "T5": {
+        "Y": "1993–1993",
+        "T": "State Tax Inspector, Department of Taxation of Legal Entities, Analysis and Control of Revenues, Kattakurgan City State Tax Inspectorate"
+      },
+      "T6": {
+        "Y": "1995–1997",
+        "T": "Chief Specialist-Inspector, Department of Taxation of Legal Entities, Analysis and Control of Revenues, Kattakurgan City State Tax Inspectorate"
+      },
+      "T7": {
+        "Y": "1997–1997",
+        "T": "Head of Accounting, Analysis and Tax Statistics Department – Deputy Head, Kattakurgan City State Tax Inspectorate"
+      },
+      "T8": {
+        "Y": "1997–1999",
+        "T": "Head of Kattakurgan City State Tax Inspectorate"
+      },
+      "T9": {
+        "Y": "1999–2000",
+        "T": "Head of Siyob District State Tax Inspectorate, Samarkand Region"
+      },
+      "T10": {
+        "Y": "2000–2001",
+        "T": "Head of Kattakurgan District State Tax Inspectorate, Samarkand Region"
+      },
+      "T11": {
+        "Y": "2001–2002",
+        "T": "Deputy Head of Samarkand Regional State Tax Department"
+      },
+      "T12": {
+        "Y": "2002–2003",
+        "T": "Chief State Tax Inspector, Department of Accounting, Analysis and Tax Statistics, Samarkand Regional State Tax Department"
+      },
+      "T13": {
+        "Y": "2003–2003",
+        "T": "First Deputy Head of Kattakurgan District State Tax Inspectorate"
+      },
+      "T14": {
+        "Y": "2003–2006",
+        "T": "Head of Bulungur District State Tax Inspectorate"
+      },
+      "T15": {
+        "Y": "2006–2009",
+        "T": "Head of Pastdargom District State Tax Inspectorate"
+      },
+      "T16": {
+        "Y": "2009–2010",
+        "T": "Head of Legal Entities Taxation Department, Samarkand Regional State Tax Department"
+      },
+      "T17": {
+        "Y": "2010–2011",
+        "T": "Deputy Head of Legal Entities Taxation Department, Samarkand Regional State Tax Department"
+      },
+      "T18": {
+        "Y": "2011–2012",
+        "T": "Head of Individual Taxation Department, Samarkand Regional State Tax Department"
+      },
+      "T19": {
+        "Y": "2012–2014",
+        "T": "Head of Enforcement of Tax Debt Collection Department, Samarkand Regional State Tax Department"
+      },
+      "T20": {
+        "Y": "2014–2017",
+        "T": "Chief State Tax Inspector, Enforcement of Tax Debt Collection Department"
+      },
+      "T21": {
+        "Y": "2017–2018",
+        "T": "Deputy Head of Samarkand City State Tax Inspectorate"
+      },
+      "T22": {
+        "Y": "2018–2018",
+        "T": "Acting Deputy Head of Samarkand City State Tax Inspectorate"
+      },
+      "T23": {
+        "Y": "2017–2018",
+        "T": "Deputy Head of Samarkand City State Tax Inspectorate"
+      },
+      "T24": {
+        "Y": "2018–2019",
+        "T": "Head of Kattakurgan City State Tax Inspectorate"
+      },
+      "T25": {
+        "Y": "2019–2020",
+        "T": "Head of Samarkand City State Tax Inspectorate"
+      },
+      "T26": {
+        "Y": "2020–2020",
+        "T": "Temporarily unemployed"
+      },
+      "T27": {
+        "Y": "2020–2020",
+        "T": "Head of VAT Administration Department, State Tax Committee"
+      },
+      "T28": {
+        "Y": "2020–2020",
+        "T": "Head of VAT Administration Department, Taxpayer Services Department, State Tax Committee"
+      },
+      "T29": {
+        "Y": "2020–2022",
+        "T": "Deputy Director of the Taxpayer Services Department, State Tax Committee"
+      },
+      "T30": {
+        "Y": "2022–2022",
+        "T": "First Deputy Head of the Interregional Tax Inspectorate for Large Taxpayers"
+      },
+      "T32": {
+        "Y": "2023–2023",
+        "T": "First Deputy Head of the Tax Inspection for Large Taxpayers of the Tax Committee under the Ministry of Economy and Finance"
+      },
+      "T33": {
+        "Y": "2023–2025 yy.",
+        "T": "Based on a civil law contract at the Scientific and Information Center for New Technologies"
+      },
+      "T34": {
+        "Y": "2025 – present",
+        "T": "First Deputy Director of “Soliq-servis” Joint-Stock Company"
+      }
+    }
+  },
+  "LEADERSHIP2": {
+    "TITLE": "Leadership",
+    "CHAIR": "Chairman",
+    "CHAIR_DESC": "Overall management, strategic initiatives, and cooperation with government bodies.",
+    "FIRST_DEP": "Deputy",
+    "FIRST_DEP_DESC": "Digitalization projects, architecture, standards, and security.",
+    "DEP": "Deputy Director",
+    "DEP_DESC": "Regional coordination, operational activities, and service quality.",
+    "PROFILE": {
+      "NAME": "Boytemirov Abror Mahammadi ogli",
+      "POSITION": "Deputy Director",
+      "BIO": "Biography",
+      "PHONE_TITLE": "Phone:",
+      "PHONE": "+99871 202 32 82 (602)",
+      "ADDRESS_TITLE": "Address:",
+      "ADDRESS": "166 Muqimiy Street, Chilanzar District, Tashkent"
+    },
+    "BIO": {
+      "T1": {
+        "Y": "2011–2012",
+        "T": "Leading Specialist at the Tax Declaration Processing Center of the State Tax Committee of the Republic of Uzbekistan"
+      },
+      "T2": {
+        "Y": "2012–2016",
+        "T": "Student of the Tax Academy"
+      },
+      "T3": {
+        "Y": "2016–2017",
+        "T": "State Tax Inspector, Revenue Accounting and Analysis Department, Uchtepa District State Tax Inspectorate, Tashkent"
+      },
+      "T4": {
+        "Y": "2017–2018",
+        "T": "State Tax Inspector, Retail Trade and Services Violation Prevention Department, Uchtepa District"
+      },
+      "T5": {
+        "Y": "2018–2019",
+        "T": "State Tax Inspector, Tax Obligation Accounting Department, Uchtepa District"
+      },
+      "T6": {
+        "Y": "2019–2020",
+        "T": "State Tax Inspector, Tax Violation Prevention Department, Uchtepa District"
+      },
+      "T7": {
+        "Y": "2020–2021",
+        "T": "State Tax Inspector, Field Tax Audit Department, Uchtepa District"
+      },
+      "T8": {
+        "Y": "2021",
+        "T": "Senior State Tax Inspector, Tax Control Department (Desk Audits), Shaykhontohur District"
+      },
+      "T9": {
+        "Y": "2021",
+        "T": "Senior State Tax Inspector, Tax Control Department (Field Audits), Uchtepa District"
+      },
+      "T10": {
+        "Y": "2021–2022",
+        "T": "Senior State Tax Inspector, Individual Taxpayer Services Department, Bektemir District"
+      },
+      "T11": {
+        "Y": "2022",
+        "T": "Chief Specialist, Unified Information and Consulting Call Center of the State Unitary Enterprise “Soliq-servis”"
+      },
+      "T12": {
+        "Y": "2022–2024",
+        "T": "Acting Deputy Head of the Unified Information and Consulting Call Center of “Soliq-servis”"
+      },
+      "T13": {
+        "Y": "2024",
+        "T": "Deputy Head of the Unified Information and Consulting Call Center Department of “Soliq-servis”"
+      },
+      "T14": {
+        "Y": "2024",
+        "T": "Acting Head of the “Tax Free” Branch for VAT Refunds to Foreign Citizens of “Soliq-servis”"
+      },
+      "T15": {
+        "Y": "2024–2025",
+        "T": "Head of the VAT Refund Service Department of the “Tax Free” Branch, “Soliq-servis”"
+      },
+      "T16": {
+        "Y": "2025",
+        "T": "Deputy Director of “Soliq-servis” Joint Stock Company"
+      }
+    }
+  },
+  "LICENSES": {
+    "TITLE": "Licenses",
+    "LIC_PERM": "Licenses and permits",
+    "LIC_PERM_DESC": "List of valid licenses and permitting documents.",
+    "CERT": "Certification",
+    "CERT_DESC": "Certificates of conformity, ISO and industry standards.",
+    "COMPLIANCE": "Compliance policy",
+    "COMPLIANCE_DESC": "Procedures and regulations, audits and quality control."
+  },
+  "REGIONS": {
+    "TITLE": "Territorial divisions",
+    "P1": {
+      "NAME": "Davurov Davronbek Formonovich",
+      "ROLE": "Head of Samarkand regional center department",
+      "PHONE": "+99893-333-52-72",
+      "ADDRESS": "Samarkand, Gagarin st., 85-A"
+    },
+    "P2": {
+      "NAME": "Ruzimarodov Uchkŏn Norchaevich",
+      "ROLE": "Head of Navoi regional center department",
+      "PHONE": "+99891 632 65 73",
+      "ADDRESS": "Navoi, Galaba st., 151a"
+    },
+    "P3": {
+      "NAME": "Vacant",
+      "ROLE": "Head of Andijan regional center department",
+      "PHONE": "",
+      "ADDRESS": "Andijan, A. Navoiy st., 37"
+    },
+    "P4": {
+      "NAME": "Vacant",
+      "ROLE": "Head of Namangan regional center department",
+      "PHONE": "",
+      "ADDRESS": "Namangan, A. Navoiy st., 32"
+    },
+    "P5": {
+      "NAME": "Khuzhamkulov Muhammadjon Asatillaevich",
+      "ROLE": "Head of Samarkand regional center department"
+    },
+    "P6": {
+      "NAME": "Pulatov Ulugbek Mardonovich",
+      "ROLE": "Head of Bukhara region central department",
+      "PHONE": "+99893 450 73 33",
+      "ADDRESS": "Bukhara, Muhammad Iqbol st., 14"
+    },
+    "P7": {
+      "NAME": "Khudayberdiev Umid Kuvondikovich",
+      "ROLE": "Head of Surkhandarya regional center department",
+      "PHONE": "+99899 715 27 27",
+      "ADDRESS": "Termez, Shukrona st., 4"
+    },
+    "P8": {
+      "NAME": "Saidov Makhmud Abdumutalibovich",
+      "ROLE": "Head of Tashkent regional center department",
+      "PHONE": "+99897 755 62 26",
+      "ADDRESS": "Tashkent, Shaykhantakhur district, Abay st., 4"
+    },
+    "P9": {
+      "NAME": "Begimkulov Istam Togaymuratovich",
+      "ROLE": "Head of Jizzakh regional center department",
+      "PHONE": "+99894 196 78 07",
+      "ADDRESS": "Jizzakh, Shifokorlar st., 50"
+    },
+    "P10": {
+      "NAME": "Egamberdiev Mansurbek Atabekovich",
+      "ROLE": "Head of the Republic of Karakalpakstan central department",
+      "PHONE": "+99891 303 67 00",
+      "ADDRESS": "Nukus, T. Kayipbergenov st., 23"
+    },
+    "P11": {
+      "NAME": "Boybusinov Jahongir Akhmadovich",
+      "ROLE": "Head of Fergana regional center department",
+      "PHONE": "+99890 901 03 82",
+      "ADDRESS": "Fergana, Shodiyona st., 75"
+    },
+    "P12": {
+      "NAME": "Khudaybergenov Kudrat Baltabayevich",
+      "ROLE": "Head of Khorezm regional center department",
+      "PHONE": "+99891 276 55 36",
+      "ADDRESS": "Urgench, I. Karimov st., 121"
+    },
+    "P13": {
+      "NAME": "Ergashev Abdumurod Rustam o‘g‘li",
+      "ROLE": "Head of Tashkent city center department",
+      "PHONE": "+99890 922 81 81",
+      "ADDRESS": "Tashkent, Mukimiy st., 166"
+    },
+    "P14": {
+      "NAME": "Khasanov Sukhrob Kuvvatovich",
+      "ROLE": "Head of Kashkadarya regional center department",
+      "PHONE": "+99899 893 90 01",
+      "ADDRESS": "Qarshi, I. Karimov shokh st., 805"
+    },
+    "P15": {
+      "NAME": "Ismanov Farrukh Turgunboevich",
+      "ROLE": "Head of Syrdarya regional center department",
+      "PHONE": "+99877 070 99 69",
+      "ADDRESS": "Gulistan, I. Karimov st., 41"
+    },
+    "P16": {
+      "NAME": "Vacant",
+      "ROLE": "Head of Navaiy regional center department",
+      "PHONE": "",
+      "ADDRESS": "Navoi city, Galaba street 151A"
+    }
+  },
+  "STRUCTURE": {
+    "TITLE": "Structure",
+    "TITLE1": "Organizational structure of the 'Soliq-servis' Joint-Stock Company under the Tax Committee",
+    "DEPARTMENTS": "Departments",
+    "DEPARTMENTS_DESC": "Key areas and competencies.",
+    "DIVISIONS": "Divisions",
+    "DIVISIONS_DESC": "Tasks and areas of responsibility.",
+    "PMO": "Project offices",
+    "PMO_DESC": "Cross-functional teams and initiatives."
+  },
+  "VACANCIES": {
+    "TITLE": "Vacancies",
+    "APPLY": "Apply",
+    "IS_SECURITY_SPECIALIST": "Lead specialist of Compliance and Information Security Department",
+    "STRATEGY_HEAD": "Head of Strategic Planning and Consolidated Information and Analysis Department",
+    "SURVEY_SPECIALIST": "Lead specialist of Surveying Service Department",
+    "PAY_MAKETING": "Payment System and Marketing Department, Chief Specialist (IT field)",
+    "TAX_INFO": "Unified Tax Service Information and Consultation Department, Deputy Head of Department",
+    "PAY_PHONE": "Tax Service Hotline Department, Chief Specialist",
+    "INFO_PAY": "Information Service Department, Chief Specialist",
+    "TAX_FREE": "Tax-Free Department, Chief Specialist",
+    "HELP_WORKER": "Auxiliary Staff Unit, General Worker Performing Various Tasks",
+    "REGION_WORKER": "Tashkent Region Department, Chirchiq City Chief Specialist",
+    "DIGITIZATION_SPECIALIST": "Lead specialist of Business Process Digitalization and Digital Products Department"
+  },
+  "VACANCY_APPLY": {
+    "TITLE": "Leave a request",
+    "POSITION": "Position",
+    "NAME": "First name",
+    "SURNAME": "Last name",
+    "MIDNAME": "Middle name",
+    "BIRTHDATE": "Date of birth",
+    "PHONE": "Phone",
+    "PHONE_PREFIX": "+998",
+    "EMAIL": "Email",
+    "PINFL": "PINFL",
+    "RECOMMENDATION": "Recommendation",
+    "RESUME": "Upload document:",
+    "SAMPLE": "Resume sample",
+    "NO_FILE": "No file selected",
+    "ATTACH": "Attach file",
+    "SUBMIT": "Submit application",
+    "SUCCESS": "Application sent!",
+    "VALIDATION": {
+      "REQUIRED": "This field is required",
+      "EMAIL": "Invalid email format",
+      "MINLENGTH": "Value is too short"
+    }
+  },
+  "VIDEO": {
+    "TITLE": "Video gallery",
+    "HEADING": "Dear taxpayers!",
+    "TAXFREE_TITLE": "Tax Free in Uzbekistan",
+    "PRESENTATION": "Services presentation",
+    "PRESENTATION_DESC": "Brief overview of the main features.",
+    "API": "API integration",
+    "API_DESC": "Example of using open data."
+  },
+  "RESCERT": {
+    "TITLE": "Residency certificate",
+    "SUBTITLE": "Confirmation of tax residency status",
+    "REQS": "Requirements",
+    "REQS_DESC": "List of documents and conditions.",
+    "APPLY": "Application",
+    "APPLY_DESC": "Online application procedure.",
+    "ISSUE": "Issuance",
+    "ISSUE_DESC": "Review and issuance timelines.",
+    "GUIDE": {
+      "DESCRIPTION": "Guidelines for using the public service to officially confirm the permanent location (residency) of legal entities and individuals — residents of the Republic of Uzbekistan engaged in foreign economic activity"
+    },
+    "STEP": "Step",
+    "STEPS": {
+      "S1": "The applicant logs into the personal account on my3.soliq.uz using an electronic digital signature and clicks the “Services” button.",
+      "S2": "From the list of services, the “Residency Certificate for legal (individual) persons” option is selected.",
+      "S3": "After selecting the service, the “Application form” window opens.",
+      "S4": "Once all required information is filled in, the “Submit” button is clicked.",
+      "S5": "The submitted questionnaire will be reviewed by ''Soliq-servis'' JSC within 3 business days and, based on the results, a document confirming the fact of residency will be issued."
+    },
+    "DOCS": {
+      "GUIDE_MAIN": "Residency guide",
+      "GUIDE_1": "Residency guide (Part 1)",
+      "GUIDE_2": "Residency guide (Part 2)"
+    },
+    "EXTRA_INFO": "The documents below provide detailed information about the residency guidelines."
+  },
+  "TAXPAY": {
+    "TITLE": "Sunny apartment and social cashback",
+    "SUBTITLE": "Secure payments, cashback and state payouts in the Soliq ecosystem",
+    "P1": "TaxPay is a service by Soliq-Service for electronic transfers in the Soliq mobile app, receiving cashback, subsidies and other payouts.",
+    "P2": "The Tax Pay payment system was created by Soliq-servis JSC and serves as a payment system for making electronic payments in the Soliq mobile application, transferring cashback amounts in the application, and effectively using subsidies and other government benefits.",
+    "INTEGRATIONS": {
+      "TITLE": "Integrations",
+      "PROCESSING": {
+        "TITLE": "Unified processing center",
+        "DESC": "Transaction processing and secure inter-system exchange."
+      },
+      "HUMO": {
+        "TITLE": "HUMO payment system",
+        "DESC": "Support for interbank transfers and HUMO cards."
+      }
+    },
+    "STATS": {
+      "TITLE": "Payments: Q1 2025",
+      "I1": "Payments accepted for 2 services: EDS and fiscal module",
+      "I2": "1 social cashback paid",
+      "I3": "Subsidies under the “Solar House” program",
+      "I4": "Served over 35,000 users",
+      "I5": "Total amount: 14,015,984,046.70 UZS"
+    },
+    "FORM": {
+      "TITLE": "Request integration with TaxPay",
+      "FULL_NAME": {
+        "LABEL": "Full name",
+        "PH": "John Doe"
+      },
+      "COMPANY_NAME": {
+        "LABEL": "Company name",
+        "PH": "Example LLC"
+      },
+      "ADDRESS": {
+        "LABEL": "Address",
+        "PH": "Tashkent, Example st., 1"
+      },
+      "PHONE": {
+        "LABEL": "Phone",
+        "PH": "+998 (99) 000-00-00"
+      },
+      "EMAIL": {
+        "LABEL": "Email",
+        "PH": "example@company.uz"
+      },
+      "PURPOSE": {
+        "LABEL": "Purpose",
+        "PH": "Integration for accepting payments"
+      },
+      "SAMPLE_BTN": "Fill sample",
+      "SUBMIT": "Send request",
+      "SUCCESS": "Request sent!",
+      "VALIDATION": {
+        "REQUIRED": "This field is required",
+        "MINLENGTH": "Minimum {{count}} characters",
+        "EMAIL": "Invalid email format",
+        "PHONE": "Invalid phone format",
+        "CHECK": "Please check the value"
+      },
+      "SAMPLE": {
+        "FULL_NAME": "John Doe",
+        "COMPANY_NAME": "Example LLC",
+        "ADDRESS": "Tashkent, Example st., 1",
+        "PHONE": "+998 (99) 000-00-00",
+        "EMAIL": "example@company.uz",
+        "PURPOSE": "Integration to accept payments via TaxPay in the mobile app."
+      }
+    },
+    "PROGRAMS": {
+      "DOCS_TITLE": "🔊 Decisions and information",
+      "SOLAR": {
+        "TITLE": "Solar Home",
+        "DESC": "Information on supporting the installation of solar panels for households, improving energy efficiency, and government compensation.",
+        "DOC1": "A presidential decree provides subsidies for individuals installing solar panels up to 50 kW.",
+        "DOC2": "Subsidies are paid monthly via the Soliq mobile application.",
+        "DOC3": "Tax incentives are provided for installing renewable energy sources."
+      },
+      "CASHBACK": {
+        "TITLE": "Social cashback",
+        "DESC": "Government support mechanisms and opportunities to receive cashback on online payments.",
+        "DOC1": "Citizens included in the Unified Social Protection Register receive 12% cashback",
+        "DOC2": "A 12% VAT refund is available.",
+        "DOC3": "From 2024, four additional product categories were added.",
+        "DOC4": "Current list of VAT-refundable products:",
+        "DOC5": "1. Lamb",
+        "DOC6": "2. Poultry meat",
+        "DOC7": "3. Beef and eggs",
+        "MORE": "Read more"
+      }
+    },
+    "MORE": "Read more",
+    "VIDEO_NOT_SUPPORTED": "Your browser does not support video playback.",
+    "SOLAR": {
+      "TITLE": "How does the “Solar Home” program work?",
+      "FACT1": "Solar energy is a clean and renewable source. Households can earn income from surplus energy.",
+      "FACT2": "Individuals receive 1,000 UZS per kWh supplied to the grid.",
+      "FACT3": "In 9 months of 2025, over 35,000 citizens received subsidies."
+    },
+    "CASHBACK": {
+      "LIMITS": {
+        "TITLE": "Monthly purchase cashback limits",
+        "ITEM1": "Purchases up to 60 BCA allow cashback up to <strong>247,200 UZS</strong>."
+      },
+      "SOCIAL": {
+        "TITLE": "Social cashback limits",
+        "ITEM1": "Registered citizens can receive up to <strong>441,428 UZS</strong>."
+      }
+    }
+  },
+  "MAP": {
+    "REGIONS": {
+      "uz-an": "Andijan Region",
+      "uz-bu": "Bukhara Region",
+      "uz-fa": "Fergana Region",
+      "uz-ji": "Jizzakh Region",
+      "uz-nw": "Navoi Region",
+      "uz-qa": "Qashqadaryo Region",
+      "uz-qr": "Republic of Karakalpakstan",
+      "uz-sa": "Samarkand Region",
+      "uz-si": "Sirdarya Region",
+      "uz-su": "Surxondaryo Region",
+      "uz-tk": "Tashkent City",
+      "uz-to": "Tashkent Region",
+      "uz-xo": "Khorezm Region"
+    },
+    "CITIES": {
+      "city-tashkent": "Tashkent City"
+    }
+  },
+  "VCASH": {
+    "TITLE": "Virtual cashbox",
+    "VK_TITLE": "Virtual-kassa video guide",
+    "SUBTITLE": "Online transmission of settlement data, fiscal documents and integration",
+    "P1": "The “Virtual cashbox” is a data exchange platform with online transmission of cash register data (cash and bank cards) to the State Tax Committee.",
+    "P2": "The product is provided free of charge to business units of the R&D Center “New Technologies” under the STC. It supports connection to a fiscal module, formation of fiscal documents and real-time transmission to the fiscal data operator, with receipt printing or electronic delivery.",
+    "P3": "Developed under the Presidential Decree (06.09.2019) and CM Resolution (23.11.2019) on online control and the use of cash register equipment and the virtual cashbox system.",
+    "FEATURES": {
+      "TITLE": "Features",
+      "I1": "Receipt printing and electronic delivery",
+      "I2": "Fiscalization and data transfer to FDO",
+      "I3": "Integration with fiscal module"
+    },
+    "LAW": {
+      "TITLE": "Regulatory framework",
+      "DESC": "Compliance with current acts and online control requirements."
+    },
+    "REQS": {
+      "TITLE": "Technical requirements",
+      "OS": "OS: Windows 7 / 8 / 10",
+      "CPU": "CPU: ≥ 2 cores, L2 cache ≥ 2 MB, frequency ≥ 1.04 GHz",
+      "RAM": "RAM: ≥ 2 GB",
+      "DISK": "Disk: ≥ 540 MB free space",
+      "NET": "Internet: ≥ 1 Mbps",
+      "HW": "Hardware: 80 mm thermal printer, keyboard/mouse, fiscal module, barcode scanner (optional)"
+    },
+    "VK": {
+      "FULL_GUIDE": {
+        "TITLE": "Virtual cash register — complete guide",
+        "DESC": "Making a monthly payment using the new Virtual cash register"
+      },
+      "CLICK": {
+        "TITLE": "Click",
+        "DESC": "Paying for the Virtual cash register using the Click service"
+      },
+      "UZUM": {
+        "TITLE": "Uzum",
+        "DESC": "Paying for the Virtual cash register using the Uzum service"
+      }
+    },
+    "BUSINESS": {
+      "TITLE": "We are suitable for the following types of businesses",
+      "MORE": "Learn more",
+      "ITEM1": {
+        "TITLE": "Food retail",
+        "DESC": "For supermarkets, stores, and markets",
+        "FEATURE1": "Inventory management",
+        "FEATURE2": "Expiration date control",
+        "FEATURE3": "Automatic ordering"
+      },
+      "ITEM2": {
+        "TITLE": "Furniture stores",
+        "DESC": "Furniture sales and decoration",
+        "FEATURE1": "Large-size products",
+        "FEATURE2": "Order-based processing",
+        "FEATURE3": "Showroom management"
+      },
+      "ITEM3": {
+        "TITLE": "Pharmacies",
+        "DESC": "Medicines and medical supplies",
+        "FEATURE1": "Prescription management",
+        "FEATURE2": "Expiry monitoring",
+        "FEATURE3": "Medical reporting"
+      },
+      "ITEM4": {
+        "TITLE": "Electronics",
+        "DESC": "Gadgets and electronics retail",
+        "FEATURE1": "Warranty system",
+        "FEATURE2": "Technical support",
+        "FEATURE3": "Accessory management"
+      },
+      "ITEM5": {
+        "TITLE": "Clothing stores",
+        "DESC": "Fashion and textile products",
+        "FEATURE1": "Size management",
+        "FEATURE2": "Seasonal collections",
+        "FEATURE3": "Trend analysis"
+      }
+    },
+    "STEPS": {
+      "TITLE": "Steps to use the application",
+      "HIGHLIGHT": "",
+      "SUBTITLE": "A simple and effective way to automate your business"
+    },
+    "STEPS_LINE": {
+      "STEP1": "Step 1",
+      "STEP2": "Step 2",
+      "STEP3": "Step 3",
+      "STEP4": "Step 4"
+    },
+    "STEPS_CARDS": {
+      "STEP": "Step",
+      "NEXT": "Next step",
+      "STEP1": {
+        "TITLE": "Register in the admin panel",
+        "DESC": "Register in a few minutes and activate your account"
+      },
+      "STEP2": {
+        "TITLE": "Add your business",
+        "DESC": "Enter your business details and manage settings"
+      },
+      "STEP3": {
+        "TITLE": "Enable the tax module",
+        "DESC": "Activate the automated tax reporting module"
+      },
+      "STEP4": {
+        "TITLE": "Connect the cash register",
+        "DESC": "Connect the cash register and start operations"
+      }
+    },
+    "CONTACT": {
+      "TITLE": "Contact us",
+      "SUBTITLE": "Our specialists are ready to help you take your business to the next level.",
+      "POINT1": "Free consultation within 24 hours",
+      "POINT2": "Assignment of a personal manager",
+      "POINT3": "14-day free trial period",
+      "PRIVACY": "All your personal data is kept confidential and will not be shared with third parties",
+      "FORM": {
+        "TITLE": "Registration",
+        "NAME_LABEL": "Your name",
+        "NAME_PLACEHOLDER": "Full name",
+        "PHONE_LABEL": "Phone number",
+        "PHONE_PLACEHOLDER": "+998 XX XXX XX XX",
+        "MESSAGE_LABEL": "Your message",
+        "MESSAGE_PLACEHOLDER": "Additional information or your questions...",
+        "SUBMIT": "Register"
+      }
+    }
+  },
+  "SURVEY": {
+    "TITLE": "Surveying services",
+    "SUBTITLE": "Measurements, compliance control and documentation for subsoil use",
+    "P1": "In accordance with Resolution No. 3-«s» dated March 11, 2025, a new division was established within the structure of JSC 'Soliq-servis'. The Surveying Service Department carries out geodetic and surveying work on land plots, mines, construction sites and infrastructure projects on the basis of established regulatory legal documents. The activities of the department are aimed at ensuring the accuracy, reliability and timely completion of measurement work and are organized on the basis of modern equipment and innovative technologies.",
+    "NAV": {
+      "WORKS": "Works",
+      "BASICS": "Basics",
+      "OFFER": "What we offer",
+      "ALL": "Surveying service"
+    },
+    "BASICS": {
+      "NETS": "Surveying networks",
+      "NETS_DESC_1": "Surveying measurements for calculating the volume of mining works",
+      "NETS_DESC_2": "Preparation of surveying projects for production operations",
+      "NETS_DESC_3": "Surveying measurement certificate (ACT)",
+      "NETS_DESC_4": "Creation of a geodetic control network for measurement works",
+      "MARKS": "Surveying marks",
+      "MARKS_DESC": "Long-term stabilization structures for fixing points and directions during excavation.",
+      "MARKS_DESC_1": "Monthly surveying measurements for accounting of mining works",
+      "MARKS_DESC_2": "Marking boundary points of mining allotments in the field",
+      "MARKS_DESC_3": "Topographic surveying works",
+      "MARKS_DESC_4": "Creating maps of quarries, waste dumps, and storage facilities",
+      "SOFTWARE": "Software and analysis",
+      "SOFTWARE_DESC": "Software products for calculations, volume analysis, and reporting.",
+      "SOFTWARE_DESC_1": "Determining parameters of mining works and monitoring based on the project",
+      "SOFTWARE_DESC_2": "Monitoring the condition of mining allotments and controlling their boundaries",
+      "SOFTWARE_DESC_3": "Calculating and maintaining records of mining volumes",
+      "SOFTWARE_DESC_4": "Preparation of mining graphic documentation",
+      "SOFTWARE_DESC_5": "Completing and maintaining statistical reporting forms"
+    },
+    "WORKS": {
+      "TITLE": "Main Tasks of the Surveying Service",
+      "I1": "The main tasks of the surveying department include the following:",
+      "I2": "Conducting surveying measurements at surface and underground facilities;",
+      "I3": "Preparing and updating topographic and geodetic materials;",
+      "I4": "Determining volumes, distances, and heights at mines and construction sites;",
+      "I5": "Performing remote measurements using drone devices;",
+      "I6": "Processing measurement results and documenting them according to the established procedure;",
+      "I7": "Providing technical conclusions and reports to clients."
+    },
+    "OFFER": {
+      "TITLE": "Advantages of Cooperation with “Soliq-servis” Joint-Stock Company:",
+      "I1": "Highly qualified specialists.",
+      "I2": "Modern and high-precision specialized instruments (with conformity certificate).",
+      "I3": "Specialized software with certification.",
+      "I4": "Fast and high-quality execution of work.",
+      "I5": "Increase in economic efficiency (accurate calculation of minerals, optimization of extraction processes at all stages helps to increase revenue and reduce costs).",
+      "I6": "Planning and management of production;",
+      "I7": "Facilitates project design;",
+      "I8": "Surveyors precisely define the boundaries of land plots, which is important for protecting property rights."
+    },
+    "ALL": {
+      "TITLE": "All services",
+      "I1": "Surveying works and quarry maintenance",
+      "I2": "Calculation of work volumes at quarries",
+      "I3": "Development of surveying projects",
+      "I4": "Preparation of surveying act",
+      "I5": "Topographic surveying works",
+      "I6": "Creation of maps of quarries, dumps, warehouses",
+      "I7": "Determination of parameters and compliance control",
+      "I8": "Monitoring of the state of quarries and their boundaries",
+      "I9": "Calculation of production volumes and accounting",
+      "I10": "Development of graphic documents for mining",
+      "I11": "Filling and keeping statistical reports"
+    },
+    "GALLERY": {
+      "TITLE": "Work progress footage",
+      "ALT1": "Field surveying measurements",
+      "CAP1": "Field measurements and fixation of control points",
+      "ALT2": "Compliance control with project documentation",
+      "CAP2": "Compliance control of mining works with project documentation",
+      "ALT3": "Data processing and preparation of graphic documents",
+      "CAP3": "Data processing, calculations and preparation of graphic documents"
+    }
+  },
+  "TAXFREE": {
+    "TITLE": "Tax Free",
+    "SUBTITLE": "VAT refund for foreign citizens for purchases in Uzbekistan",
+    "P1": "By CM Resolution No.653 of Nov 8, 2022, the Tax Free system has been introduced experimentally since Jan 1, 2023. Operator — Soliq-Service.",
+    "P2": "Service points are located at international airports of Tashkent, Samarkand, Bukhara, Fergana and Urgench.",
+    "HOW": {
+      "TITLE": "How to use",
+      "I1": "Install the Soliq mobile app",
+      "I2": "Register purchase receipts",
+      "I3": "Visit a Tax Free point before departure"
+    },
+    "DOCS": {
+      "TITLE": "Regulatory documents",
+      "I1": "Instruction for the Tax Free service",
+      "I2": "Instruction for the Residency Certificate service",
+      "I3": "Public service passport for residency confirmation",
+      "I4": "Public service passport for VAT refund to foreigners",
+      "VAT_REFUND": "VAT refund procedure",
+      "MOBILE_APP": "Tax Free in the mobile application",
+      "DECISION": "Decision on Tax Free"
+    },
+    "MAP": {
+      "TITLE": "Tax Free points locations",
+      "DESC": "Airports: Tashkent, Samarkand, Bukhara, Fergana, Urgench.",
+      "TASHKENT": "Tashkent Airport",
+      "SAMARKAND": "Samarkand Airport",
+      "BUKHARA": "Bukhara Airport",
+      "FERGANA": "Fergana Airport",
+      "URGENCH": "Urgench Airport"
+    },
+    "HERO": {
+      "TITLE": "Tax Free — a pleasant bonus for your journey!",
+      "INTRO": "Travelers around the world know that when shopping abroad, it is possible to get a refund of part of the tax paid. This system is called Tax Free. Although it works differently in different countries, its goal is the same — to reduce tourists’ expenses and encourage more shopping."
+    },
+    "SECTIONS": {
+      "WHAT": {
+        "TITLE": "What is Tax Free?",
+        "P1": "Tax Free is a system that allows foreign tourists to receive a refund of value-added tax (VAT) on goods purchased abroad."
+      },
+      "WHY_POPULAR": {
+        "TITLE": "Why is it popular among tourists?",
+        "B1": "Lower shopping costs.",
+        "B2": "A pleasant feeling of getting money back.",
+        "B3": "Affordable prices for branded products."
+      },
+      "HOW_IT_WORKS": {
+        "TITLE": "How does Tax Free work?",
+        "S1": "Purchase goods in a VAT-registered store.",
+        "S2": "Receive a receipt with a QR code.",
+        "S3": "Register at the airport before departure."
+      },
+      "WHO_CAN_USE": {
+        "TITLE": "Who can use Tax Free?",
+        "B1": "Foreign tourists.",
+        "B2": "Goods must not be used in the country of purchase.",
+        "B3": "Purchase amount must exceed the minimum threshold."
+      },
+      "WHY_COUNTRIES": {
+        "TITLE": "Why do countries implement Tax Free?",
+        "B1": "Tourists spend more money.",
+        "B2": "Tourism attractiveness increases."
+      },
+      "CONCLUSION": {
+        "TITLE": "Tax Free — a great opportunity for tourists",
+        "P1": "Always ask for a QR-coded receipt and register for Tax Free when shopping abroad."
+      }
+    },
+    "DOWNLOAD": "Download the Soliq mobile app",
+    "EXTRA_TITLE": "Additional information",
+    "EXTRA_INFO": "The documents below provide detailed information about the Tax Free system, applicable procedures, and requirements for tourists."
+  },
+  "ESF": {
+    "TITLE": "ESF — Electronic invoices",
+    "INTRO1": "is a platform that simplifies the process of creating, signing, and sending electronic documents. The system is fast, secure, and optimized for large organizations and small businesses.",
+    "INTRO2": "Creation, sending, receiving, signing and storage of legally significant documents with signature.",
+    "DOCS": {
+      "TITLE": "Supported documents",
+      "INVOICE": "Invoice",
+      "POWER_OF_ATTORNEY": "Power of Attorney",
+      "POWER_OF_ATTORNEY_2": "Power of Attorney 2",
+      "CONTRACT": "Contract",
+      "TTY2": "Waybill TTY-2",
+      "ACT": "Act",
+      "RECONCILIATION_ACT": "Reconciliation Statement",
+      "FREE_FORM": "Free-form documents",
+      "INVOICE_REFERENCE": "Invoice reference certificate",
+      "CALCULATION_TABLE": "Calculation table",
+      "TRANSFER_ACCEPTANCE_ACT": "Transfer and acceptance act",
+      "CONSIGNMENT_NOTE": "Consignment note",
+      "CONSTRUCTION_WORK_ACT": "Construction and installation works act",
+      "LETTER": "Letter",
+      "COMBINED_EHF_TTY": "Combined E-Invoice and Waybill document"
+    },
+    "START": {
+      "TITLE": "How to start?",
+      "DESC": "‘new.soliqservis.uz’ — is a platform that simplifies the process of creating, signing, and sending electronic documents. The system is fast, secure, and optimized for large organizations and small businesses."
+    },
+    "FEATURES": {
+      "TITLE": "System capabilities",
+      "SEND_RECEIVE": "Create, send and receive documents",
+      "SECURE": "Legal significance and security (signature)",
+      "CONTROL": "Status control and notifications",
+      "SUPPORT": "Technical and user support",
+      "EXCEL": "Creating documents using Excel forms",
+      "FILIAL": "Managing branches",
+      "DOCS": "Bulk sending, signing, and rejecting documents",
+      "JSH": "Granting authority to an individual",
+      "KADD": "Adding commissioners",
+      "BALANS": "Convenient balance replenishment",
+      "INTG": "Integration with other systems"
+    },
+    "ADVANTAGES": {
+      "TITLE": "Advantages",
+      "ITEM1": "Most affordable pricing",
+      "ITEM2": "Fastest document submission",
+      "ITEM3": "Servers are located within the Tax Committee infrastructure",
+      "ITEM4": "Wide range of Excel templates available",
+      "ITEM5": "Bulk document submission and signing capability",
+      "ITEM6": "Bulk document rejection and management capability"
+    },
+    "TARGET": {
+      "TITLE": "Who is the service for?",
+      "ITEM1": "For all organizations and users who need to send or receive electronic documents",
+      "ITEM2": "Legal entities and entrepreneurs",
+      "ITEM3": "Accountants and accounting services",
+      "ITEM4": "Government organizations and their contractors"
+    },
+    "STEPS": {
+      "STEP1": "Log in to the system using an electronic digital signature (EDS).",
+      "STEP2": "If this is your first login, sign the offer and select Soliq-servis as the operator.",
+      "STEP3": "Click the green “Create” button on the main page.",
+      "STEP4": "Fill in the document form, save it, and review it.",
+      "STEP5": "Sign and submit the document."
+    },
+    "PRICING": {
+      "TITLE": "Electronic document tariffs",
+      "SUBTITLE": "The price depends on the number of documents sent per month: the higher the volume, the cheaper each document.",
+      "INCOMING_TITLE": "Incoming documents are free",
+      "INCOMING_DESC": "No charge for all incoming documents from your counterparties.",
+      "PER_MONTH": "Per month",
+      "RANGE": "{{from}} to {{to}} documents",
+      "RANGE_PLUS": "over {{from}} documents",
+      "FREE": "Free",
+      "CURRENCY": "UZS",
+      "UNIT": "UZS / document"
+    },
+    "FAQ": {
+      "TITLE": "Frequently Asked Questions",
+      "SUBTITLE": "Brief answers to the most important questions about electronic document management.",
+      "Q1": {
+        "TITLE": "What is electronic document management?",
+        "ANSWER": "Electronic document management is the process of creating, sending, signing, and managing documents in digital format. It reduces paper costs, speeds up workflows, and minimizes errors."
+      },
+      "Q2": {
+        "TITLE": "How can I connect to the new.soliqservis.uz system?",
+        "ANSWER": "Obtain an EDS → log in to the website using EDS → sign the public offer → select Soliq-servis as the operator in the Settings section."
+      },
+      "Q3": {
+        "TITLE": "Which document types are supported?",
+        "ANSWER": "Invoices, powers of attorney, contracts, acts, consignment notes, letters, reconciliation statements, free-form documents, completed works acts, invoice references, calculation tables, transfer and acceptance acts, and other documents."
+      }
+    }
+  },
+  "TARIFFS": {
+    "TITLE": "Accounting service plans",
+    "SUBTITLE": "Approved plans for accounting services provided by Soliq-servis JSC",
+    "REGION": "Region",
+    "TASHKENT": "Tashkent city",
+    "REGIONS": "Other regions",
+    "RECOMMENDED": "Recommended",
+    "SUM": "UZS",
+    "PER_MONTH": "per month",
+    "NEGOTIABLE": "By agreement",
+    "SERVICES_INCLUDED": "services included",
+    "COMPARE": "Compare plans",
+    "SEARCH": "Search services…",
+    "SERVICE": "Service",
+    "INCLUDED": "Included",
+    "NOT_INCLUDED": "Not included",
+    "NOT_FOUND": "Nothing found",
+    "NOT_IN_TIER": "Services not included in this plan",
+    "BY_AGREEMENT": "Services by agreement",
+    "CTA_TITLE": "Need help choosing a plan?",
+    "CTA_TEXT": "Our specialists will help you pick the right plan for your company.",
+    "CALL_CENTER": "Call centre",
+    "SOURCE": "Source: plans approved by the director of Soliq-servis JSC (September 2026). Prices are in UZS per month."
+  },
+  "HELP": {
+    "TITLE": "Taxpayer assistance and accounting services",
+    "SUBTITLE": "Technical and informational support for fulfilling tax obligations, plus accounting services",
+    "SERVICES_TITLE": "Service directions",
+    "TAB_HELP": "Taxpayer assistance",
+    "TAB_TARIFFS": "Accounting service plans",
+    "BLOCK1": {
+      "TITLE": "State Tax Service",
+      "I1": "Acceptance of reports and declarations",
+      "I2": "Consultations",
+      "I3": "Practical assistance",
+      "I4": "Process organization"
+    },
+    "BLOCK2": {
+      "TITLE": "Computer services and support",
+      "I1": "Software setup",
+      "I2": "Diagnostics and maintenance",
+      "I3": "Updates and licenses",
+      "I4": "User training"
+    },
+    "BLOCK3": {
+      "TITLE": "Interactive services",
+      "I1": "Personal account",
+      "I2": "Online services",
+      "I3": "Appointments and requests",
+      "I4": "Guides and references"
+    },
+    "BLOCK4": {
+      "TITLE": "Additional services",
+      "I1": "Electronic reporting",
+      "I2": "Signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK5": {
+      "TITLE": "Document scanning (one side)",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK6": {
+      "TITLE": "Electronic text typing (A4)",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK7": {
+      "TITLE": "Printing electronic text (A4)",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK8": {
+      "TITLE": "Issuance of tax debt certificate for legal entities and individual entrepreneurs",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK9": {
+      "TITLE": "Issuance of tax debt certificate for individuals",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK10": {
+      "TITLE": "Issuance of reconciliation statement for legal entities and individual entrepreneurs",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK11": {
+      "TITLE": "Preparation and submission of electronic tax reports based on provided data (one time)",
+      "I1": "For turnover tax payers",
+      "I2": "For VAT payers",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK12": {
+      "TITLE": "Preparation and submission of annual income declaration for individuals (one time)",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK13": {
+      "TITLE": "Other services",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK14": {
+      "TITLE": "Preparation of property lease agreement for individuals and registration on e-ijara.soliq.uz",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK15": {
+      "TITLE": "Preparation of property lease agreement for legal entities and individual entrepreneurs and registration on e-ijara.soliq.uz",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK16": {
+      "TITLE": "Termination of property lease agreement for legal entities and individuals",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK17": {
+      "TITLE": "Preparation and submission of invoices (up to 10 and more than 10)",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK18": {
+      "TITLE": "Issuance of certificate for self-employed individuals",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK19": {
+      "TITLE": "Accounting of hired employees of individual entrepreneurs and issuance of certificates",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK20": {
+      "TITLE": "Issuance of certificate on accrued insurance contributions for individuals",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK21": {
+      "TITLE": "Registration (deregistration) of cash register machines",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK22": {
+      "TITLE": "Technical support for the Virtual Cash Register software",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK23": {
+      "TITLE": "Assistance in obtaining an electronic digital signature",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK24": {
+      "TITLE": "Generation of a taxpayer certificate with matrix barcode",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK25": {
+      "TITLE": "Submission of an application for obtaining a license, permit or notification",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK26": {
+      "TITLE": "Insurance policy registration",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK27": {
+      "TITLE": "Submission of application for special VAT registration",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK28": {
+      "TITLE": "Submission of property valuation results of legal entities",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK29": {
+      "TITLE": "Submission of request to amend automated turnover tax report",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK30": {
+      "TITLE": "Submission of request for application of tax benefits",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK31": {
+      "TITLE": "Submission of application for obtaining a residency certificate",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK32": {
+      "TITLE": "Preparation of product purchase report",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK33": {
+      "TITLE": "Submission of application to amend accounting data of a business entity",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK34": {
+      "TITLE": "Opening a tax account by tax types",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK35": {
+      "TITLE": "Submission of application for deregistration of a business entity",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK36": {
+      "TITLE": "Submission of application to change address details of a business entity",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK37": {
+      "TITLE": "Submission of application to merge a business entity with another business entity",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK38": {
+      "TITLE": "Submission of application to change business activity type (IFUT code)",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "BLOCK39": {
+      "TITLE": "Submission of notification on commencement or termination of trade in tobacco and alcoholic products",
+      "I1": "Electronic reporting",
+      "I2": "Electronic signature",
+      "I3": "Tax Free",
+      "I4": "Other"
+    },
+    "REPORT": {
+      "TITLE": "Electronic reporting",
+      "I1": "Preparation and submission of tax reports",
+      "I2": "Compilation based on LE/IE data (once):",
+      "I2A": "For turnover tax enterprises",
+      "I2B": "For VAT enterprises",
+      "I3": "Declaration of total annual income (once)",
+      "I4": "Other services"
+    }
+  },
+  "SOLIQAPP": {
+    "TITLE": "Soliq mobile app",
+    "SUBTITLE": "Taxes, cashback, services and directories — always at hand",
+    "P1": "Launched per Presidential decree PQ‑5252 (Oct 4, 2021). 1% cashback to bank cards.",
+    "P2": "Pay taxes, cashback for receipts and travel, self‑employment registration, debts and salary, property and rent data, marking checks, Tax Free and more.",
+    "NAV": {
+      "EMPLOYEES": "Employees",
+      "COMMON": "Common",
+      "SELF": "Self‑employed",
+      "CHECKS": "Checks",
+      "PERSONAL": "Personal",
+      "PAYMENTS": "Payments"
+    },
+    "EMPLOYEES": {
+      "TITLE": "Employees",
+      "MAHALLA": "Mahalla",
+      "MAHALLA_DESC": "Local initiatives and interaction.",
+      "SURVEY": "Surveys",
+      "SURVEY_DESC": "Feedback collection and analytics."
+    },
+    "COMMON": {
+      "TITLE": "Common",
+      "CASHBACK": "Cashback",
+      "CASHBACK_DESC": "Return part of the purchase amount.",
+      "PARTNER": "Partners",
+      "PARTNER_DESC": "Discounts and loyalty programs.",
+      "MARKING_DESC": "Code and authenticity checks.",
+      "CATALNG": "Marking",
+      "MARKIOG": "Directories",
+      "CATALOG_DESC": "Organizations and services.",
+      "YOUR_TAX": "Your taxes",
+      "YOUR_TAX_DESC": "Summary of obligations.",
+      "FAQ": "FAQ",
+      "FAQ_DESC": "Frequently asked questions."
+    },
+    "SELF": {
+      "TITLE": "Self‑employment",
+      "BECOME": "Become self‑employed",
+      "BECOME_DESC": "Quick start and registration.",
+      "WHO": "Who can",
+      "WHO_DESC": "Requirements and limitations.",
+      "HOW": "How to start",
+      "HOW_DESC": "Step‑by‑step guide.",
+      "SURVEYS": "Surveys",
+      "SURVEYS_DESC": "Tools and forms."
+    },
+    "CHECKS": {
+      "TITLE": "Checks",
+      "TAXPAYER": "Taxpayers",
+      "TAXPAYER_DESC": "TIN and status check.",
+      "ORDER": "Order",
+      "ORDER_DESC": "Control and execution.",
+      "TIN": "TIN",
+      "TIN_DESC": "TIN search and check.",
+      "TAXFREE_DESC": "Tax Free points and conditions."
+    },
+    "PERSONAL": {
+      "TITLE": "Personal",
+      "CONCERT": "Concerts",
+      "CONCERT_DESC": "Tickets and cashback.",
+      "DEBTS": "Debts",
+      "DEBTS_DESC": "View and pay.",
+      "SALARY": "Salary",
+      "SALARY_DESC": "Payments and deductions.",
+      "TOURISM": "Tourism",
+      "TOURISM_DESC": "Travel cashback.",
+      "SOLAR": "Solar house",
+      "SOLAR_DESC": "Subsidies and program.",
+      "RENT": "Rent",
+      "RENT_DESC": "Contracts and payments.",
+      "OFFSET": "Offset",
+      "OFFSET_DESC": "Assignment and offsets."
+    },
+    "PAYMENTS": {
+      "TITLE": "Payments",
+      "TAXES": "Taxes",
+      "TAXES_DESC": "Pay taxes.",
+      "PARENTS": "Parents",
+      "PARENTS_DESC": "Transfers and support."
+    },
+    "REGION_DATA": {
+      "TITLE": "Information generated by the addresses of the territorial departments of ''Soliq-servis'' JSC",
+      "DESC": "Tax statistics and indicators for your region.",
+      "VILOYAT": "Region",
+      "TUMAN": "District",
+      "SPESPERSON": "Responsible employee",
+      "CALLREGION": "Call",
+      "MAPOPEN": "Open on the map",
+      "CHOOSE": "Republic",
+      "EYEBROW": "Regional offices",
+      "HERO_TITLE": "Contact a specialist in your region",
+      "SUBTITLE": "“Soliq-servis” JSC specialists in every region and district: internal IP number, address and map location.",
+      "SCHEDULE": "Working hours",
+      "WORK_DAYS": "Monday – Friday",
+      "LUNCH": "Lunch",
+      "DAYS_OFF": "Saturday, Sunday and public holidays — closed",
+      "STAT_REGIONS": "regions",
+      "STAT_DISTRICTS": "districts and cities",
+      "STAT_STAFF": "specialists",
+      "SEARCH": "Search by name, district or internal number",
+      "FOUND": "{{count}} results",
+      "RESET": "Clear",
+      "STAFF_COUNT": "{{count}} staff",
+      "HEAD": "Head of department",
+      "VACANT": "Vacant",
+      "COPY": "Copy number",
+      "COPIED": "Copied",
+      "NO_DATA_TITLE": "Nothing found",
+      "NO_DATA_DESC": "Try another name or district."
+    }
+  },
+  "SOLIQ_ILOVA": {
+    "HERO": {
+      "TITLE": "Soliq Mobile Application",
+      "DESC": "Pay your taxes easily and quickly. The easiest way to access all tax services through a mobile application.",
+      "STATS": {
+        "USERS": "Users",
+        "RATING": "Rating",
+        "SUPPORT": "Support"
+      }
+    },
+    "SERVICES": {
+      "TITLE": "Services",
+      "SUBTITLE": "All essential tax services in one place",
+      "TABS": {
+        "ALL": "All",
+        "TAX": "My taxes",
+        "CASHBACK": "Cashback & opportunities",
+        "PERSONAL": "Personal services",
+        "COMMON": "General services",
+        "PAYMENT": "Payments",
+        "EMPLOYEE": "For employees"
+      }
+    },
+    "ITEMS": {
+      "TAX_PAYMENTS": "Tax payments",
+      "TAX_PENALTIES": "Tax penalties",
+      "EDS_PAYMENT": "Electronic signature payment",
+      "FISCAL_MODULE_PAYMENT": "Fiscal module payment",
+      "MOBILE_OPERATORS": "Mobile operators",
+      "PAY_TAXES": "Pay taxes",
+      "PAY_PARENTS_TAXES": "Pay parents’ taxes",
+      "CLOSE_TAX_DEBT": "Settle tax debt",
+      "TAX_DEBT_INFO": "Tax debt information",
+      "RENT_OUT": "Renting out property",
+      "REGIONAL_ELECTRIC": "Regional electric networks",
+      "E_SIGNATURE": "Electronic digital signature",
+      "SALARY_CERT": "Salary certificate",
+      "RESIDENCY_CERT": "Residency certificate",
+      "COMMISSIONER": "Commissioner setup",
+      "TAX_PARTNER": "Tax partner",
+      "SELF_EMPLOYED": "Self-employment",
+      "CHECK_MARKING": "Check marking",
+      "NATIONAL_CLASSIFIER": "National classifier",
+      "YOUR_TAX_SERVICE": "Your tax service",
+      "TAXPAYER_INFO": "Taxpayer information",
+      "CHECK_ORDER": "Check order",
+      "MY_HOME": "My home",
+      "CASHBACK": "Cashback",
+      "SOLAR_HOME": "Solar home",
+      "REFUND_OVERPAYMENT": "Overpayment refund",
+      "TRAVEL_CASHBACK": "Travel cashback",
+      "TAX_FREE": "Tax Free",
+      "EMPLOYEE_SURVEY": "Employee survey",
+      "MY_MAHALLA": "My neighborhood"
+    },
+    "DOWNLOAD": {
+      "TITLE": "Download now",
+      "DESC": "Download the Soliq mobile app and easily manage all your tax-related tasks",
+      "GOOGLE_PLAY": "Google Play",
+      "APP_STORE": "App Store"
+    }
+  },
+  "MONTHS": {
+    "january": "January",
+    "february": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December"
+  },
+  "TAXFREE_PAGE": {
+    "NAVBAR": {
+      "STEPS": "How it Works",
+      "REFUND": "Refund calculator",
+      "LOCATIONS": "Locations",
+      "VIDEOS": "Video gallery",
+      "FAQ": "FAQ"
+    },
+    "HERO": {
+      "BADGE": "🌍 Exclusive for Tourists",
+      "TITLE": "Refund on Your Purchases in Uzbekistan",
+      "DESCRIPTION": "Shopping in Uzbekistan just got better. Enjoy a seamless tax-free experience with the Soliq app. No limits, instant cash, or card refunds.",
+      "QR_BUTTON": "Get QR Code",
+      "DOWNLOAD": "Download Soliq App",
+      "CARD_TEXT": "Tax Free QR – Scan Once, You're Done",
+      "MODAL_TITLE": "Scan the QR code with your phone camera",
+      "PRIVACY": "Privacy Policy"
+    },
+    "ADVANTAGES": {
+      "TITLE": "Discover Uzbekistan's Tax Advantages",
+      "SUBTITLE": "We've simplified the process so you can focus on enjoying the beauty of our Silk Road treasures.",
+      "LIST": {
+        "STEPS": {
+          "TITLE": "Tax Free Refund Procedure",
+          "DESC": "Step-by-step guide explaining how international travelers can claim a Tax Free refund when leaving Uzbekistan."
+        },
+        "LOCATIONS": {
+          "TITLE": "Locations",
+          "DESC": "Find Tax Free service points at international airports across Uzbekistan."
+        },
+        "CALCULATOR": {
+          "TITLE": "Tax Refund Calculator",
+          "DESC": "Estimate the amount of Tax Free refund for your eligible purchases quickly and easily."
+        },
+        "NEWS": {
+          "TITLE": "News",
+          "DESC": "Latest updates and announcements about the Tax Free system and related services."
+        }
+      }
+    },
+    "PROCESS": {
+      "TITLE": "The Seamless Process",
+      "SUBTITLE": "Four simple steps to get your Tax Free before you fly home",
+      "STEPS": {
+        "STEP1": {
+          "TITLE": "Go Shopping",
+          "DESC": "Purchase items like clothing, electronics, or souvenirs.",
+          "NOTE": "Note: Food products are excluded"
+        },
+        "STEP2": {
+          "TITLE": "Get QR Receipt",
+          "DESC": "Ask the cashier for a receipt.",
+          "NOTE": "It must include a special QR code for the Tax system."
+        },
+        "STEP3": {
+          "TITLE": "Scan in Soliq App",
+          "DESC": "Open the Soliq mobile app and scan the QR code in Tax Free section.",
+          "NOTE": "Instant registration."
+        },
+        "STEP4": {
+          "TITLE": "Claim Refund",
+          "DESC": "At the airport before departure, visit the Tax Free counter. Receive cash or request card payment.",
+          "NOTE": "Departure points: All international airports"
+        }
+      },
+      "FULL": {
+        "TITLE": "Tax Free Refund Procedure in Uzbekistan",
+        "SUBTITLE": "Step-by-Step Guide for Tourists",
+        "STEPS": {
+          "STEP1": {
+            "TITLE": "Step 1. Make a Purchase at a Participating Store",
+            "DESC": "Purchase goods at a retail store participating in the Tax Free program. These stores are usually marked with a Tax Free sign."
+          },
+          "STEP2": {
+            "TITLE": "Step 2. Receive a Receipt with a QR Code",
+            "DESC": "After completing the purchase, the cashier will issue a receipt containing a QR code. This receipt confirms that your purchase is eligible for a Tax Free refund."
+          },
+          "STEP3": {
+            "TITLE": "Step 3. Scan the QR Code in the Mobile Application",
+            "DESC": "Download the official Tax Free Uzbekistan mobile application and scan the QR code on your receipt. The purchase details will automatically appear in the application."
+          },
+          "STEP4": {
+            "TITLE": "Step 4. Arrive at the Airport Before Departure",
+            "DESC": "Before leaving Uzbekistan, go to the Tax Free service desk located at the international airport."
+          },
+          "STEP5": {
+            "TITLE": "Step 5. Verification at the Tax Free Desk",
+            "DESC": "Present your passport and boarding pass to the Tax Free operator. The operator will verify your receipts registered in the system."
+          },
+          "STEP6": {
+            "TITLE": "Step 6. Receive Your Refund",
+            "DESC": "After verification, the refundable Tax Free amount will be processed and paid using available methods such as cash or transfer to a bank card."
+          }
+        },
+        "NOTES": {
+          "TITLE": "Important Notes",
+          "LIST": {
+            "NOTE1": "Tax Free applies to most goods purchased in Uzbekistan, except food products.",
+            "NOTE2": "Goods should be in original package and not used.",
+            "NOTE3": "The QR code receipt must be scanned in the mobile application within 10 days after purchase."
+          }
+        }
+      }
+    },
+    "REFUND_CALC": {
+      "TITLE": "Refund Calculator",
+      "DESCRIPTION": "Estimate how much you will save on your trip. Applies to all non-food items.",
+      "INPUTS": {
+        "UZS": "UZS",
+        "USD": "USD",
+        "EUR": "EUR",
+        "PLACEHOLDER_UZS": "Enter UZS",
+        "PLACEHOLDER_USD": "Enter USD",
+        "PLACEHOLDER_EUR": "Enter EUR",
+        "ERROR_MIN": "Minimum amount is 300 000 UZS"
+      },
+      "RATES": {
+        "USD": "1 USD",
+        "EUR": "1 EUR",
+        "EXCHANGE": "Exchange rate:"
+      },
+      "RIGHT": {
+        "TITLE": "Estimated Refund",
+        "CASH": "Cash",
+        "CARD": "Card",
+        "PROCESSING": "Processing:",
+        "PROCESSING_TIME": "Instant to 3 Days"
+      }
+    },
+    "AIRPORTS": {
+      "EYEBROW": "Tax Free Locations",
+      "TITLE": "Major Airports",
+      "SUBTITLE": "Our official Tax Free refund counters are available at Uzbekistan’s main international gateways. All offices operate 24/7 for your convenience.",
+      "OPEN_MAP": "Open map",
+      "HOURS": {
+        "FULL": "24/7 Operations",
+        "PLANNED": "Planned Operations"
+      }
+    },
+    "AIRPORT_LIST": {
+      "TASHKENT": {
+        "NAME": "Tashkent International Airport",
+        "LOCATION": "Sergeli District, Tashkent, Uzbekistan"
+      },
+      "SAMARKAND": {
+        "NAME": "Samarkand International Airport",
+        "LOCATION": "Samarkand, Uzbekistan"
+      },
+      "BUKHARA": {
+        "NAME": "Bukhara International Airport",
+        "LOCATION": "Bukhara, Uzbekistan"
+      },
+      "URGENCH": {
+        "NAME": "Urgench International Airport",
+        "LOCATION": "Urgench, Uzbekistan"
+      },
+      "NAVOI": {
+        "NAME": "Navoi International Airport",
+        "LOCATION": "Navoi Region, Uzbekistan"
+      },
+      "FERGANA": {
+        "NAME": "Fergana International Airport",
+        "LOCATION": "Fergana, Uzbekistan"
+      },
+      "NAMANGAN": {
+        "NAME": "Namangan Airport",
+        "LOCATION": "Namangan, Uzbekistan"
+      },
+      "ANDIJAN": {
+        "NAME": "Andijan Airport",
+        "LOCATION": "Andijan, Uzbekistan"
+      },
+      "QARSHI": {
+        "NAME": "Qarshi Airport",
+        "LOCATION": "Qarshi, Uzbekistan"
+      },
+      "TERMIZ": {
+        "NAME": "Termiz Airport",
+        "LOCATION": "Termiz, Uzbekistan"
+      },
+      "NUKUS": {
+        "NAME": "Nukus Airport",
+        "LOCATION": "Nukus, Uzbekistan"
+      }
+    },
+    "VIDEOS": {
+      "TITLE": "Video gallery"
+    },
+    "FAQ": {
+      "TITLE": "Frequently Asked Questions",
+      "LIST": {
+        "Q1": {
+          "Q": "Which items are not eligible for a refund?",
+          "A": "All food products are excluded."
+        },
+        "Q2": {
+          "Q": "Is there a minimum purchase amount?",
+          "A": "Yes, minimum purchase amount: 300,000 UZS (VAT included)."
+        },
+        "Q3": {
+          "Q": "How long does the card refund take?",
+          "A": "Funds will be credited within 3 business days."
+        },
+        "Q4": {
+          "Q": "Can I get a refund for luxury goods?",
+          "A": "Yes. Refunds are available for eligible goods such as clothing, jewelry, and electronics."
+        },
+        "Q5": {
+          "Q": "What documents are required?",
+          "A": "To receive a tax refund, you need: a receipt with a QR code, passport, boarding pass, and the purchased goods."
+        },
+        "Q6": {
+          "Q": "How long must I keep the goods?",
+          "A": "You must keep the goods until you leave Uzbekistan. They will be checked by Tax Free officers at the airport."
+        },
+        "Q7": {
+          "Q": "Can I get a refund for restaurant bills?",
+          "A": "No. Restaurant services and food are not eligible for a refund."
+        }
+      }
+    },
+    "LAST_UPDATES": {
+      "UPDATES": "UPDATES",
+      "LATEST_UPDATES_TITLE": "Latest Updates",
+      "LATEST_UPDATES_SUBTITLE": "Keep track of the significant milestones and improvements in the Tax Free Uzbekistan service."
+    },
+    "FOOTER": {
+      "FOOTER_NAV": {
+        "HOW_IT_WORKS": "How it Works",
+        "REFUND_CALC": "Refund Calculator",
+        "LOCATIONS": "Locations",
+        "FAQ": "FAQ"
+      },
+      "FOOTER_RESOURCES": {
+        "PRIVACY_POLICY": "Privacy Policy"
+      },
+      "FOOTER_BRAND": {
+        "TITLE": "Tax Free Uzbekistan",
+        "DESC": "Official tax refund operator for international tourists visiting the Republic of Uzbekistan. Making your Silk Road journey more rewarding."
+      },
+      "FOOTER_CONTACT": {
+        "CONTACT_INFORMATION": "Contact Information",
+        "OFFICIAL_WEBSITE": "Official Website"
+      },
+      "FOOTER_BOTTOM": "© {{year}} State Tax Committee of Uzbekistan. All rights reserved. Managed via Soliq Mobile Application."
+    }
+  },
+  "NEWS1": {
+    "EXPAND": "Read more",
+    "COLLAPSE": "Collapse"
+  },
+  "COMPANY_CHARTER": {
+    "TITLE": "Company charter"
+  },
+  "ISSUANCE_OF_SHARES": {
+    "TITLE": "Issuance of shares"
+  },
+  "SUPERVISORY_BOARD": {
+    "TITLE": "Supervisory board"
+  },
+  "AFFILIATED_PERSONS": {
+    "TITLE": "Affiliated persons"
+  },
+  "DIVIDEND_AMOUNTS": {
+    "TITLE": "Dividend amounts"
+  },
+  "KEY_FACTS": {
+    "TITLE": "Key facts"
+  },
+  "ADOPTED_DECISIONS": {
+    "TITLE": "Adopted decisions"
+  },
+  "PURCHASE_OF_SHARES": {
+    "TITLE": "Purchase of shares"
+  },
+  "COMPANY_INTERNAL_DOCS": {
+    "TITLE": "Company internal documents"
+  },
+  "COMMITTEE": {
+    "TITLE": "Committee"
+  },
+  "purchases": {
+    "TITLE": "Purchases",
+    "title": "Purchases list",
+    "number": "No.",
+    "productName": "Product name",
+    "description": "Description",
+    "quantity": "Quantity",
+    "empty": "No data found"
+  },
+  "ORDER_MODAL": {
+    "HEADER": "Choose an order method",
+    "OPERATOR": {
+      "TITLE": "Contact an operator",
+      "DESCRIPTION": "Call our dedicated number — the operator will accept your service order.",
+      "CALL": "Call"
+    },
+    "CALLBACK": {
+      "TITLE": "We will contact you",
+      "DESCRIPTION": "Leave your phone number — our operator will contact you shortly.",
+      "PLACEHOLDER": "93 123 45 67",
+      "SEND": "Submit",
+      "INVALID_PHONE": "The phone number must consist of 9 digits"
+    },
+    "NOTE": "The order is being submitted for",
+    "NOTE_SUFFIX": ""
+  },
+  "PRODUCT_SERVICES": {
+    "BREADCRUMB_HOME": "Home",
+    "BREADCRUMB_TITLE": "Products and Services",
+    "PAGE_TITLE": "Products and Services",
+    "PAGE_DESCRIPTION": "All our services and products are presented on this page — scroll down or select the required section from the list on the right.",
+    "LOADING": "Loading...",
+    "ERROR": {
+      "MESSAGE": "An error occurred while loading the data.",
+      "RETRY": "Try again"
+    },
+    "EMPTY": "No services are currently available.",
+    "TOC": {
+      "TITLE": "PRODUCTS / SERVICES",
+      "NOTE": "The active section is automatically highlighted while scrolling. You can also click an item in the list to navigate to that section."
+    },
+    "BUTTONS": {
+      "DETAIL": "Details",
+      "PROCUREMENT": "View in government procurement"
+    },
+    "GOV_MODAL": {
+      "HEADER": "Government procurement links",
+      "OPEN": "Open",
+      "EMPTY_TITLE": "No links available yet",
+      "EMPTY_DESCRIPTION": "The link for the \"{{title}}\" section is being prepared.",
+      "NOTE": "The relevant government procurement link is assigned separately for each product/service card."
+    },
+    "TOAST": {
+      "SUCCESS": "Success",
+      "ERROR": "Error"
+    }
+  },
+  "DETAIL": {
+    "LOADING": "Loading...",
+    "ERROR": {
+      "MESSAGE": "An error occurred while loading the data.",
+      "BACK": "Back to list"
+    },
+    "DESCRIPTION": "Description",
+    "AUDIENCE": "For whom",
+    "ADVANTAGES": "Advantages",
+    "REQUIREMENTS": "Required documents / technical requirements",
+    "PRICE_LABEL": "Price / tariff",
+    "ORDER": "Place an order",
+    "PROCUREMENT": "Electronic government procurement link",
+    "PAID_SERVICE": "Paid service",
+    "FREE_SERVICE": "Free"
+  },
+  "LEAD": {
+    "SUCCESS_SUMMARY": "Accepted",
+    "SUCCESS_DETAIL": "Your request has been accepted. We will contact you shortly.",
+    "ERROR_SUMMARY": "Error",
+    "ERROR_DETAIL": "An error occurred while sending. Please try again."
+  },
+  "EHF": {
+    "TITLE": "Access to the electronic invoice system",
+    "SYSTEM": "new.soliqservis.uz system",
+    "LOGIN": "Login"
+  }
+}

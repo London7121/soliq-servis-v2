@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+/*
+ * Dark rejim: <html data-theme="dark">. Tailwind'da `dark:` prefiksi shunga qaraydi.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Dizayn tokenlari — Tailwind klasslari sifatida ishlatiladi:
+ *   bg-brand-600, text-ink, bg-surface, border-line, font-display ...
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Montserrat', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+
+  /* Semantik ranglar — dark rejimda pastda qayta aniqlanadi */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -8px rgb(15 23 42 / 0.08);
+  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.05), 0 20px 40px -12px rgb(37 99 235 / 0.22);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  /* Logotip har 2.8 sekundda bir marta aylanadi */
+  --animate-logo: logo-spin 2.8s ease-in-out infinite;
+
+  @keyframes logo-spin {
+    0% {
+      transform: rotateY(0);
+    }
+    30%,
+    100% {
+      transform: rotateY(360deg);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+:root {
+  --page: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --header-h: 0px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --page: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #17223a;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #1f2b44;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand-500/20;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer components {
+  /* Sahifa konteyneri */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Oddiy kartochka */
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
+  }
+
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[var(--shadow-card-hover)] dark:hover:border-brand-700;
+  }
+
+  /* Backenddan keladigan HTML matn (yangilik, xizmat tavsifi) */
+  .prose-content {
+    @apply leading-relaxed text-ink/90;
+  }
+  .prose-content p {
+    @apply mb-3;
+  }
+  .prose-content ul {
+    @apply mb-3 list-disc pl-6;
+  }
+  .prose-content ol {
+    @apply mb-3 list-decimal pl-6;
+  }
+  .prose-content a {
+    @apply text-brand-600 underline underline-offset-2 dark:text-brand-400;
+  }
+  .prose-content img {
+    @apply my-4 h-auto max-w-full rounded-xl;
+  }
+  .prose-content h2,
+  .prose-content h3 {
+    @apply mt-6 mb-2 font-semibold;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
