@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Collapse, Image } from 'antd';
-import { CheckCircle2, ExternalLink, Globe, MessageCircle, Phone, Send, type LucideIcon } from 'lucide-react';
+import { CheckCircle2, Download, ExternalLink, FileText, Globe, MessageCircle, Phone, Play, Send, type LucideIcon } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
 
 /**
@@ -61,15 +61,19 @@ export function FeatureGrid({ items }: { items: { icon: string | LucideIcon; tit
 }
 
 /** Raqamlangan qadamlar (rasmi kattalashtiriladi) */
-export function StepsGallery({ steps }: { steps: { img: string; text: string }[] }) {
+export function StepsGallery({ steps }: { steps: { img?: string; text: string }[] }) {
   const { t } = useTranslation();
   return (
     <Image.PreviewGroup>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {steps.map((step, i) => (
-          <Reveal key={step.img} delay={i * 60} className="card card-hover overflow-hidden">
+          <Reveal key={step.text} delay={i * 60} className="card card-hover overflow-hidden">
             <div className="aspect-[4/3] overflow-hidden bg-surface-2 [&_.ant-image]:!size-full [&_img]:!size-full [&_img]:object-cover">
-              <Image src={step.img} alt="" />
+              {step.img ? (
+                <Image src={step.img} alt="" />
+              ) : (
+                <div className="grid size-full place-items-center text-6xl font-extrabold text-brand-200 dark:text-brand-900">{i + 1}</div>
+              )}
             </div>
             <div className="flex gap-3 p-4">
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">{i + 1}</span>
@@ -79,6 +83,56 @@ export function StepsGallery({ steps }: { steps: { img: string; text: string }[]
         ))}
       </div>
     </Image.PreviewGroup>
+  );
+}
+
+/** Poster bosilgandagina yuklanadigan video */
+export function PosterVideo({ src, poster, title }: { src: string; poster?: string; title?: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-black shadow-[var(--shadow-card)]">
+      {playing || !poster ? (
+        <video src={src} controls autoPlay={playing} playsInline preload="metadata" className="size-full" title={title} />
+      ) : (
+        <button type="button" onClick={() => setPlaying(true)} className="group size-full" aria-label="Play video">
+          <img src={poster} alt="" className="size-full object-cover" />
+          <span className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/35">
+            <span className="grid size-20 place-items-center rounded-full bg-white/95 text-brand-700 shadow-2xl transition group-hover:scale-110">
+              <Play className="ml-1 size-9 fill-current" />
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Yuklab olinadigan hujjatlar kartochkalari (PDF / DOCX) */
+export function DocumentCards({ docs }: { docs: { title: string; link: string }[] }) {
+  const { t } = useTranslation();
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {docs.map((doc) => (
+        <a
+          key={doc.title}
+          href={doc.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="card card-hover group flex items-center gap-4 p-5"
+        >
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-red-50 text-red-500 dark:bg-red-500/10">
+            <FileText className="size-6" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block leading-snug font-semibold">{t(doc.title)}</span>
+            <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400">
+              <Download className="size-3.5" />
+              {t('COMMON.DOWNLOAD')}
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
   );
 }
 
