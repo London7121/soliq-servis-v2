@@ -1,4 +1,11 @@
-// TODO: ko'chirilmoqda
+import { EnAdvantages, EnHero, EnProcess } from './components/EnSections';
+
 export default function EnHomePage() {
-  return <div className="container-page py-16 text-center text-muted">EnHomePage</div>;
+  return (
+    <>
+      <EnHero />
+      <EnAdvantages />
+      <EnProcess />
+    </>
+  );
 }

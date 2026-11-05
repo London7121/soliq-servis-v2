@@ -30,6 +30,8 @@ export async function fetchServerTime(): Promise<ServerTime> {
 export interface CbuRate {
   Ccy: string;
   Rate: string;
+  /** Kechagi kursga nisbatan o'zgarish */
+  Diff: string;
   Nominal: string;
   Date: string;
   CcyNm_EN?: string;

@@ -1,4 +1,6 @@
-// TODO: ko'chirilmoqda
+import { EnProcess } from './components/EnSections';
+
+/** /en/taxfree-steps — qisqa 4 qadam + batafsil yo'riqnoma */
 export default function ProcessPage() {
-  return <div className="container-page py-16 text-center text-muted">ProcessPage</div>;
+  return <EnProcess detailed />;
 }

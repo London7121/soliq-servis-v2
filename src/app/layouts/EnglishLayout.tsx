@@ -1,5 +1,214 @@
-// TODO: ko'chirilmoqda
-import { Outlet } from 'react-router';
+import { Suspense, useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Drawer, Dropdown } from 'antd';
+import { ChevronDown, Globe, Home, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
+import { PageLoader } from '@/components/ui/FullScreenLoader';
+import { useLanguageStore } from '@/stores/language.store';
+
+/**
+ * Inglizcha Tax-Free sayti (/en/*) — chet ellik sayyohlar uchun.
+ * Sahifa ochilganda til avtomatik EN qilinadi.
+ */
+const MENU = [
+  { label: 'How it Works', to: '/en/taxfree-steps' },
+  { label: 'Refund calculator', to: '/en/refund-calculator' },
+  { label: 'Locations', to: '/en/taxfree-locations' },
+  { label: 'Video gallery', to: '/en/taxfree-videos' },
+  { label: 'FAQ', to: '/en/taxfree-faq' },
+];
+
+/** Hozircha faqat O'zbekcha (asosiy sayt) ishlaydi, qolganlari tayyorlanmoqda */
+const LANGUAGES = [
+  { code: 'uz', label: 'Oʻzbek', flag: '🇺🇿', enabled: true },
+  { code: 'ru', label: 'Русский', flag: '🇷🇺', enabled: false },
+  { code: 'en', label: 'English', flag: '🇬🇧', enabled: false },
+  { code: 'zh', label: '中文', flag: '🇨🇳', enabled: false },
+  { code: 'ar', label: 'العربية', flag: '🇸🇦', enabled: false },
+];
+
 export default function EnglishLayout() {
-  return <Outlet />;
+  const setLang = useLanguageStore((s) => s.setLang);
+
+  useEffect(() => {
+    if (useLanguageStore.getState().lang !== 'en') setLang('en');
+  }, [setLang]);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-page">
+      <EnNavbar />
+      <main className="flex-1">
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <EnFooter />
+    </div>
+  );
+}
+
+function LanguagePicker() {
+  const navigate = useNavigate();
+  const setLang = useLanguageStore((s) => s.setLang);
+  return (
+    <Dropdown
+      trigger={['click']}
+      menu={{
+        selectedKeys: ['en'],
+        items: LANGUAGES.map((l) => ({
+          key: l.code,
+          disabled: !l.enabled,
+          label: (
+            <span className="flex items-center gap-2">
+              <span>{l.flag}</span>
+              {l.label}
+            </span>
+          ),
+        })),
+        onClick: () => {
+          setLang('uz');
+          navigate('/');
+        },
+      }}
+    >
+      <button type="button" className="flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-semibold">
+        <Globe className="size-4" />
+        🇬🇧 English
+        <ChevronDown className="size-3.5 opacity-60" />
+      </button>
+    </Dropdown>
+  );
+}
+
+function EnNavbar() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setOpen(false), [pathname]);
+
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `rounded-xl px-3 py-2 text-sm font-semibold transition ${
+      isActive ? 'bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300' : 'text-ink/75 hover:text-ink'
+    }`;
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-surface/85 backdrop-blur-xl">
+      <div className="container-page flex h-[72px] items-center justify-between gap-4">
+        {/* Logoda oq qismlar bor — to'q fonda ko'rsatiladi */}
+        <Link to="/en" aria-label="Tax Free Uzbekistan" className="rounded-xl bg-gradient-to-r from-[#021945] to-[#0b2d7a] px-3 py-1.5">
+          <img src="/assets/icons/feature/taxfree-logo.svg" alt="Tax Free Uzbekistan" className="h-9" />
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex">
+          {MENU.map((item) => (
+            <NavLink key={item.to} to={item.to} className={linkClass}>
+              {item.label}
+            </NavLink>
+          ))}
+          <span className="mx-2 h-6 w-px bg-line" />
+          <LanguagePicker />
+          {/* Asosiy saytga (soliq-servis.uz) qaytish */}
+          <Link to="/" title="Soliq-servis main page" aria-label="Soliq-servis main page" className="ml-1 grid size-10 place-items-center rounded-xl bg-brand-600 text-white transition hover:bg-brand-700">
+            <Home className="size-5" />
+          </Link>
+        </nav>
+
+        <button type="button" onClick={() => setOpen(true)} aria-label="Menu" className="grid size-11 place-items-center rounded-xl border border-line lg:hidden">
+          <Menu className="size-5" />
+        </button>
+      </div>
+
+      <Drawer open={open} onClose={() => setOpen(false)} placement="right" size={320} closable={false}>
+        <div className="mb-4 flex justify-between">
+          <span className="rounded-xl bg-[#021945] px-3 py-1.5">
+            <img src="/assets/icons/feature/taxfree-logo.svg" alt="" className="h-8" />
+          </span>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid size-10 place-items-center rounded-xl hover:bg-surface-2">
+            <X className="size-5" />
+          </button>
+        </div>
+        <nav className="flex flex-col gap-1">
+          {MENU.map((item) => (
+            <NavLink key={item.to} to={item.to} className={linkClass}>
+              {item.label}
+            </NavLink>
+          ))}
+          <div className="mt-3">
+            <LanguagePicker />
+          </div>
+          <Link to="/" className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white">
+            <Home className="size-5" />
+            Soliq-servis main page
+          </Link>
+        </nav>
+      </Drawer>
+    </header>
+  );
+}
+
+function EnFooter() {
+  return (
+    <footer className="mt-20 bg-gradient-to-br from-[#021945] via-[#06205c] to-[#0b2d7a] text-white">
+      <div className="container-page grid gap-10 py-14 lg:grid-cols-[1.3fr_1fr_auto_1.2fr]">
+        <div>
+          <p className="mb-3 text-xl font-extrabold">Tax Free Uzbekistan</p>
+          <p className="max-w-sm text-sm leading-relaxed text-white/70">
+            Official tax refund operator for international tourists visiting the Republic of Uzbekistan. Making your Silk Road journey more rewarding.
+          </p>
+        </div>
+        <div>
+          <h4 className="mb-4 font-bold">Navigation</h4>
+          <ul className="space-y-2 text-sm text-white/75">
+            {MENU.filter((m) => m.label !== 'Video gallery').map((m) => (
+              <li key={m.to}>
+                <Link to={m.to} className="hover:text-white">
+                  {m.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className="mb-4 font-bold">QR code</h4>
+          <a href="https://taplink.cc/taxfreeuzbekistan?from=qr" target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-white p-1.5">
+            <img src="/assets/images/soliq-app/taplink(11).png" alt="Taplink" className="size-28" />
+          </a>
+        </div>
+        <div>
+          <h4 className="mb-4 font-bold">Contact Information</h4>
+          <ul className="space-y-2.5 text-sm text-white/80">
+            <li className="flex items-center gap-2.5">
+              <Phone className="size-4 text-sky-300" />
+              <a href="tel:+998712023212" className="hover:text-white">
+                +998 71 202 32 12
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Mail className="size-4 text-sky-300" />
+              <a href="mailto:taxfree@soliqservis.uz" className="hover:text-white">
+                taxfree@soliqservis.uz
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <MapPin className="size-4 text-sky-300" />
+              <a
+                href="https://yandex.uz/maps/10335/tashkent/house/YkAYdAZoSkACQFprfX54dHpkZg==/?ll=69.218355%2C41.295672&z=16"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                166 Muqimiy Street, Tashkent city
+              </a>
+            </li>
+          </ul>
+          <h4 className="mt-5 mb-2 font-bold">Official Website</h4>
+          <a href="https://soliq-servis.uz" target="_blank" rel="noopener noreferrer" className="text-sm text-sky-300 hover:text-white">
+            🌐 soliq-servis.uz
+          </a>
+          <p className="mt-1 text-sm text-white/60">“Soliq-servis” Joint-Stock Company</p>
+        </div>
+      </div>
+      <div className="border-t border-white/10 py-5 text-center text-xs text-white/55">
+        © {new Date().getFullYear()} State Tax Committee of Uzbekistan. All rights reserved. Managed via Soliq Mobile Application.
+      </div>
+    </footer>
+  );
 }
