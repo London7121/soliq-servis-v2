@@ -1,0 +1,817 @@
+/*
+ * Tax-Free xodimi guvohnomasi (Figma: Tax-free / Page 1).
+ * Barcha stillar .taxfree-id-card ichida — global klasslar bilan to`qnashmaydi.
+ */
+.taxfree-id-card {
+/* Figma kartasi 276x390 px. Barcha o'lchamlar shu birlikda: calc(N * var(--u)),
+   --u = karta kengligining 1/276 qismi, shuning uchun karta istalgan ekranga moslashadi. */
+
+& {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - var(--header-h, 114px));
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(4, 191, 247, 0.28) 0%, transparent 70%),
+    radial-gradient(50% 45% at 100% 100%, rgba(31, 111, 224, 0.35) 0%, transparent 70%),
+    linear-gradient(160deg, #0b2d7a 0%, #06205c 45%, #021945 100%);
+  color: #fff;
+  font-family: 'Public Sans', 'Montserrat', sans-serif;
+}
+
+/* Fondagi nozik naqsh */
+&::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+.tf-page {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) 16px clamp(32px, 5vw, 64px);
+}
+
+.tf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'status'
+    'stage'
+    'info';
+  gap: 20px;
+  justify-items: center;
+}
+
+@media (min-width: 900px) {
+  .tf-layout {
+    grid-template-columns: minmax(0, 400px) minmax(0, 460px);
+    grid-template-areas:
+      'stage status'
+      'stage info';
+    grid-template-rows: auto 1fr;
+    justify-content: center;
+    column-gap: clamp(32px, 5vw, 64px);
+    row-gap: 16px;
+    align-items: start;
+  }
+}
+
+/* ---------- Holat ---------- */
+
+.tf-status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: rgba(18, 183, 106, 0.12);
+  border: 1px solid rgba(18, 183, 106, 0.45);
+  animation: tf-rise 0.5s ease both;
+}
+
+.tf-status__dot {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #12b76a;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.tf-status__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #12b76a;
+  animation: tf-pulse 2s ease-out infinite;
+}
+
+.tf-status__text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.tf-status__text span {
+  font-size: 13px;
+  color: #a6f4c5;
+}
+
+/* ---------- Aylanadigan karta ---------- */
+
+.tf-stage {
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 400px;
+  animation: tf-rise 0.6s 0.08s ease both;
+}
+
+.tf-flip {
+  position: relative;
+  width: 100%;
+  perspective: 1600px;
+  cursor: pointer;
+  border-radius: 14px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tf-flip:focus-visible {
+  box-shadow: 0 0 0 3px #04bff7;
+}
+
+.tf-flip__inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tf-flip.is-flipped .tf-flip__inner {
+  transform: rotateY(180deg);
+}
+
+.tf-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tf-face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* Yuklanganda karta ustidan bir marta o'tadigan yaltiroq */
+.tf-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.tf-sheen::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 40%;
+  left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-15deg);
+  animation: tf-sheen 1.6s 0.6s ease both;
+}
+
+.tf-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 340px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tf-switch__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #04bff7, #1f6fe0);
+  box-shadow: 0 6px 16px rgba(4, 191, 247, 0.35);
+  transition: transform 0.35s ease;
+}
+
+.tf-switch__thumb.is-right {
+  transform: translateX(100%);
+}
+
+.tf-switch button {
+  position: relative;
+  padding: 9px 8px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tf-switch button.is-active {
+  color: #fff;
+}
+
+.tf-hint {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+/* ---------- Ma'lumot paneli ---------- */
+
+.tf-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 460px;
+  padding: clamp(18px, 3vw, 24px);
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+  animation: tf-rise 0.6s 0.16s ease both;
+}
+
+.tf-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tf-person__photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 3px solid #04bff7;
+  background: #fff;
+}
+
+.tf-person__name {
+  margin: 0;
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.tf-person__role {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7dd8ff;
+}
+
+.tf-details {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tf-details dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tf-details dd {
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tf-details__id {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: rgba(4, 191, 247, 0.16);
+  color: #7dd8ff;
+  font-size: 17px !important;
+  letter-spacing: 1px;
+}
+
+.tf-powers h2 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tf-powers ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tf-powers li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tf-powers li span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #021945;
+  border: 2px solid #04bff7;
+}
+
+.tf-powers li img {
+  width: 20px;
+  height: 20px;
+}
+
+.tf-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tf-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.tf-btn img {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 420px) {
+  .tf-btn {
+    padding: 10px 8px;
+    gap: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+.tf-btn--primary {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #04bff7, #1f6fe0);
+  border-color: transparent;
+  font-size: 15px;
+  box-shadow: 0 10px 24px rgba(4, 191, 247, 0.3);
+}
+
+.tf-btn--primary:hover {
+  background: linear-gradient(135deg, #22c9fa, #2f7cf0);
+}
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-status,
+  .tf-stage,
+  .tf-info,
+  .tf-sheen::after,
+  .tf-status__dot::after {
+    animation: none;
+  }
+
+  .tf-flip__inner,
+  .tf-switch__thumb {
+    transition: none;
+  }
+}
+
+.tf-card-wrap {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.tf-card {
+  --u: calc(100cqw / 276);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 276 / 390;
+  overflow: hidden;
+  background: #f6f9ff;
+  border-radius: calc(10 * var(--u));
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+.tf-card img {
+  display: block;
+  max-width: none;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg--back {
+  left: calc(-1 * var(--u));
+  top: calc(-1 * var(--u));
+  width: calc(278 * var(--u));
+  height: calc(392 * var(--u));
+}
+
+/* Matnlar: Figma'dagi "top" qiymati — matn markazining y koordinatasi */
+.t {
+  position: absolute;
+  margin: 0;
+  transform: translateY(-50%);
+  line-height: normal;
+  color: #223973;
+  font-weight: 700;
+  letter-spacing: calc(0.5 * var(--u));
+  white-space: nowrap;
+}
+
+.line {
+  position: absolute;
+  height: calc(2 * var(--u));
+}
+
+/* ---------- Old tomoni ---------- */
+
+.logo {
+  position: absolute;
+  left: calc(63 * var(--u));
+  top: calc(18 * var(--u));
+  width: calc(150 * var(--u));
+  height: calc(58 * var(--u));
+}
+
+.org-front,
+.org-back {
+  color: #fff;
+  font-size: calc(12 * var(--u));
+  font-weight: 800;
+  letter-spacing: calc(1 * var(--u));
+  text-transform: uppercase;
+}
+
+.org-front {
+  left: 0;
+  right: 0;
+  top: calc(91 * var(--u));
+  text-align: center;
+}
+
+.photo {
+  position: absolute;
+  left: calc(88 * var(--u));
+  top: calc(108 * var(--u));
+  width: calc(100.45 * var(--u));
+  height: calc(123 * var(--u));
+  background: #fff;
+  border-radius: calc(8.2 * var(--u));
+}
+
+.photo__img {
+  position: absolute;
+  left: calc(1 * var(--u));
+  top: calc(3 * var(--u));
+  width: calc(99 * var(--u));
+  height: calc(120 * var(--u));
+  object-fit: cover;
+  object-position: top;
+  border-radius: calc(5 * var(--u));
+}
+
+.photo__frame {
+  position: absolute;
+  left: calc(-1.02 * var(--u));
+  top: calc(-2.05 * var(--u));
+  width: calc(102.8 * var(--u));
+  height: calc(126.74 * var(--u));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.photo__frame img {
+  position: absolute;
+  left: -4.79%;
+  top: -3.33%;
+  width: 109.59%;
+  height: 106.67%;
+}
+
+.name,
+.position,
+.serial {
+  left: 0;
+  right: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.name,
+.position {
+  /* Figma'dagi eng uzun ism ham 244px ichiga sig'adi; sig'masa TS shriftni kichraytiradi */
+  left: calc(16 * var(--u));
+  right: calc(16 * var(--u));
+}
+
+.name {
+  top: calc(252 * var(--u));
+  font-size: calc(var(--fit, 20) * var(--u));
+  font-weight: 800;
+}
+
+.position {
+  top: calc(282.5 * var(--u));
+  font-size: calc(var(--fit, 18) * var(--u));
+}
+
+.serial {
+  top: calc(340.5 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 800;
+}
+
+.line-220 {
+  left: calc(28 * var(--u));
+  top: calc(265 * var(--u));
+  width: calc(220 * var(--u));
+}
+
+.line-166 {
+  left: calc(55 * var(--u));
+  top: calc(298 * var(--u));
+  width: calc(166 * var(--u));
+}
+
+.line-218 {
+  left: calc(29 * var(--u));
+  top: calc(322 * var(--u));
+  width: calc(218 * var(--u));
+}
+
+.pin {
+  position: absolute;
+  left: calc(28 * var(--u));
+  top: calc(305 * var(--u));
+  width: calc(9 * var(--u));
+  height: calc(12 * var(--u));
+}
+
+.post {
+  left: calc(43 * var(--u));
+  top: calc(311 * var(--u));
+  font-size: calc(10 * var(--u));
+  text-transform: uppercase;
+}
+
+/* ---------- Orqa tomoni ---------- */
+
+.org-back {
+  left: calc(14 * var(--u));
+  top: calc(32 * var(--u));
+}
+
+.powers-title {
+  left: calc(14 * var(--u));
+  top: calc(82 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.powers-line {
+  left: calc(14 * var(--u));
+  top: calc(94 * var(--u));
+  width: calc(166 * var(--u));
+}
+
+.badge {
+  position: absolute;
+  left: calc(14 * var(--u));
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  box-sizing: border-box;
+  overflow: hidden;
+  border: calc(2 * var(--u)) solid #04bff7;
+  border-radius: 50%;
+  background: #021945;
+}
+
+.badge img {
+  position: absolute;
+  left: calc(5 * var(--u));
+  top: calc(5 * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  object-fit: cover;
+}
+
+.badge--1 { top: calc(108 * var(--u)); }
+.badge--2 { top: calc(158 * var(--u)); }
+.badge--3 { top: calc(208 * var(--u)); }
+
+.badge--2 img { width: calc(25 * var(--u)); }
+
+.badge--3 img {
+  left: 50%;
+  top: 50%;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+.power {
+  left: calc(62 * var(--u));
+  width: calc(132 * var(--u));
+  font-size: calc(12 * var(--u));
+  white-space: normal;
+}
+
+.power--1 { top: calc(127 * var(--u)); width: calc(152 * var(--u)); }
+.power--2 { top: calc(177 * var(--u)); }
+.power--3 { top: calc(227 * var(--u)); }
+
+.sep {
+  left: calc(62 * var(--u));
+  width: calc(118 * var(--u));
+  height: calc(1 * var(--u));
+}
+
+.sep--1 { top: calc(151 * var(--u)); }
+.sep--2 { top: calc(201 * var(--u)); }
+
+.found-title {
+  left: calc(14 * var(--u));
+  top: calc(279 * var(--u));
+  color: #fff;
+  font-size: calc(10 * var(--u));
+  text-transform: uppercase;
+}
+
+.found-line {
+  left: calc(14 * var(--u));
+  top: calc(287 * var(--u));
+  width: calc(60 * var(--u));
+}
+
+.contact-icon {
+  position: absolute;
+  left: calc(14 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+}
+
+.contact-icon--1 { top: calc(295 * var(--u)); }
+.contact-icon--2 { top: calc(313 * var(--u)); }
+.contact-icon--3 { top: calc(331 * var(--u)); }
+
+.contact {
+  left: calc(32 * var(--u));
+  color: #fff;
+  font-size: calc(8 * var(--u));
+  text-decoration: none;
+}
+
+.contact--1 { top: calc(302.5 * var(--u)); }
+.contact--2 { top: calc(320.5 * var(--u)); }
+.contact--3 { top: calc(338.5 * var(--u)); }
+
+.contacts-box {
+  position: absolute;
+  left: calc(201 * var(--u));
+  top: calc(279 * var(--u));
+  width: calc(61 * var(--u));
+  height: calc(80.52 * var(--u));
+  overflow: hidden;
+  background: #fff;
+  border-radius: calc(4.88 * var(--u));
+}
+
+.contacts-box__qr {
+  position: absolute;
+  left: calc(4.88 * var(--u));
+  top: calc(4.88 * var(--u));
+  width: calc(51.24 * var(--u));
+  height: calc(51.24 * var(--u));
+}
+
+.contacts-box__qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qr-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24%;
+  height: 24%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  padding: 2%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.contacts-box__caption {
+  position: absolute;
+  left: 0;
+  top: calc(69 * var(--u));
+  width: 100%;
+  margin: 0;
+  transform: translateY(-50%);
+  color: #223973;
+  font-size: calc(6.71 * var(--u));
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+}
+
+}
+
+@keyframes tf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tf-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes tf-sheen {
+  to {
+    left: 130%;
+  }
+}
