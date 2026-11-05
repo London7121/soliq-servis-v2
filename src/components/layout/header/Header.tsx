@@ -25,7 +25,7 @@ const NAV_LINKS = [
 ] as const;
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold uppercase tracking-wide transition ${
+  `relative inline-block whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold lowercase transition first-letter:uppercase ${
     isActive
       ? 'text-brand-600 dark:text-brand-400'
       : 'text-ink/75 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-white/5 dark:hover:text-brand-300'
@@ -55,7 +55,7 @@ export function Header() {
     <header ref={headerRef} className="sticky top-0 z-50">
       {/* ── Yuqori ingichka panel ── */}
       <div className="bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 text-white">
-        <div className="container-page flex h-11 items-center justify-between gap-3">
+        <div className="container-page flex h-11 max-w-[1440px] items-center justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
             <a
@@ -95,11 +95,11 @@ export function Header() {
 
       {/* ── Asosiy navigatsiya ── */}
       <div className="border-b border-line/70 bg-surface/85 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/70">
-        <div className="container-page flex h-[72px] items-center justify-between gap-4">
+        <div className="container-page flex h-[72px] max-w-[1440px] items-center justify-between gap-4">
           <Logo />
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Asosiy menyu">
-            <NavLink to="/qr" className={navLinkClass}>
+          <nav className="hidden items-center gap-0.5 min-[1360px]:flex" aria-label="Asosiy menyu">
+            <NavLink to="/qr" className={(s) => `${navLinkClass(s)} !normal-case`}>
               <span className="flex items-center gap-1.5">
                 <QrCode className="size-4" />
                 QR kod
@@ -120,7 +120,7 @@ export function Header() {
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Menu"
-            className="grid size-11 place-items-center rounded-xl border border-line bg-surface text-ink transition hover:border-brand-400 xl:hidden"
+            className="grid size-11 place-items-center rounded-xl border border-line bg-surface text-ink transition hover:border-brand-400 min-[1360px]:hidden"
           >
             <Menu className="size-5" />
           </button>

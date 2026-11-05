@@ -1,3 +1,9 @@
+/*
+ * CSS layer tartibi: antd stillari Tailwind'ning base'idan keyin, lekin utility'lardan oldin —
+ * shunda `className="text-white"` kabi Tailwind klasslari antd stillarini doim bosib o'tadi.
+ */
+@layer theme, base, antd, components, utilities;
+
 @import 'tailwindcss';
 
 /*
@@ -131,6 +137,14 @@
 }
 
 @layer components {
+  /* antd global `a` rangini qo'yadi — havolalar o'z konteyner rangini olsin */
+  a {
+    color: inherit;
+  }
+  a:hover {
+    color: inherit;
+  }
+
   /* Sahifa konteyneri */
   .container-page {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;

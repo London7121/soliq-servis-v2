@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { App as AntApp, ConfigProvider, theme as antTheme } from 'antd';
+import { StyleProvider } from '@ant-design/cssinjs';
 import uzUZ from 'antd/locale/uz_UZ';
 import ruRU from 'antd/locale/ru_RU';
 import enUS from 'antd/locale/en_US';
@@ -41,6 +42,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {/* antd stillari `@layer antd` ichida — Tailwind klasslari bilan to'qnashmaydi */}
+      <StyleProvider layer>
       <ConfigProvider
         locale={ANT_LOCALES[lang]}
         theme={{
@@ -66,6 +69,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       >
         <AntApp>{children}</AntApp>
       </ConfigProvider>
+      </StyleProvider>
       <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
     </QueryClientProvider>
   );

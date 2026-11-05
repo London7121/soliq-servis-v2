@@ -2,6 +2,10 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { HttpsProxyAgent } from 'https-proxy-agent';
+
+/** Kompyuter korporativ proxy orqali internetga chiqsa (HTTPS_PROXY), dev proxy ham shundan foydalanadi */
+const outboundProxy = process.env.HTTPS_PROXY || process.env.https_proxy;
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -14,6 +18,15 @@ export default defineConfig({
   server: {
     port: 4200,
     open: true,
+    proxy: {
+      // Dev rejimda API so'rovlari shu proxy orqali (src/config/env.ts ga qarang)
+      '/api/v1': {
+        target: 'https://soliq-servis.uz',
+        changeOrigin: true,
+        secure: true,
+        agent: outboundProxy ? new HttpsProxyAgent(outboundProxy) : undefined,
+      },
+    },
   },
   build: {
     target: 'es2023',

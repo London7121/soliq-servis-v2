@@ -3,6 +3,7 @@ import { createBrowserRouter, redirect, type LoaderFunctionArgs, type RouteObjec
 import { RootLayout } from '@/app/layouts/RootLayout';
 import { MainLayout } from '@/app/layouts/MainLayout';
 import { RouteError } from '@/components/system/RouteError';
+import { FullScreenLoader } from '@/components/ui/FullScreenLoader';
 import { useAuthStore } from '@/stores/auth.store';
 
 /**
@@ -136,6 +137,7 @@ export const router = createBrowserRouter([
   {
     element: <RootLayout />,
     errorElement: <RouteError />,
+    hydrateFallbackElement: <FullScreenLoader />,
     children: [
       { path: 'en', ...page(() => import('@/app/layouts/EnglishLayout')), children: englishRoutes },
       {
