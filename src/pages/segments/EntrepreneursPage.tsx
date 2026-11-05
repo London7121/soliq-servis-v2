@@ -1,4 +1,5 @@
-// TODO: ko'chirilmoqda
+import { SegmentPage } from './SegmentPage';
+
 export default function EntrepreneursPage() {
-  return <div className="container-page py-16 text-center text-muted">EntrepreneursPage</div>;
+  return <SegmentPage segmentTitle="NAV.ENTREPRENEURS" />;
 }

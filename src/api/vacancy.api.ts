@@ -21,9 +21,11 @@ export interface VacancyApplyPayload {
   fathername: string;
   birth_date: string;
   phone_number: string;
-  pinfl: number;
+  pinfl: string | number;
   file_url: string;
   vacancy_id: number;
+  /** Qo'shimcha: arizadagi lavozim nomi va JSHSHIR */
+  info?: { vacancy_title: string; pinfl: string };
 }
 
 export interface VacancyApplication {
