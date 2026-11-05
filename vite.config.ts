@@ -24,7 +24,7 @@ export default defineConfig({
         target: 'https://soliq-servis.uz',
         changeOrigin: true,
         secure: true,
-        agent: outboundProxy ? new HttpsProxyAgent(outboundProxy) : undefined,
+        agent: outboundProxy ? new HttpsProxyAgent(outboundProxy, { keepAlive: true, maxSockets: 4 }) : undefined,
       },
     },
   },
