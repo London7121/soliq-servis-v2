@@ -1,0 +1,9 @@
+node_modules
+dist
+legacy
+.git
+.angular
+.vscode
+*.log
+.env.local
+.env.*.local

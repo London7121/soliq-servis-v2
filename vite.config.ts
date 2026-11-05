@@ -37,8 +37,13 @@ export default defineConfig({
         advancedChunks: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ },
-            { name: 'antd', test: /node_modules[\\/](antd|@ant-design|rc-[^\\/]+|@rc-component)[\\/]/ },
             { name: 'query', test: /node_modules[\\/](@tanstack|axios|zustand|i18next|react-i18next)[\\/]/ },
+            // antd'ning umumiy yadrosi (stil tizimi, ikonkalar, rc-*) — komponentlarning o'zi sahifalar bo'yicha bo'linadi
+            { name: 'antd-core', test: /node_modules[\\/](@ant-design|@rc-component|rc-[^\\/]+)[\\/]/ },
+            {
+              name: 'antd-base',
+              test: /node_modules[\\/]antd[\\/]es[\\/](_util|config-provider|theme|style|locale|button|app|message|notification|modal|skeleton|tooltip|dropdown|menu|drawer|collapse|watermark|space|grid|form|input)[\\/]/,
+            },
           ],
         },
       },
