@@ -27,7 +27,7 @@ function Description({ video }: { video: EnVideo }) {
   return (
     <div className="mt-3">
       {/* dir="auto" — arabcha matn o'ngdan chapga yoziladi */}
-      <p dir="auto" className={`leading-relaxed whitespace-pre-line text-ink/85 ${expanded ? '' : 'line-clamp-4'}`}>
+      <p dir="auto" className={`text-sm leading-relaxed whitespace-pre-line text-ink/80 ${expanded ? '' : 'line-clamp-3'}`}>
         {body}
       </p>
       <button type="button" onClick={() => setExpanded((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-sky-600 hover:underline">
