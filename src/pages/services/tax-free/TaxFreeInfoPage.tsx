@@ -1,6 +1,7 @@
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { DocumentCards, Section } from '@/components/landing/Blocks';
 import { Reveal } from '@/components/ui/Reveal';
+import { AppVideo } from '@/components/media/AppVideo';
 
 const HERO = {
   title: 'Tax Free — a pleasant bonus for your journey!',
@@ -105,7 +106,9 @@ export default function TaxFreeInfoPage() {
       </Section>
 
       <Section>
-        <video src={MAIN_VIDEO} controls playsInline preload="metadata" className="mx-auto aspect-video w-full max-w-5xl rounded-[var(--radius-card)] bg-black shadow-[var(--shadow-card)]" />
+        <div className="mx-auto max-w-5xl">
+          <AppVideo src={MAIN_VIDEO} title="Tax Free" />
+        </div>
       </Section>
 
       <Section

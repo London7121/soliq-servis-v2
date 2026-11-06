@@ -3,6 +3,7 @@ import { ArrowUpRight, FileText, Sun } from 'lucide-react';
 import { ServiceHero, Section } from '@/components/landing/Blocks';
 import { TransHtml } from '@/components/ui/TransHtml';
 import { Reveal } from '@/components/ui/Reveal';
+import { AppVideo } from '@/components/media/AppVideo';
 
 const PROGRAMS = [
   {
@@ -58,7 +59,9 @@ export default function TaxpayPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {PROGRAMS.map((p, i) => (
             <Reveal key={p.title} delay={i * 80} className="card flex flex-col overflow-hidden">
-              <video src={p.video} controls preload="metadata" className="aspect-video w-full bg-black" title={t(p.title)} />
+              <div className="p-3 pb-0">
+                <AppVideo src={p.video} title={t(p.title)} />
+              </div>
               <div className="flex flex-1 flex-col p-6">
                 <h2 className="mb-2 text-xl font-extrabold">{t(p.title)}</h2>
                 <p className="mb-5 text-muted">{t(p.desc)}</p>
@@ -100,10 +103,7 @@ export default function TaxpayPage() {
             </ul>
           </div>
           <div>
-            <video controls preload="metadata" className="w-full rounded-2xl bg-black shadow-xl">
-              <source src={SOLAR.video} type="video/mp4" />
-              {t('TAXPAY.VIDEO_NOT_SUPPORTED')}
-            </video>
+            <AppVideo src={SOLAR.video} title={t('TAXPAY.SOLAR.TITLE')} />
             <a
               href={SOLAR.moreLink}
               target="_blank"

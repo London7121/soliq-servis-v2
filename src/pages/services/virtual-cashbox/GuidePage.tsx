@@ -1,10 +1,9 @@
-import { useState } from 'react';
-import { Download, FileText, Play, Video } from 'lucide-react';
+import { Download, FileText, Video } from 'lucide-react';
+import { AppVideo } from '@/components/media/AppVideo';
 import { VK_GUIDES } from '@/data/virtual-cashbox';
 import { VkSubPage } from './VkSubPage';
 
 export default function GuidePage() {
-  const [playing, setPlaying] = useState(false);
   const { pdf, video } = VK_GUIDES;
 
   return (
@@ -35,22 +34,8 @@ export default function GuidePage() {
         {/* Video */}
         <article className="card flex flex-col p-6">
           <Badge Icon={Video} text="Video qo‘llanma" />
-          <div className="relative my-5 aspect-video overflow-hidden rounded-2xl bg-black">
-            {playing ? (
-              <video src={video.url} controls autoPlay playsInline className="size-full" />
-            ) : (
-              <button type="button" onClick={() => setPlaying(true)} className="group size-full" aria-label="Play video">
-                <img src={video.poster} alt={video.title} className="size-full object-cover opacity-80" />
-                <span className="absolute inset-0 grid place-items-center">
-                  <span className="grid size-16 place-items-center rounded-full bg-white/90 text-brand-700 shadow-xl transition group-hover:scale-110">
-                    <Play className="ml-1 size-7 fill-current" />
-                  </span>
-                </span>
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-left font-semibold text-white">
-                  {video.title}
-                </span>
-              </button>
-            )}
+          <div className="my-5">
+            <AppVideo src={video.url} poster={video.poster} title={video.title} />
           </div>
           <p className="mb-5 flex-1 text-muted">{video.description}</p>
           <DownloadButton href={video.url} text="Videoni yuklab olish" download={video.title} />

@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Collapse, Image } from 'antd';
-import { CheckCircle2, Download, ExternalLink, FileText, Globe, MessageCircle, Phone, Play, Send, type LucideIcon } from 'lucide-react';
+import { CheckCircle2, Download, ExternalLink, FileText, Globe, MessageCircle, Phone, Send, type LucideIcon } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
+import { AppVideo } from '@/components/media/AppVideo';
 
 /**
  * Xizmat sahifalarining umumiy bloklari (ESF, Virtual kassa, Soliq App, Tax Free ...).
@@ -86,25 +87,9 @@ export function StepsGallery({ steps }: { steps: { img?: string; text: string }[
   );
 }
 
-/** Poster bosilgandagina yuklanadigan video */
+/** Poster bilan video — Video.js player (components/media/AppVideo) */
 export function PosterVideo({ src, poster, title }: { src: string; poster?: string; title?: string }) {
-  const [playing, setPlaying] = useState(false);
-  return (
-    <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-black shadow-[var(--shadow-card)]">
-      {playing || !poster ? (
-        <video src={src} controls autoPlay={playing} playsInline preload="metadata" className="size-full" title={title} />
-      ) : (
-        <button type="button" onClick={() => setPlaying(true)} className="group size-full" aria-label="Play video">
-          <img src={poster} alt="" className="size-full object-cover" />
-          <span className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/35">
-            <span className="grid size-20 place-items-center rounded-full bg-white/95 text-brand-700 shadow-2xl transition group-hover:scale-110">
-              <Play className="ml-1 size-9 fill-current" />
-            </span>
-          </span>
-        </button>
-      )}
-    </div>
-  );
+  return <AppVideo src={src} poster={poster} title={title} />;
 }
 
 /** Yuklab olinadigan hujjatlar kartochkalari (PDF / DOCX) */
