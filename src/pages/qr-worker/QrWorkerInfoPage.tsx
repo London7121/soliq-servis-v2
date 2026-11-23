@@ -5,6 +5,7 @@ import { BadgeCheck, CircleX } from 'lucide-react';
 import { fetchStaticJson } from '@/api/external.api';
 import { formatDate } from '@/lib/format';
 import { TaxfreeIdCard, type TaxfreeWorker } from '@/components/taxfree/TaxfreeIdCard';
+import { Girih } from '@/components/ui/Ornament';
 
 /** Oddiy xodim guvohnomasi (public/assets/data/workers.json) */
 interface WorkerInfo {
@@ -68,25 +69,26 @@ function WorkerCertificate({ worker: w }: { worker: WorkerInfo }) {
   return (
     <article className="relative animate-fade-up overflow-hidden rounded-[calc(var(--radius-card)+8px)] border border-line bg-surface shadow-[var(--shadow-card-hover)]">
       {/* Xavfsizlik naqshi */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(37,99,235,0.08)_1px,transparent_1px)] [background-size:16px_16px]" />
+      <Girih className="text-brand-900/[0.06]" fade="none" size={56} />
 
-      <header className="relative flex items-center gap-4 bg-gradient-to-r from-brand-800 to-brand-600 p-5 text-white">
+      <header className="relative flex items-center gap-4 overflow-hidden bg-brand-900 p-5 text-white">
+        <Girih className="text-white/[0.08]" fade="left" size={56} />
         <img src={w.organizationLogoUrl} alt="" className="size-14 rounded-full bg-white p-1" />
         <div>
-          <h1 className="text-xl font-extrabold">{w.organizationName}</h1>
+          <h1 className="text-xl font-semibold">{w.organizationName}</h1>
           <p className="text-sm text-white/80">{w.organizationSubtitle}</p>
         </div>
       </header>
-      <p className="relative bg-amber-400 py-1.5 text-center text-sm font-bold tracking-widest text-amber-950 uppercase">Xizmat guvohnomasi</p>
+      <p className="relative bg-tilla-400 py-1.5 text-center text-sm font-bold tracking-widest text-tilla-950 uppercase">Xizmat guvohnomasi</p>
 
       <div className="relative grid gap-6 p-6 sm:grid-cols-[200px_1fr]">
         <div className="flex flex-col items-center gap-3">
-          <div className="overflow-hidden rounded-2xl ring-4 ring-brand-100 [&_img]:!w-[200px] [&_img]:object-cover">
+          <div className="overflow-hidden rounded-xl ring-4 ring-brand-100 [&_img]:!w-[200px] [&_img]:object-cover">
             <Image src={w.photoUrl} alt="Xodim rasmi" />
           </div>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ${
-              expired ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'
+              expired ? 'bg-red-100 text-red-700' : 'bg-firuza-100 text-firuza-700'
             }`}
           >
             {expired ? <CircleX className="size-4" /> : <BadgeCheck className="size-4" />}
@@ -94,7 +96,7 @@ function WorkerCertificate({ worker: w }: { worker: WorkerInfo }) {
           </span>
         </div>
         <dl className="space-y-4">
-          <Row label="F.I.O." value={<span className="text-xl font-extrabold">{fullName}</span>} />
+          <Row label="F.I.O." value={<span className="text-xl font-bold">{fullName}</span>} />
           <Row label="Lavozimi" value={w.position} />
           <div className="grid gap-4 sm:grid-cols-2">
             <Row label="Guvohnoma raqami" value={<span className="font-mono font-bold">{w.certificateNumber}</span>} />

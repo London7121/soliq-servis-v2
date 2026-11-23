@@ -11,6 +11,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useThemeStore } from '@/stores/theme.store';
 import { useLanguageStore } from '@/stores/language.store';
+import { useA11yStore } from '@/stores/a11y.store';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -35,6 +36,8 @@ const DAYJS_LOCALES = { uz: 'uz-latn', ru: 'ru', en: 'en' } as const;
 export function AppProviders({ children }: { children: ReactNode }) {
   const theme = useThemeStore((s) => s.theme);
   const lang = useLanguageStore((s) => s.lang);
+  // Maxsus imkoniyatlar: shrift kattalashganda antd komponentlari ham mos kattalashsin
+  const fontScale = useA11yStore((s) => s.fontScale);
 
   useEffect(() => {
     dayjs.locale(DAYJS_LOCALES[lang]);
@@ -50,20 +53,27 @@ export function AppProviders({ children }: { children: ReactNode }) {
           algorithm: theme === 'dark' ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm,
           cssVar: { key: 'soliq' },
           token: {
-            colorPrimary: '#2563eb',
-            colorInfo: '#2563eb',
-            borderRadius: 10,
+            colorPrimary: theme === 'dark' ? '#5f83c6' : '#2c4f99',
+            colorInfo: theme === 'dark' ? '#5f83c6' : '#2c4f99',
+            colorSuccess: '#168a7e',
+            colorWarning: '#d2a23b',
+            borderRadius: 8,
             fontFamily: 'var(--font-sans)',
+            fontSize: Math.round((14 * fontScale) / 100),
             colorBgLayout: 'transparent',
-            ...(theme === 'dark' && { colorBgContainer: '#111a2e', colorBgElevated: '#17223a' }),
+            colorText: theme === 'dark' ? '#e7e9f0' : '#14192b',
+            colorBorder: theme === 'dark' ? '#2b375a' : '#d9d3c4',
+            colorBorderSecondary: theme === 'dark' ? '#222c47' : '#e4dfd3',
+            ...(theme === 'dark' && { colorBgContainer: '#10172b', colorBgElevated: '#161f38' }),
           },
           components: {
-            Button: { controlHeight: 40, fontWeight: 600, primaryShadow: 'none' },
-            Input: { controlHeight: 42 },
-            Select: { controlHeight: 42 },
-            DatePicker: { controlHeight: 42 },
-            Table: { headerBg: theme === 'dark' ? '#17223a' : '#f8fafc' },
-            Modal: { borderRadiusLG: 20 },
+            Button: { controlHeight: 42, fontWeight: 600, primaryShadow: 'none', defaultShadow: 'none' },
+            Input: { controlHeight: 44, activeShadow: '0 0 0 3px rgba(44,79,153,0.12)' },
+            Select: { controlHeight: 44 },
+            DatePicker: { controlHeight: 44 },
+            Table: { headerBg: theme === 'dark' ? '#161f38' : '#f3f0e8', headerColor: theme === 'dark' ? '#e7e9f0' : '#14192b' },
+            Modal: { borderRadiusLG: 14 },
+            Collapse: { headerBg: 'transparent' },
           },
         }}
       >

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { usePublicAds } from '@/queries/content.queries';
 import { useLanguageStore } from '@/stores/language.store';
 import { isImageUrl, pickLocalized } from '@/lib/localize';
+import { SectionTitle } from '@/components/ui/PageHero';
 
 /**
  * "Bizning hamkorlar" — backenddagi reklama bannerlari cheksiz aylanuvchi lentada.
@@ -42,8 +43,8 @@ export function PartnersMarquee() {
   const duration = Math.max(20, ads.length * 5);
 
   return (
-    <section className="container-page mt-20">
-      <h2 className="mb-6 text-2xl font-extrabold text-ink md:text-3xl">{t('ADS.TITLE')}</h2>
+    <section className="container-page mt-10">
+      <SectionTitle title={t('ADS.TITLE')} className="!mb-8" />
       <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <div
           ref={trackRef}
@@ -52,14 +53,19 @@ export function PartnersMarquee() {
         >
           {loop.map((ad, i) => {
             const card = (
-              <img src={ad.image} alt="" loading="lazy" className="h-28 w-48 object-contain p-3 sm:h-32 sm:w-56" />
+              <img
+                src={ad.image}
+                alt=""
+                loading="lazy"
+                className="h-28 w-48 object-contain p-4 grayscale-[60%] transition duration-300 group-hover:grayscale-0 sm:h-32 sm:w-56"
+              />
             );
             return (
               <div
                 key={`${ad.id}-${i}`}
                 data-id={i < ads.length ? ad.id : undefined}
                 aria-hidden={i >= ads.length}
-                className="card grid shrink-0 place-items-center transition hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+                className="card group grid shrink-0 place-items-center transition hover:border-tilla-300 hover:shadow-[var(--shadow-card-hover)]"
               >
                 {ad.url ? (
                   <a href={ad.url} target="_blank" rel="noopener noreferrer" tabIndex={i >= ads.length ? -1 : 0}>

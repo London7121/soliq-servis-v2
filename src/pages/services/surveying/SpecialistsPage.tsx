@@ -5,11 +5,13 @@ import { SubPage } from '@/components/landing/SubPage';
 import { Reveal } from '@/components/ui/Reveal';
 import { SURVEYING_SPECIALISTS, type SurveyingSpecialist } from '@/data/surveying';
 import { ApplyButton } from './SurveyingServicesPage';
+import { useTranslation } from 'react-i18next';
 
 /** Ichki raqamga markaziy raqam orqali: "," — ulangandan keyin pauza, so'ng ichki raqam */
 const dialHref = (s: SurveyingSpecialist) => `tel:${s.centrall_phone.replace(/\s+/g, '')},${s.phone}`;
 
 export default function SpecialistsPage() {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState<SurveyingSpecialist | null>(null);
 
   return (
@@ -38,7 +40,7 @@ export default function SpecialistsPage() {
                   ))}
                 </div>
                 <div className="mt-auto flex items-center justify-between">
-                  <span className="text-sm font-semibold text-amber-600">{item.experience}</span>
+                  <span className="text-sm font-semibold text-tilla-600">{item.experience}</span>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
                     <Info className="size-4" />
                     Batafsil
@@ -50,19 +52,19 @@ export default function SpecialistsPage() {
         ))}
       </div>
 
-      <Modal open={!!selected} onCancel={() => setSelected(null)} footer={null} title="Mutaxassis haqida" width={520} centered>
+      <Modal open={!!selected} onCancel={() => setSelected(null)} footer={null} title={t('UI.SPECIALIST_ABOUT')} width={520} centered>
         {selected && (
           <div className="space-y-4 pt-2">
             <div className="flex items-center gap-4">
-              <img src={selected.image} alt={selected.fullName} className="size-20 rounded-2xl object-cover object-top" />
+              <img src={selected.image} alt={selected.fullName} className="size-20 rounded-xl object-cover object-top" />
               <div>
                 <p className="text-lg leading-snug font-bold">{selected.fullName}</p>
                 <p className="text-sm text-muted">{selected.position}</p>
               </div>
             </div>
-            <InfoRow Icon={GraduationCap} label="Ta’lim" text={selected.education} />
-            <InfoRow Icon={Briefcase} label="Ish tajribasi" text={selected.workExperience} />
-            <InfoRow Icon={MapPin} label="Hududlar" text={selected.regions.join(', ')} />
+            <InfoRow Icon={GraduationCap} label={t('UI.EDUCATION')} text={selected.education} />
+            <InfoRow Icon={Briefcase} label={t('UI.EXPERIENCE')} text={selected.workExperience} />
+            <InfoRow Icon={MapPin} label={t('UI.REGIONS')} text={selected.regions.join(', ')} />
             <a href={dialHref(selected)}>
               <Button type="primary" size="large" block icon={<Phone className="size-4" />}>
                 {selected.centrall_phone} ({selected.phone})

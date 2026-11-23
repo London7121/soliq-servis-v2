@@ -1,9 +1,5 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal } from 'antd';
-import { MapPin, Phone } from 'lucide-react';
-import { PersonPhoto } from '@/components/ui/PersonPhoto';
-import { SectionHeading } from './SectionHeading';
+import { PeopleDirectory, type Person } from '../components/PeopleDirectory';
 
 /**
  * Markaziy apparat. Tartib — rahbariyat tasdiqlagan tartib.
@@ -36,42 +32,13 @@ const PEOPLE: { key: string; img?: string }[] = [
 
 export default function HqSection() {
   const { t } = useTranslation();
-  const [active, setActive] = useState<(typeof PEOPLE)[number] | null>(null);
-
-  return (
-    <>
-      <SectionHeading title={t('HQ.TITLE')} />
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {PEOPLE.map((person) => (
-          <button key={person.key} type="button" onClick={() => setActive(person)} className="card card-hover group overflow-hidden text-left">
-            <PersonPhoto src={person.img} name={t(`HQ.${person.key}.NAME`)} className="aspect-[4/3] w-full" />
-            <div className="p-5">
-              <h3 className="leading-snug font-bold">{t(`HQ.${person.key}.NAME`)}</h3>
-              <p className="mt-1 text-sm text-muted">{t(`HQ.${person.key}.ROLE`)}</p>
-              <span className="mt-3 inline-block text-sm font-semibold text-brand-600 group-hover:underline">{t('COMMON.DETAILS')}</span>
-            </div>
-          </button>
-        ))}
-      </div>
-
-      <Modal open={!!active} onCancel={() => setActive(null)} footer={null} width={760} centered title={active ? t(`HQ.${active.key}.NAME`) : ''}>
-        {active && (
-          <div className="grid gap-6 pt-2 sm:grid-cols-[240px_1fr]">
-            <PersonPhoto src={active.img} name={t(`HQ.${active.key}.NAME`)} className="aspect-[4/5] w-full rounded-2xl" />
-            <div className="space-y-4">
-              <h4 className="text-lg font-bold">{t(`HQ.${active.key}.ROLE`)}</h4>
-              <p className="flex items-center gap-2.5">
-                <Phone className="size-4 text-brand-600" />
-                {t(`HQ.${active.key}.PHONE`)}
-              </p>
-              <p className="flex items-center gap-2.5">
-                <MapPin className="size-4 text-brand-600" />
-                {t(`HQ.${active.key}.ADDRESS`)}
-              </p>
-            </div>
-          </div>
-        )}
-      </Modal>
-    </>
-  );
+  const people: Person[] = PEOPLE.map((p) => ({
+    key: p.key,
+    img: p.img,
+    name: t(`HQ.${p.key}.NAME`),
+    role: t(`HQ.${p.key}.ROLE`),
+    phone: t(`HQ.${p.key}.PHONE`),
+    address: t(`HQ.${p.key}.ADDRESS`),
+  }));
+  return <PeopleDirectory people={people} />;
 }

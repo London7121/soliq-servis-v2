@@ -31,11 +31,11 @@ export default function PurchaseOfSharesSection() {
         <ol className="space-y-4">
           {CONDITIONS.map((c) => (
             <li key={c.num} className="flex gap-3">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">{c.num}</span>
+              <span className="w-8 shrink-0 font-display text-2xl leading-none text-tilla-500 tabular-nums">{String(c.num).padStart(2, '0')}</span>
               <div className="flex-1">
                 <p>{c.text}</p>
                 {c.sub && (
-                  <ul className="mt-3 space-y-2 border-l-2 border-line pl-4">
+                  <ul className="mt-3 space-y-2 border-l border-tilla-300 pl-4 dark:border-tilla-500/40">
                     {c.sub.map((s) => (
                       <li key={s.letter} className="text-ink/85">
                         <b>{s.letter})</b> {s.text}
@@ -48,8 +48,8 @@ export default function PurchaseOfSharesSection() {
           ))}
         </ol>
         <p>“Soliq-servis” AJning o‘z aksiyalarini sotib olishi mustaqil yoki qimmatli qog‘ozlar bozori ishtirokchilari (brokerlar) orqali amalga oshiriladi.</p>
-        <p className="flex gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-4 font-semibold text-brand-800 dark:border-brand-800 dark:bg-brand-500/5 dark:text-brand-200">
-          <Info className="size-5 shrink-0" />
+        <p className="flex gap-3 rounded-lg border-l-[3px] border-tilla-400 bg-tilla-50 p-4 font-semibold text-tilla-900 dark:bg-tilla-500/10 dark:text-tilla-100">
+          <Info className="size-5 shrink-0 text-tilla-600 dark:text-tilla-300" />
           Hozirgi vaqtda jamiyat joylashtirilgan aksiyalarni sotib olmaydi (qaytarmaydi).
         </p>
       </div>

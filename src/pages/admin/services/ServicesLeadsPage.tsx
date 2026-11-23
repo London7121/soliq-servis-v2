@@ -147,7 +147,7 @@ function LeadDrawer({ id, onClose }: { id: number | null; onClose: () => void })
             <Descriptions.Item label="Yangilangan">{formatDateTime(lead.updated_at)}</Descriptions.Item>
           </Descriptions>
 
-          <div className="space-y-3 rounded-2xl border border-slate-200 p-4">
+          <div className="space-y-3 rounded-xl border border-line p-4">
             <p className="font-semibold">Statusni o‘zgartirish</p>
             <Select value={status} onChange={setStatus} options={STATUS_OPTIONS} className="w-full" />
             <Input.TextArea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Izoh" />

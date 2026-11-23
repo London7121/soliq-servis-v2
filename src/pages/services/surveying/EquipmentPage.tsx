@@ -8,7 +8,7 @@ export default function EquipmentPage() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {SURVEYING_EQUIPMENT.map((item, i) => (
           <Reveal key={item.title} delay={i * 60} className="card card-hover overflow-hidden">
-            <div className="grid aspect-[4/3] place-items-center bg-gradient-to-br from-slate-50 to-slate-100 p-6 dark:from-white/5 dark:to-white/0">
+            <div className="grid aspect-[4/3] place-items-center bg-surface-2 p-6">
               <img src={item.image} alt={item.title} loading="lazy" className="max-h-full object-contain transition duration-500 hover:scale-105" />
             </div>
             <div className="p-6">

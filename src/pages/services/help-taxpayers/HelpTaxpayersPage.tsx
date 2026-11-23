@@ -55,11 +55,11 @@ export default function HelpTaxpayersPage() {
           <AccountingTariffs />
         ) : (
           <section>
-            <h2 className="mb-6 text-2xl font-extrabold">{t('HELP.SERVICES_TITLE')}</h2>
+            <h2 className="mb-6 text-2xl font-semibold">{t('HELP.SERVICES_TITLE')}</h2>
             <div className="grid gap-3 md:grid-cols-2">
               {HELP_BLOCKS.map((block, i) => (
                 <Reveal key={block.id} delay={Math.min(i, 8) * 30} className="card flex gap-4 p-5">
-                  <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-emerald-500" />
+                  <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-firuza-500" />
                   <div>
                     <h3 className="leading-snug font-semibold">{t(`HELP.BLOCK${block.id}.TITLE`)}</h3>
                     {block.items && (

@@ -1,8 +1,10 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Mail, MapPin, Phone, Headset } from 'lucide-react';
+import { ArrowLeft, Mail, MapPin, Phone, Headset, Smartphone } from 'lucide-react';
+import { promptInstall, subscribeInstall } from '@/lib/pwa';
 import { SocialLinks } from '@/components/ui/SocialLinks';
+import { Girih, OrnamentRule } from '@/components/ui/Ornament';
 
 /** Tax-Free sahifalarida footerda Tax-Free aloqa ma'lumotlari ko'rsatiladi */
 const CONTACTS = {
@@ -49,19 +51,23 @@ export function Footer() {
   const counterUrl = useWwwUzCounter();
 
   return (
-    <footer className="relative mt-20 overflow-hidden bg-gradient-to-br from-brand-950 via-[#0d1b3d] to-brand-900 text-white">
-      <div className="pointer-events-none absolute -top-40 -right-40 size-96 rounded-full bg-brand-500/20 blur-3xl" />
-      <div className="container-page relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1.2fr]">
+    <footer className="relative mt-24 overflow-hidden bg-brand-950 text-white">
+      <Girih className="text-white/[0.045]" fade="radial" size={96} />
+      {/* tilla hoshiya */}
+      <div aria-hidden className="relative h-[3px] bg-gradient-to-r from-tilla-500 via-tilla-300 to-tilla-500" />
+
+      <div className="container-page relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_1.2fr]">
         {!isTaxFree && (
           <div>
-            <Link to="/" className="mb-5 flex items-center gap-3">
+            <Link to="/" className="mb-6 flex items-center gap-3">
               <img src="/assets/images/icons/logo.svg" alt="" className="size-11" />
-              <span className="flex flex-col leading-tight">
-                <span className="font-display text-lg font-extrabold">{t('HEADER.LOGO')}</span>
-                <span className="text-xs text-white/60">{t('HEADER.LOGOC')}</span>
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-xl font-semibold">{t('HEADER.LOGO')}</span>
+                <span className="mt-1 text-[0.68rem] tracking-[0.14em] text-white/55 uppercase">{t('HEADER.LOGOC')}</span>
               </span>
             </Link>
-            <ul className="space-y-2.5 text-sm text-white/75">
+            <OrnamentRule className="mb-6" />
+            <ul className="space-y-3 text-sm text-white/75">
               <FooterLink to="/open-data/awards">{t('FOOTER.ABOUT')}</FooterLink>
               <FooterLink to="/">{t('FOOTER.LINKS.HOME')}</FooterLink>
               <FooterLink to="/all-services">{t('FOOTER.LINKS.SERVICES')}</FooterLink>
@@ -71,30 +77,30 @@ export function Footer() {
         )}
 
         <div>
-          <h4 className="mb-5 text-base font-bold">{t('FOOTER.CONTACTS')}</h4>
-          <ul className="space-y-3 text-sm text-white/80">
-            <li className="font-semibold text-white">{t('FOOTER.COMPANY')}</li>
-            <li className="flex gap-2.5">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-brand-300" />
+          <FooterHeading>{t('FOOTER.CONTACTS')}</FooterHeading>
+          <ul className="space-y-4 text-sm text-white/80">
+            <li className="font-display text-base font-semibold text-white">{t('FOOTER.COMPANY')}</li>
+            <li className="flex gap-3">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-tilla-300" />
               {t('FOOTER.ADDRESS')}
             </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="size-4 shrink-0 text-brand-300" />
-              <a href={`mailto:${contacts.email}`} className="hover:text-white">
+            <li className="flex items-center gap-3">
+              <Mail className="size-4 shrink-0 text-tilla-300" />
+              <a href={`mailto:${contacts.email}`} className="transition hover:text-tilla-200">
                 {contacts.email}
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Phone className="size-4 shrink-0 text-brand-300" />
-              <a href={`tel:${contacts.phone}`} className="hover:text-white">
+            <li className="flex items-center gap-3">
+              <Phone className="size-4 shrink-0 text-tilla-300" />
+              <a href={`tel:${contacts.phone}`} className="transition hover:text-tilla-200">
                 {contacts.phone}
               </a>
             </li>
             {!isTaxFree && (
-              <li className="flex items-center gap-2.5">
-                <Headset className="size-4 shrink-0 text-brand-300" />
+              <li className="flex items-center gap-3">
+                <Headset className="size-4 shrink-0 text-tilla-300" />
                 {t('FOOTER.CALLCENTER')}
-                <a href="tel:+998712023282" className="font-bold text-white">
+                <a href="tel:+998712023282" className="font-display text-lg font-semibold text-tilla-200 hover:text-tilla-100">
                   1198
                 </a>
               </li>
@@ -102,21 +108,28 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="space-y-6">
-          <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-            <a href={contacts.qrLink} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-xl bg-white p-1.5">
+        <div className="space-y-7">
+          <a
+            href={contacts.qrLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-tilla-400/50"
+          >
+            <span className="shrink-0 rounded-lg bg-white p-1.5">
               <img src={contacts.qrImage} alt="QR" className="size-24" loading="lazy" />
-            </a>
-            <div>
-              <p className="mb-2 text-sm font-semibold">{t('QR_PAGE.DESCRIPTION')}</p>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs">
-                <ArrowLeft className="size-3.5" />
+            </span>
+            <span>
+              <span className="mb-2 block text-sm font-medium">{t('QR_PAGE.DESCRIPTION')}</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-tilla-300">
+                <ArrowLeft className="size-3.5 transition group-hover:-translate-x-1" />
                 {t('QR_PAGE.CLICK')}
               </span>
-            </div>
-          </div>
+            </span>
+          </a>
 
           <SocialLinks />
+
+          <InstallButton />
 
           <div className="flex gap-3">
             <StoreBadge href="https://apps.apple.com/uz/app/soliq/id1518038410" label="App Store" />
@@ -126,15 +139,15 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-center text-xs text-white/60 sm:flex-row sm:text-left">
+        <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-center text-xs text-white/55 sm:flex-row sm:text-left">
           <p>
-            Sayt materiallaridan to‘liq yoki qisman foydalanilganda{' '}
-            <a href="https://soliq-servis.uz" target="_blank" rel="noopener" className="font-semibold text-white/85 hover:text-white">
+            © {new Date().getFullYear()} {t('FOOTER.COMPANY')}. {t('UI.COPYRIGHT_1')}{' '}
+            <a href="https://soliq-servis.uz" target="_blank" rel="noopener" className="font-semibold text-white/80 hover:text-tilla-200">
               soliq-servis.uz
             </a>{' '}
-            veb-sayti manzili ko‘rsatilishi shart
+            {t('UI.COPYRIGHT_2')}
           </p>
-          <a href="https://www.uz/ru/res/visitor/index?id=48134" target="_top" rel="noopener" className="shrink-0 opacity-80 hover:opacity-100">
+          <a href="https://www.uz/ru/res/visitor/index?id=48134" target="_top" rel="noopener" className="shrink-0 opacity-70 hover:opacity-100">
             <img src={counterUrl} width={88} height={31} alt="Топ рейтинг www.uz" />
           </a>
         </div>
@@ -143,10 +156,15 @@ export function Footer() {
   );
 }
 
+function FooterHeading({ children }: { children: React.ReactNode }) {
+  return <h4 className="mb-6 font-sans text-xs font-semibold tracking-[0.16em] text-tilla-300 uppercase">{children}</h4>;
+}
+
 function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link to={to} className="transition hover:pl-1 hover:text-white">
+      <Link to={to} className="group inline-flex items-center gap-2 transition hover:text-white">
+        <span aria-hidden className="size-1 rotate-45 bg-tilla-400/60 transition group-hover:bg-tilla-300" />
         {children}
       </Link>
     </li>
@@ -159,9 +177,32 @@ function StoreBadge({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-brand-900"
+      className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold transition hover:border-tilla-300 hover:bg-tilla-300 hover:text-brand-950"
     >
       {label}
     </a>
+  );
+}
+
+/** "Saytni telefonga o'rnatish" — faqat brauzer buni taklif qila olganda ko'rinadi (PWA) */
+function InstallButton() {
+  const { t } = useTranslation();
+  const [available, setAvailable] = useState(false);
+  useEffect(() => subscribeInstall(setAvailable), []);
+  if (!available) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => void promptInstall()}
+      className="flex w-full items-center gap-3 rounded-xl border border-tilla-400/50 bg-white/[0.04] p-4 text-left transition hover:border-tilla-300 hover:bg-white/[0.08]"
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-tilla-300 text-brand-950">
+        <Smartphone className="size-5" />
+      </span>
+      <span>
+        <span className="block text-sm font-semibold">{t('PWA.INSTALL')}</span>
+        <span className="block text-xs text-white/60">{t('PWA.INSTALL_HINT')}</span>
+      </span>
+    </button>
   );
 }

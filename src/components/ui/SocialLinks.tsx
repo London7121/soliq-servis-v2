@@ -48,7 +48,7 @@ export function SocialLinks({ className = '' }: { className?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="grid size-10 place-items-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-brand-800"
+          className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/85 transition hover:border-tilla-300 hover:bg-tilla-300 hover:text-brand-950"
         >
           <Icon className="size-5" />
         </a>

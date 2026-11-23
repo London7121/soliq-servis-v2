@@ -59,7 +59,7 @@ function FileList({ files }: { files: CorruptionFile[] }) {
           rel="noopener noreferrer"
           className="group flex items-start gap-4 rounded-xl border border-line bg-surface p-4 transition hover:border-brand-300 hover:bg-brand-50/50 dark:hover:border-brand-700 dark:hover:bg-brand-500/5"
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-500 dark:bg-red-500/10">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-surface-2 text-brand-700 transition group-hover:border-tilla-300 group-hover:text-tilla-600 dark:text-brand-300">
             <FileText className="size-5" />
           </span>
           <span className="flex-1 leading-snug font-medium text-ink">{file.name}</span>
@@ -70,7 +70,7 @@ function FileList({ files }: { files: CorruptionFile[] }) {
         <Image.PreviewGroup>
           <div className="grid gap-4 pt-2 md:grid-cols-2">
             {images.map((img) => (
-              <Image key={img.url} src={img.url} alt={img.name} className="rounded-2xl" />
+              <Image key={img.url} src={img.url} alt={img.name} className="rounded-xl" />
             ))}
           </div>
         </Image.PreviewGroup>
@@ -104,6 +104,7 @@ function DocumentsTab() {
 }
 
 function ChannelsTab() {
+  const { t } = useTranslation();
   return (
     <div className="space-y-8">
       <div className="card p-6">
@@ -113,15 +114,15 @@ function ChannelsTab() {
           shuningdek bunday nafni qonunga xilof ravishda taqdim etishi kabi holatlardan xabardor boʻlsangiz, quyidagi aloqa
           kanallari orqali murojaat qilishingiz mumkin.
         </p>
-        <div className="flex gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-500/20 dark:bg-amber-500/5">
-          <Info className="size-6 shrink-0 text-amber-500" />
+        <div className="flex gap-4 rounded-xl border border-tilla-200 bg-tilla-50 p-5 dark:border-tilla-500/20 dark:bg-tilla-500/5">
+          <Info className="size-6 shrink-0 text-tilla-500" />
           <div>
-            <p className="mb-1 font-bold text-amber-800 dark:text-amber-300">Eslatma</p>
-            <p className="text-sm text-amber-900/80 dark:text-amber-100/80">
+            <p className="mb-1 font-bold text-tilla-800 dark:text-tilla-300">{t('UI.NOTE')}</p>
+            <p className="text-sm text-tilla-900/80 dark:text-tilla-100/80">
               Murojaatlar toʻgʻrisidagi qonun hujjatlarini buzganlik, xuddi shuningdek tuhmat va haqoratdan iborat murojaat
               berganlik belgilangan tartibda javobgarlikka sabab boʻladi.
             </p>
-            <p className="mt-2 text-xs font-semibold text-amber-700/80 dark:text-amber-300/70">
+            <p className="mt-2 text-xs font-semibold text-tilla-700/80 dark:text-tilla-300/70">
               “Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida”gi Qonun, 38-modda
             </p>
           </div>
@@ -139,7 +140,7 @@ function ChannelsTab() {
                 </span>
                 <div>
                   <p className="font-bold">{item.title}</p>
-                  <p className="text-xs text-muted">Aloqa ma'lumotlari</p>
+                  <p className="text-xs text-muted">{t('UI.CONTACT_INFO')}</p>
                 </div>
               </div>
               {item.type === 'email' && (
@@ -171,7 +172,7 @@ function ChannelsTab() {
       </div>
 
       <div>
-        <h2 className="mb-4 text-xl font-extrabold">Soliq organlarining telefon raqamlari</h2>
+        <h2 className="mb-4 text-xl font-semibold">{t('UI.TAX_PHONES')}</h2>
         <Table
           rowKey="region"
           pagination={false}
@@ -180,14 +181,14 @@ function ChannelsTab() {
           className="card overflow-hidden"
           columns={[
             { title: 'T/r', width: 64, render: (_, __, i) => i + 1 },
-            { title: 'Soliq organi', dataIndex: 'region' },
+            { title: t('UI.TAX_BODY'), dataIndex: 'region' },
             {
-              title: 'Shaxsiy xavfsizlik',
+              title: t('UI.SECURITY'),
               dataIndex: 'security',
               render: (v: string) => <a href={`tel:${v}`} className="font-semibold text-brand-600 dark:text-brand-400">{v}</a>,
             },
             {
-              title: 'Ishonch telefoni',
+              title: t('UI.TRUST_PHONE'),
               dataIndex: 'trust',
               render: (v: string) => <a href={`tel:${v}`} className="font-semibold text-brand-600 dark:text-brand-400">{v}</a>,
             },

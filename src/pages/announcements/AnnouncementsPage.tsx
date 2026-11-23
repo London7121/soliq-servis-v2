@@ -174,12 +174,12 @@ function AnnouncementModal({ announcement: a, onClose }: { announcement: Announc
         <div className="grid max-h-[85vh] overflow-y-auto lg:grid-cols-[1fr_1.1fr]">
           {/* Chap: asosiy ma'lumot */}
           <div className="space-y-4 p-6 lg:border-r lg:border-line lg:p-8">
-            {a.image && <img src={a.image} alt="" className="w-full rounded-2xl" />}
+            {a.image && <img src={a.image} alt="" className="w-full rounded-xl" />}
             <div className="flex flex-wrap items-center gap-2">
               <TypeTag type={a.type} />
               {a.date && <span className="text-sm text-muted">{formatDate(a.date)}</span>}
             </div>
-            {a.subtitle && <h3 className="text-xl font-extrabold">{a.subtitle[lang]}</h3>}
+            {a.subtitle && <h3 className="text-xl font-semibold">{a.subtitle[lang]}</h3>}
             {a.description[lang] && <p className="leading-relaxed whitespace-pre-line text-ink/85">{a.description[lang]}</p>}
             <div className="flex flex-wrap gap-2">
               {a.region && (
@@ -236,7 +236,7 @@ function AnnouncementModal({ announcement: a, onClose }: { announcement: Announc
             <DetailList title={t('ANNOUNCEMENTS.tasks')} items={a.tasks} Icon={ListChecks} tone="text-brand-700 dark:text-brand-300" />
 
             <div>
-              <DetailList title={t('ANNOUNCEMENTS.requirements')} items={a.requirements} Icon={Info} tone="text-amber-600" />
+              <DetailList title={t('ANNOUNCEMENTS.requirements')} items={a.requirements} Icon={Info} tone="text-tilla-600" />
               {a.apps.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {a.apps.map((app) => (
@@ -249,10 +249,10 @@ function AnnouncementModal({ announcement: a, onClose }: { announcement: Announc
             </div>
 
             <DetailList title={t('ANNOUNCEMENTS.basic_functions')} items={a.basic_functions} Icon={Sparkles} tone="text-ink" />
-            <DetailList title={t('ANNOUNCEMENTS.benefits')} items={a.benefits} Icon={Star} tone="text-emerald-600" />
+            <DetailList title={t('ANNOUNCEMENTS.benefits')} items={a.benefits} Icon={Star} tone="text-firuza-600" />
 
             {a.email && (
-              <div className="space-y-3 rounded-2xl border border-line bg-surface p-4">
+              <div className="space-y-3 rounded-xl border border-line bg-surface p-4">
                 <p className="flex gap-2 text-sm text-muted">
                   <Info className="size-4 shrink-0" />
                   {t('ANNOUNCEMENTS.email')}

@@ -25,7 +25,7 @@ export default function ContactsPage() {
     },
     { Icon: Mail, title: 'E-mail', body: <a href="mailto:servis@soliq.uz">servis@soliq.uz</a> },
     { Icon: Phone, title: t('CONTACTS.PHONE'), body: <a href="tel:+998712023282">+998 71 202 32 82</a> },
-    { Icon: Headset, title: t('CONTACTS.CALLCENTER'), body: <a href="tel:1198" className="text-2xl font-extrabold">1198</a> },
+    { Icon: Headset, title: t('CONTACTS.CALLCENTER'), body: <a href="tel:1198" className="text-2xl font-bold">1198</a> },
   ];
 
   return (
@@ -35,7 +35,7 @@ export default function ContactsPage() {
       <section className="container-page mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map(({ Icon, title, body }, i) => (
           <Reveal key={title} delay={i * 60} className="card card-hover p-6">
-            <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+            <span className="mb-4 grid size-12 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
               <Icon className="size-6" />
             </span>
             <h3 className="mb-1.5 text-sm font-semibold text-muted">{title}</h3>
@@ -45,7 +45,7 @@ export default function ContactsPage() {
       </section>
 
       <section className="container-page mt-12">
-        <h2 className="mb-5 text-2xl font-extrabold">{t('CONTACTS.ON_MAP')}</h2>
+        <h2 className="mb-5 text-2xl font-semibold">{t('CONTACTS.ON_MAP')}</h2>
         <OsmEmbed {...OFFICE} title={t('CONTACTS.ON_MAP')} className="h-[440px]" />
       </section>
     </>

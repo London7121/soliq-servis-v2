@@ -1,4 +1,5 @@
 import { Collapse } from 'antd';
+import { EnPageHeader } from './components/EnSections';
 
 const FAQ = [
   { q: 'Which items are not eligible for a refund?', a: 'All food products are excluded.' },
@@ -18,13 +19,16 @@ const FAQ = [
 
 export default function FaqPage() {
   return (
-    <section className="container-page max-w-4xl py-12 md:py-16">
-      <h1 className="mb-8 text-3xl font-extrabold md:text-4xl">Frequently Asked Questions</h1>
-      <Collapse
-        size="large"
-        className="card !border-line [&_.ant-collapse-header]:!font-semibold"
-        items={FAQ.map((f, i) => ({ key: i, label: f.q, children: <p className="text-ink/80">{f.a}</p> }))}
-      />
-    </section>
+    <>
+      <EnPageHeader eyebrow="FAQ" title="Frequently asked questions" />
+      <section className="container-page max-w-4xl py-12 md:py-16">
+        <Collapse
+          size="large"
+          defaultActiveKey={[0]}
+          className="card !border-line [&_.ant-collapse-header]:!py-5 [&_.ant-collapse-header]:!font-semibold [&_.ant-collapse-item-active_.ant-collapse-header]:!text-brand-700 dark:[&_.ant-collapse-item-active_.ant-collapse-header]:!text-brand-300 [&_.ant-collapse-expand-icon]:!text-tilla-500"
+          items={FAQ.map((f, i) => ({ key: i, label: f.q, children: <p className="text-ink/80">{f.a}</p> }))}
+        />
+      </section>
+    </>
   );
 }

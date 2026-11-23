@@ -1,5 +1,5 @@
 import { Table } from 'antd';
-import { Download } from 'lucide-react';
+import { DownloadButton } from '../components/bits';
 import { SectionHeading } from './SectionHeading';
 
 const ACTUAL_DATE = '19.06.2026 yil holatiga';
@@ -34,20 +34,13 @@ export default function AffiliatedPersonsSection() {
         scroll={{ x: 760 }}
         className="card overflow-hidden"
         columns={[
-          { title: '№', dataIndex: 'id', width: 56, render: (v: number) => `${v}.` },
+          { title: '№', dataIndex: 'id', width: 56, render: (v: number) => <span className="font-display text-tilla-600 tabular-nums">{String(v).padStart(2, '0')}</span> },
           { title: 'Jismoniy shaxsning F.I.Sh. yoki yuridik shaxsning to‘liq nomi', dataIndex: 'fullName', render: (v: string) => <b>{v}</b> },
           { title: 'Joylashgan yeri (yashash joyi) (davlat, viloyat, shahar, tuman)', dataIndex: 'location', width: 200 },
           { title: 'Ular affillangan shaxs deb e’tirof etilish asosi', dataIndex: 'basis' },
         ]}
       />
-      <a
-        href={DOWNLOAD_URL}
-        download="Affillangan-shaxslar-royxati"
-        className="mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-brand-600 px-5 py-3 font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white dark:text-brand-300"
-      >
-        <Download className="size-5" />
-        Ro‘yxatni yuklab olish
-      </a>
+      <DownloadButton href={DOWNLOAD_URL} fileName="Affillangan-shaxslar-royxati" />
     </>
   );
 }

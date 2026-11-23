@@ -32,6 +32,7 @@ const mainRoutes: RouteObject[] = [
   { path: 'contacts', ...page(() => import('@/pages/contacts/ContactsPage')) },
   { path: 'login', ...page(() => import('@/pages/auth/LoginPage')) },
   { path: 'news', ...page(() => import('@/pages/news/NewsPage')) },
+  { path: 'news/:id', ...page(() => import('@/pages/news/NewsDetailPage')) },
   { path: 'worker/qr-information/:id', ...page(() => import('@/pages/qr-worker/QrWorkerInfoPage')) },
   { path: 'announcements', ...page(() => import('@/pages/announcements/AnnouncementsPage')) },
   { path: 'announcements/vacancy-apply/:id', ...page(() => import('@/pages/announcements/VacancyApplyPage')) },
@@ -77,7 +78,7 @@ const mainRoutes: RouteObject[] = [
     path: 'open-data',
     ...page(() => import('@/pages/open-data/OpenDataLayout')),
     children: [
-      { index: true, loader: () => redirect('/open-data/leadership') },
+      { index: true, ...page(() => import('@/pages/open-data/OpenDataHub')) },
       { path: 'leadership', ...page(() => import('@/pages/open-data/sections/LeadershipSection')) },
       { path: 'hq', ...page(() => import('@/pages/open-data/sections/HqSection')) },
       { path: 'regions', ...page(() => import('@/pages/open-data/sections/RegionsSection')) },
@@ -99,7 +100,7 @@ const mainRoutes: RouteObject[] = [
     ],
   },
 
-  { path: '*', loader: () => redirect('/') },
+  { path: '*', ...page(() => import('@/pages/not-found/NotFoundPage')) },
 ];
 
 // ─────────────────────────────── Inglizcha Tax-Free sayti ───────────────────────────────

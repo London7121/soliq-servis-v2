@@ -59,7 +59,7 @@ export default function EsfPage() {
         aside={
           <div className="rounded-[calc(var(--radius-card)+8px)] bg-white/10 p-2 ring-1 ring-white/20 backdrop-blur">
             <ImageSlider
-              images={['/assets/images/ehf/main1.png', '/assets/images/ehf/main2.png', '/assets/images/ehf/main3.png']}
+              images={['/assets/images/ehf/main1.jpg', '/assets/images/ehf/main2.jpg', '/assets/images/ehf/main3.jpg']}
               className="aspect-[16/10] bg-white"
             />
           </div>
@@ -96,36 +96,36 @@ export default function EsfPage() {
       {/* Tariflar */}
       <Section title={t('ESF.PRICING.TITLE')} subtitle={t('ESF.PRICING.SUBTITLE')}>
         {/* Kiruvchi hujjatlar har doim bepul */}
-        <div className="mb-5 flex items-center gap-4 rounded-[var(--radius-card)] border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-500/20 dark:bg-emerald-500/5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-500 text-white">
+        <div className="mb-5 flex flex-wrap items-center gap-4 rounded-[var(--radius-card)] border border-firuza-200 bg-firuza-50 p-5 dark:border-firuza-500/20 dark:bg-firuza-500/5">
+          <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-firuza-600 text-white">
             <Inbox className="size-6" />
           </span>
-          <div className="flex-1">
+          <div className="min-w-48 flex-1">
             <b className="block">{t('ESF.PRICING.INCOMING_TITLE')}</b>
             <span className="text-sm text-muted">{t('ESF.PRICING.INCOMING_DESC')}</span>
           </div>
-          <span className="font-display text-2xl font-extrabold text-emerald-600">0 {t('ESF.PRICING.CURRENCY')}</span>
+          <span className="font-display text-2xl font-semibold text-firuza-600">0 {t('ESF.PRICING.CURRENCY')}</span>
         </div>
 
         {/* Yuboriladigan hujjatlar: hajm oshgan sari arzonlashadi */}
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {PRICING_TIERS.map((tier, i) => (
-            <Reveal as="li" key={tier.from} delay={i * 60} className={`card relative overflow-hidden p-5 ${!tier.price ? 'ring-2 ring-emerald-400' : ''}`}>
-              <span className="mb-3 grid size-8 place-items-center rounded-full bg-surface-2 text-sm font-bold">{i + 1}</span>
+            <Reveal as="li" key={tier.from} delay={i * 60} className={`card relative overflow-hidden p-5 ${!tier.price ? 'ring-2 ring-firuza-400' : ''}`}>
+              <span className="mb-3 block font-display text-2xl text-tilla-500">{String(i + 1).padStart(2, '0')}</span>
               <p className="text-xs text-muted">{t('ESF.PRICING.PER_MONTH')}</p>
               <p className="mb-4 font-semibold">
                 {t(tier.to ? 'ESF.PRICING.RANGE' : 'ESF.PRICING.RANGE_PLUS', { from: tier.from, to: tier.to })}
               </p>
               {tier.price ? (
                 <p>
-                  <b className="font-display text-3xl font-extrabold text-brand-700 dark:text-brand-300">{formatNumber(tier.price)}</b>{' '}
+                  <b className="font-display text-3xl font-semibold text-brand-700 dark:text-brand-300">{formatNumber(tier.price)}</b>{' '}
                   <span className="text-sm text-muted">{t('ESF.PRICING.UNIT')}</span>
                 </p>
               ) : (
-                <b className="font-display text-3xl font-extrabold text-emerald-600">{t('ESF.PRICING.FREE')}</b>
+                <b className="font-display text-3xl font-semibold text-firuza-600">{t('ESF.PRICING.FREE')}</b>
               )}
               <span className="absolute inset-x-0 bottom-0 h-1 bg-surface-2">
-                <i className="block h-full bg-gradient-to-r from-brand-400 to-brand-700" style={{ width: `${MAX_PRICE ? Math.round((tier.price / MAX_PRICE) * 100) : 0}%` }} />
+                <i className="block h-full bg-gradient-to-r from-tilla-300 to-tilla-500" style={{ width: `${MAX_PRICE ? Math.round((tier.price / MAX_PRICE) * 100) : 0}%` }} />
               </span>
             </Reveal>
           ))}

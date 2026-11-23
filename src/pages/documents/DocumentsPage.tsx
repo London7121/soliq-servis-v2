@@ -21,7 +21,7 @@ export default function DocumentsPage() {
     <>
       <PageHero
         title={t('NAV.DOCUMENTS')}
-        subtitle="Ushbu bo‘limda siz “Soliq-servis” AJ faoliyati bilan bog‘liq hujjatlarni topishingiz mumkin"
+        subtitle={t('UI.DOCS_SUBTITLE')}
         breadcrumbs={[{ label: t('NAV.DOCUMENTS') }]}
       />
 
@@ -32,7 +32,7 @@ export default function DocumentsPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           prefix={<Search className="mr-1 size-4 text-muted" />}
-          placeholder="Hujjat nomi yoki raqami bo‘yicha qidirish"
+          placeholder={t('UI.DOC_SEARCH')}
           className="!mb-6"
         />
 
@@ -49,10 +49,10 @@ export default function DocumentsPage() {
                     href={file.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="Yangi oynada ochish"
+                    title={t('UI.OPEN_NEW_TAB')}
                     className="group flex items-start gap-4 rounded-xl border border-line p-4 transition hover:border-brand-300 hover:bg-brand-50/50 dark:hover:border-brand-700 dark:hover:bg-brand-500/5"
                   >
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-red-50 text-red-500 dark:bg-red-500/10">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-line bg-surface-2 text-brand-700 transition group-hover:border-tilla-300 group-hover:text-tilla-600 dark:text-brand-300">
                       <FileText className="size-5" />
                     </span>
                     <span className="flex-1 font-semibold leading-snug text-ink">{file.name}</span>

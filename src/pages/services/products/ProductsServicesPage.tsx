@@ -42,7 +42,7 @@ export default function ProductsServicesPage() {
 
           {isError && (
             <div className="card flex flex-col items-center gap-4 py-14 text-center">
-              <AlertTriangle className="size-10 text-amber-500" />
+              <AlertTriangle className="size-10 text-tilla-500" />
               <p>{t('PRODUCT_SERVICES.ERROR.MESSAGE')}</p>
               <Button type="primary" onClick={() => refetch()}>
                 {t('PRODUCT_SERVICES.ERROR.RETRY')}
@@ -63,16 +63,16 @@ export default function ProductsServicesPage() {
             return (
               <article key={service.id} id={String(service.id)} className="card scroll-mt-[calc(var(--header-h)+24px)] p-6 md:p-8">
                 {service.image && (
-                  <div className="mb-5 size-16 overflow-hidden rounded-2xl bg-surface-2 ring-1 ring-line [&_.ant-image]:!size-full [&_img]:!size-full [&_img]:object-cover">
+                  <div className="mb-5 size-16 overflow-hidden rounded-xl bg-surface-2 ring-1 ring-line [&_.ant-image]:!size-full [&_img]:!size-full [&_img]:object-cover">
                     <Image src={service.image} alt="" />
                   </div>
                 )}
-                <h2 className="mb-3 text-2xl font-extrabold">{title}</h2>
+                <h2 className="mb-3 text-2xl font-semibold">{title}</h2>
                 <p className="mb-6 leading-relaxed whitespace-pre-line text-ink/80">{pickLocalized(service, 'description', lang)}</p>
 
                 <div className="mb-6 grid gap-3 sm:grid-cols-2">
-                  <Meta Icon={Wallet} label="Narx / tarif" value={pickLocalized(service, 'price', lang)} />
-                  <Meta Icon={Users} label="Kimlar uchun" value={pickLocalized(service, 'audience', lang)} />
+                  <Meta Icon={Wallet} label={t('UI.PRICE')} value={pickLocalized(service, 'price', lang)} />
+                  <Meta Icon={Users} label={t('UI.AUDIENCE')} value={pickLocalized(service, 'audience', lang)} />
                 </div>
 
                 <div className="flex flex-wrap gap-2">
@@ -132,7 +132,7 @@ export default function ProductsServicesPage() {
 function Meta({ Icon, label, value }: { Icon: typeof Wallet; label: string; value: string }) {
   if (!value) return null;
   return (
-    <div className="flex gap-3 rounded-2xl bg-surface-2 p-4">
+    <div className="flex gap-3 rounded-xl bg-surface-2 p-4">
       <Icon className="mt-0.5 size-5 shrink-0 text-brand-600 dark:text-brand-400" />
       <div>
         <p className="text-xs font-semibold text-muted">{label}</p>

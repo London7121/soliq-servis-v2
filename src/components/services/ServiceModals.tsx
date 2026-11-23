@@ -108,7 +108,7 @@ function OrderModal({
     <Modal open={!!service} onCancel={close} footer={null} title={t('ORDER_MODAL.HEADER')} width={540} centered destroyOnHidden>
       {service && (
         <div className="space-y-4 pt-2">
-          <div className="rounded-2xl border-2 border-brand-200 bg-brand-50/50 p-5 dark:border-brand-800 dark:bg-brand-500/5">
+          <div className="rounded-xl border-2 border-brand-200 bg-brand-50/50 p-5 dark:border-brand-800 dark:bg-brand-500/5">
             <div className="mb-2 flex items-center gap-3">
               <span className="grid size-7 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">1</span>
               <b>{t('ORDER_MODAL.OPERATOR.TITLE')}</b>
@@ -116,18 +116,18 @@ function OrderModal({
             <p className="mb-4 text-sm text-muted">{t('ORDER_MODAL.OPERATOR.DESCRIPTION')}</p>
             <div className="mb-4 space-y-1.5">
               {[service.phone, service.ipPhone].filter(Boolean).map((phone) => (
-                <p key={phone} className="flex items-center gap-2 font-display text-xl font-extrabold">
+                <p key={phone} className="flex items-center gap-2 font-display text-xl font-semibold">
                   <Phone className="size-5 text-brand-600" />
                   {phone}
                 </p>
               ))}
             </div>
-            <Button type="primary" className="!bg-emerald-600 hover:!bg-emerald-700" icon={<Phone className="size-4" />} onClick={() => onCall(service)}>
+            <Button type="primary" className="!bg-firuza-600 hover:!bg-firuza-700" icon={<Phone className="size-4" />} onClick={() => onCall(service)}>
               {t('ORDER_MODAL.OPERATOR.CALL')}
             </Button>
           </div>
 
-          <div className="rounded-2xl border border-line p-5">
+          <div className="rounded-xl border border-line p-5">
             <div className="mb-2 flex items-center gap-3">
               <span className="grid size-7 place-items-center rounded-full bg-surface-2 text-sm font-bold">2</span>
               <b>{t('ORDER_MODAL.CALLBACK.TITLE')}</b>
@@ -182,7 +182,7 @@ function ProcurementModal({ service, onClose }: { service: ServiceSummary | null
       {service && (
         <div className="space-y-4 pt-2">
           {url ? (
-            <div className="flex items-center gap-4 rounded-2xl border border-line p-4">
+            <div className="flex items-center gap-4 rounded-xl border border-line p-4">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10">
                 <Building2 className="size-5" />
               </span>
@@ -197,7 +197,7 @@ function ProcurementModal({ service, onClose }: { service: ServiceSummary | null
               </a>
             </div>
           ) : (
-            <div className="rounded-2xl border border-line p-4">
+            <div className="rounded-xl border border-line p-4">
               <p className="font-semibold">{t('PRODUCT_SERVICES.GOV_MODAL.EMPTY_TITLE')}</p>
               <p className="text-sm text-muted">{t('PRODUCT_SERVICES.GOV_MODAL.EMPTY_DESCRIPTION', { title: service.title })}</p>
             </div>

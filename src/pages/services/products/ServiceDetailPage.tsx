@@ -66,7 +66,7 @@ export default function ServiceDetailPage() {
               <ul className="space-y-2">
                 {advantages.map((adv) => (
                   <li key={adv} className="flex gap-2.5">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-firuza-500" />
                     {adv}
                   </li>
                 ))}
@@ -80,7 +80,7 @@ export default function ServiceDetailPage() {
           <div className="card sticky top-[calc(var(--header-h)+24px)] space-y-4 p-6">
             <div>
               <p className="text-sm font-semibold text-muted">{t('PRODUCT_SERVICES.DETAIL.PRICE_LABEL')}</p>
-              <p className="mt-1 font-display text-2xl font-extrabold whitespace-pre-line text-brand-700 dark:text-brand-300">
+              <p className="mt-1 font-display text-2xl font-semibold whitespace-pre-line text-brand-700 dark:text-brand-300">
                 {pickLocalized(service, 'price', lang)}
               </p>
             </div>

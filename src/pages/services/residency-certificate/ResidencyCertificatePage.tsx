@@ -18,7 +18,7 @@ const DOCS = [
 
 const VIDEO = {
   url: 'https://cdn.soliqservis.uz/service/videos/44c16132-5c23-4752-a948-454d031fbc48.mp4',
-  poster: '/assets/images/residency/poster.png',
+  poster: '/assets/images/residency/poster.jpg',
 };
 
 export default function ResidencyCertificatePage() {

@@ -49,7 +49,7 @@ export default function VacancyApplyPage() {
       message.success(picked.name);
     } catch (error) {
       setFile(null);
-      message.error(error instanceof Error && !('isAxiosError' in error) ? error.message : 'Fayl yuklanmadi');
+      message.error(error instanceof Error && !('isAxiosError' in error) ? error.message : t('UI.FILE_UPLOAD_FAILED'));
     } finally {
       setProgress(null);
     }
@@ -69,24 +69,24 @@ export default function VacancyApplyPage() {
         info: { vacancy_title: vacancyTitle[lang], pinfl: values.pinfl },
       }),
     onSuccess: () => {
-      message.success('Ariza yuborildi');
+      message.success(t('UI.APPLICATION_SENT'));
       form.resetFields();
       setFile(null);
       setTimeout(() => navigate('/announcements'), 2000);
     },
-    onError: (error) => message.error(`Ariza yuborilmadi: ${getErrorMessage(error)}`),
+    onError: (error) => message.error(`${t('UI.APPLY_FAILED')}: ${getErrorMessage(error)}`),
   });
 
   const onFinish = (values: FormValues) => {
     if (!file?.url) {
-      message.warning('Iltimos, rezyumeni yuklang');
+      message.warning(t('UI.UPLOAD_RESUME'));
       return;
     }
     modal.confirm({
-      title: 'Tasdiqlash',
-      content: 'Shaxsiy ma’lumotlarimni qayta ishlashga roziman',
-      okText: 'Roziman',
-      cancelText: 'Bekor qilish',
+      title: t('UI.CONFIRM'),
+      content: t('UI.CONSENT'),
+      okText: t('UI.AGREE'),
+      cancelText: t('UI.CANCEL'),
       onOk: () => apply.mutateAsync(values),
     });
   };
@@ -140,9 +140,9 @@ export default function VacancyApplyPage() {
 
           <div className="mb-6">
             <p className="mb-2 font-medium">{t('VACANCY_APPLY.RESUME')}</p>
-            <div className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-line p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 rounded-xl border-2 border-dashed border-line p-4 sm:flex-row sm:items-center">
               <span className="flex flex-1 items-center gap-2 truncate text-sm">
-                {file ? <FileCheck2 className="size-5 text-emerald-500" /> : <Paperclip className="size-5 text-muted" />}
+                {file ? <FileCheck2 className="size-5 text-firuza-500" /> : <Paperclip className="size-5 text-muted" />}
                 <span className={file ? 'font-medium' : 'text-muted'}>{file?.name ?? t('VACANCY_APPLY.NO_FILE')}</span>
               </span>
               <div className="flex gap-2">

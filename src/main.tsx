@@ -6,6 +6,9 @@ import '@/styles/index.css';
 import { AppProviders } from '@/app/providers/AppProviders';
 import { router } from '@/app/router';
 import { FullScreenLoader } from '@/components/ui/FullScreenLoader';
+import { registerServiceWorker } from '@/lib/pwa';
+
+registerServiceWorker();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

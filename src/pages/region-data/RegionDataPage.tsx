@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { STAFF_LOCATIONS, type StaffLocation } from '@/data/locations';
 import { useLanguageStore, type Lang } from '@/stores/language.store';
+import { Eyebrow, Girih } from '@/components/ui/Ornament';
+import { UzMap } from '@/components/map/UzMap';
 
 type Field = 'region' | 'district' | 'fullname' | 'address' | 'worker';
 
@@ -126,49 +128,66 @@ export default function RegionDataPage() {
   return (
     <>
       {/* ── Hero: sarlavha, ko'rsatkichlar va ish tartibi ── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white">
-        <div className="pointer-events-none absolute -top-20 -right-20 size-96 rounded-full bg-sky-400/20 blur-3xl" />
-        <div className="container-page relative grid gap-10 py-12 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:py-16">
+      <section className="relative overflow-hidden bg-brand-950 text-white">
+        <Girih className="text-white/[0.06]" fade="right" />
+        <div className="pointer-events-none absolute -bottom-40 -left-20 size-96 rounded-full bg-firuza-500/20 blur-3xl" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-tilla-500 via-tilla-300 to-transparent" />
+        <div className="container-page relative grid gap-10 py-12 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:py-16">
           <div className="animate-fade-up">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium">
-              <MapPin className="size-4" />
+            <Eyebrow tone="light" className="mb-5">
+              <MapPin className="size-3.5" />
               {t('SOLIQAPP.REGION_DATA.EYEBROW')}
-            </span>
-            <h1 className="mb-4 text-3xl font-extrabold md:text-4xl">{t('SOLIQAPP.REGION_DATA.HERO_TITLE')}</h1>
+            </Eyebrow>
+            <h1 className="mb-5 text-[2rem] leading-tight font-semibold md:text-[2.75rem]">{t('SOLIQAPP.REGION_DATA.HERO_TITLE')}</h1>
             <p className="mb-6 max-w-2xl text-white/80">{t('SOLIQAPP.REGION_DATA.SUBTITLE')}</p>
             <ul className="flex flex-wrap gap-2 text-sm" aria-label={t('SOLIQAPP.REGION_DATA.SCHEDULE')}>
-              <li className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2">
+              <li className="flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 [&>svg]:text-tilla-300">
                 <CalendarDays className="size-4" />
                 {t('SOLIQAPP.REGION_DATA.WORK_DAYS')} <b>9:00 – 18:00</b>
               </li>
-              <li className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2">
+              <li className="flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 [&>svg]:text-tilla-300">
                 <Clock className="size-4" />
                 {t('SOLIQAPP.REGION_DATA.LUNCH')} <b>13:00 – 14:00</b>
               </li>
-              <li className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2">
+              <li className="flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 [&>svg]:text-tilla-300">
                 <Moon className="size-4" />
                 {t('SOLIQAPP.REGION_DATA.DAYS_OFF')}
               </li>
             </ul>
-          </div>
 
-          <div className="grid animate-fade-up grid-cols-3 gap-3 [animation-delay:120ms]">
+            <div className="mt-8 grid max-w-lg grid-cols-3 gap-3">
             {[
               [stats.regions, 'SOLIQAPP.REGION_DATA.STAT_REGIONS'],
               [stats.districts, 'SOLIQAPP.REGION_DATA.STAT_DISTRICTS'],
               [stats.staff, 'SOLIQAPP.REGION_DATA.STAT_STAFF'],
             ].map(([value, label]) => (
-              <div key={label} className="rounded-2xl border border-white/15 bg-white/10 p-4 text-center backdrop-blur">
-                <b className="block font-display text-3xl font-extrabold">{value}</b>
-                <span className="text-xs text-white/75">{t(String(label))}</span>
+              <div key={label} className="rounded-xl border border-white/12 bg-white/[0.04] p-3 text-center backdrop-blur">
+                <b className="block font-display text-3xl font-semibold text-tilla-200">{value}</b>
+                <span className="mt-1 block text-xs text-white/65">{t(String(label))}</span>
               </div>
             ))}
+            </div>
+          </div>
+
+          {/* Interaktiv xarita: hudud bosilsa — ro'yxat shu hudud bo'yicha filtrlanadi va unga suriladi */}
+          <div className="animate-fade-up [animation-delay:120ms]">
+            <UzMap
+              items={chips.map((c) => ({ key: c.key, label: c.name, count: c.count }))}
+              selected={region}
+              onSelect={(key) => {
+                selectRegion(key);
+                requestAnimationFrame(() => document.getElementById('region-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+              }}
+              countLabel={t('SOLIQAPP.REGION_DATA.STAT_STAFF')}
+              ariaLabel={t('SOLIQAPP.REGION_DATA.MAP')}
+            />
+            <p className="mt-3 text-center text-xs text-white/55">{t('SOLIQAPP.REGION_DATA.MAP_HINT')}</p>
           </div>
         </div>
       </section>
 
       {/* ── Filtrlar ── */}
-      <section className="sticky top-[var(--header-h)] z-30 border-b border-line bg-page/90 backdrop-blur-xl">
+      <section id="region-results" className="scroll-mt-[var(--header-h)] sticky top-[var(--header-h)] z-30 border-b border-line bg-page/90 backdrop-blur-xl">
         <div className="container-page space-y-3 py-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <Input
@@ -224,7 +243,7 @@ export default function RegionDataPage() {
         {groups.map((group) => (
           <section key={group.key}>
             <header className="mb-4 flex items-baseline justify-between gap-3 border-b border-line pb-3">
-              <h2 className="text-xl font-extrabold">{group.name}</h2>
+              <h2 className="text-xl font-semibold">{group.name}</h2>
               <span className="text-sm text-muted">{t('SOLIQAPP.REGION_DATA.STAFF_COUNT', { count: group.staff })}</span>
             </header>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -300,11 +319,11 @@ function StaffCard({ item }: { item: StaffLocation }) {
       <div className="mb-4 flex items-start gap-3">
         <span
           aria-hidden
-          className={`grid size-12 shrink-0 place-items-center rounded-2xl font-bold ${
+          className={`grid size-12 shrink-0 place-items-center rounded-xl font-bold ${
             vacant
               ? 'bg-surface-2 text-muted'
               : head
-                ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white'
+                ? 'bg-brand-900 text-tilla-200'
                 : 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300'
           }`}
         >
@@ -312,7 +331,7 @@ function StaffCard({ item }: { item: StaffLocation }) {
         </span>
         <div className="min-w-0">
           {head && (
-            <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+            <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-tilla-100 px-2 py-0.5 text-[11px] font-bold text-tilla-700 dark:bg-tilla-500/15 dark:text-tilla-300">
               <Star className="size-3 fill-current" />
               {t('SOLIQAPP.REGION_DATA.HEAD')}
             </span>
@@ -340,7 +359,7 @@ function StaffCard({ item }: { item: StaffLocation }) {
                 title={t(copied ? 'SOLIQAPP.REGION_DATA.COPIED' : 'SOLIQAPP.REGION_DATA.COPY')}
                 className="grid size-7 place-items-center rounded-lg text-muted hover:bg-surface hover:text-brand-600"
               >
-                {copied ? <Check className="size-4 text-emerald-500" /> : <Copy className="size-4" />}
+                {copied ? <Check className="size-4 text-firuza-500" /> : <Copy className="size-4" />}
               </button>
             </span>
           </div>

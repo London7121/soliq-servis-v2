@@ -25,10 +25,17 @@ npm run dev        # http://localhost:4200
 npm run build      # typecheck + production build → dist/
 npm run preview    # build'ni lokal ko'rish
 npm run typecheck  # faqat TypeScript tekshiruvi
+npm run smoke      # build'dagi barcha ochiq sahifalarni Chrome'da ochib tekshiradi (avval npm run build)
 ```
 
-Dev rejimda API so'rovlari Vite proxy orqali `https://soliq-servis.uz` ga ketadi (`vite.config.ts`).
-Kompyuter korporativ proxy orqali chiqsa, `HTTPS_PROXY` muhit o'zgaruvchisi avtomatik ishlatiladi.
+Dev rejimda API so'rovlari `localhost` dagi dev-proxy orqali `https://soliq-servis.uz` ga ketadi
+(`scripts/dev-api-proxy.ts`) — shuning uchun brauzerda CORS xatosi bo'lmaydi.
+**`src/config/env.ts` dagi API manzilini to'g'ridan-to'g'ri `https://soliq-servis.uz/...` ga o'zgartirmang** —
+server `Access-Control-Allow-Origin: *` qaytaradi va cookie bilan yuborilgan so'rovlar CORS'da bloklanadi.
+
+Kompyuter internetga korporativ proxy orqali chiqsa, u avtomatik topiladi: avval `HTTPS_PROXY`
+(terminal yoki `.env.local`), bo'lmasa macOS tizim sozlamalari. Proxy ulanishni uzib qo'ysa,
+dev-proxy so'rovni 6 martagacha qayta yuboradi.
 Boshqa backend bilan ishlash uchun `.env.local` yarating:
 
 ```
@@ -102,3 +109,26 @@ Muddati o'tgan sessiya bilan admin sahifasi ochilsa — login sahifasiga qaytara
 
 `Dockerfile` — Node 24.4.0 da build, nginx'da xizmat ko'rsatadi (`nginx.conf`):
 hash'li JS/CSS 1 yil keshlanadi, `index.html`, tarjimalar va `assets/data` har safar tekshiriladi.
+
+## Qo'shimcha imkoniyatlar
+
+| Imkoniyat | Qayerda |
+| --- | --- |
+| Dizayn tizimi: ranglar (lojuvard / firuza / tilla), shriftlar, girih naqshi | `src/styles/index.css`, `src/components/ui/Ornament.tsx` |
+| Maxsus imkoniyatlar (shrift 100/115/130%, kontrast, oq-qora, animatsiyasiz) | `src/stores/a11y.store.ts`, `src/components/layout/header/A11yMenu.tsx` |
+| Sayt bo'ylab qidiruv (Ctrl+K yoki `/`) | `src/components/search/SearchDialog.tsx`, indeks — `src/lib/search-index.ts` |
+| Yangilik sahifasi `/news/:id` (ulashish, SEO teglari) | `src/pages/news/NewsDetailPage.tsx` |
+| `sitemap.xml` — build paytida `config/seo.ts` va backenddagi yangiliklardan avtomatik | `scripts/sitemap-plugin.ts` |
+| Smoke-test (qo'shimcha paketsiz, tizimdagi Chrome orqali) | `scripts/smoke.ts` |
+| "Menga nima kerak?" yo'riqchisi (bosh sahifa) | `src/components/guide/GuideWizard.tsx`, savol-javoblar — `src/data/guide.ts` |
+| Hududlarning interaktiv xaritasi | `src/components/map/UzMap.tsx`, konturlar — `src/data/uz-map.ts` |
+| Har sahifa uchun QR-vizitka (chop etish / PNG) | `src/components/qr/PageQrDialog.tsx` |
+| Kursorga ergashuvchi girih nuri | `<Girih spotlight />` — `src/components/ui/Ornament.tsx` |
+| Qor — qo'lda yoqiladi | `src/config/weather.ts` (`SNOW_ENABLED`) |
+| Bayram rejimlari (Navro'z, Mustaqillik, Konstitutsiya) — sanaga qarab avtomatik | `src/config/holidays.ts` (`HOLIDAY_PREVIEW` — oldindan ko'rish) |
+| Sahifalar o'tishidagi girih pardasi | `src/components/effects/PageCurtain.tsx` |
+| Ijodiy 404 sahifa (girih jumboq) | `src/pages/not-found/NotFoundPage.tsx` |
+| "O'qib berish" (Web Speech API) | `src/lib/speech.ts`, "Maxsus imkoniyatlar" menyusida |
+| PWA: telefonga o'rnatish, internetsiz ochilish | `public/manifest.webmanifest`, `public/sw.js`, `src/lib/pwa.ts` |
+
+Yangi ochiq sahifa qo'shilsa, uni `src/config/seo.ts` ga yozish kifoya: sarlavha/tavsif, sitemap, qidiruv va smoke-test shu ro'yxatdan oladi.

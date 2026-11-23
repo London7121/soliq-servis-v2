@@ -5,20 +5,28 @@ import { Footer } from '@/components/layout/Footer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
 import { PageLoader } from '@/components/ui/FullScreenLoader';
 import { useLanguageStore } from '@/stores/language.store';
+import { SearchDialog, useSearchHotkeys } from '@/components/search/SearchDialog';
+import { HolidayBanner, WeatherLayer } from '@/components/effects/WeatherLayer';
+import { PageCurtain } from '@/components/effects/PageCurtain';
 
 /** Asosiy sayt (uz/ru): header, kontent, footer, suzuvchi tugmalar */
 export function MainLayout() {
   useMainSiteLanguage();
+  useSearchHotkeys();
 
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
+      <HolidayBanner />
+      <PageCurtain />
       <main className="flex-1">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
       </main>
       <FloatingActions />
+      <SearchDialog />
+      <WeatherLayer />
       <Footer />
     </div>
   );

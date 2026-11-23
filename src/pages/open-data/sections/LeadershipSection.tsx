@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Modal, Tag } from 'antd';
 import { BookOpen, Briefcase, CalendarDays, MapPin, Moon, Phone, Users } from 'lucide-react';
-import { PersonPhoto } from '@/components/ui/PersonPhoto';
+import { Eyebrow, Girih } from '@/components/ui/Ornament';
+import { Reveal } from '@/components/ui/Reveal';
+import { Portrait } from '../components/Portrait';
+import { BioModal } from '../components/BioModal';
 
 /**
  * Rahbariyat. Matnlar tarjimada: `{key}.PROFILE.*` va tarjimai hol `{key}.BIO.T{n}.Y/T`.
+ * Birinchi rahbar — katta "asosiy" kartochkada, qolganlari portretlar to'rida.
  */
 const LEADERS = [
   { key: 'LEADERSHIP', image: '', timelineCount: 17, hasBio: true },
@@ -26,68 +29,86 @@ const SCHEDULE = [
 export default function LeadershipSection() {
   const { t } = useTranslation();
   const [active, setActive] = useState<Leader | null>(null);
+  const [head, ...deputies] = LEADERS;
 
   return (
-    <div className="space-y-5">
-      {LEADERS.map((leader, i) => (
-        <article key={leader.key} className="card grid overflow-hidden sm:grid-cols-[220px_1fr]">
-          <PersonPhoto src={leader.image} name={t(`${leader.key}.PROFILE.NAME`)} className="aspect-[4/5] w-full sm:h-full" />
-          <div className="p-6">
-            <h2 className="mb-2 text-xl font-extrabold">{t(`${leader.key}.PROFILE.NAME`)}</h2>
-            <Tag color="blue" className="!mb-4 !rounded-full !px-3 !py-0.5 !whitespace-normal">
-              {t(`${leader.key}.PROFILE.POSITION`)}
-            </Tag>
-            <div className="mb-4 space-y-2 text-sm">
-              <p className="flex items-center gap-2.5">
-                <Phone className="size-4 text-brand-600" />
-                {t(`${leader.key}.PROFILE.PHONE`)}
-              </p>
-              <p className="flex items-center gap-2.5">
-                <MapPin className="size-4 text-brand-600" />
-                {t(`${leader.key}.PROFILE.ADDRESS`)}
-              </p>
-            </div>
+    <div className="space-y-10">
+      {head && (
+        <article className="relative overflow-hidden rounded-xl border border-line bg-surface">
+          <Girih className="text-brand-900/[0.05] dark:text-white/[0.04]" fade="left" />
+          <div className="relative grid gap-8 p-6 md:grid-cols-[240px_1fr] md:p-8">
+            <Portrait src={head.image} name={t(`${head.key}.PROFILE.NAME`)} className="mx-auto aspect-[4/5] w-full max-w-[240px]" />
+            <div className="flex flex-col">
+              <Eyebrow className="mb-3">{t('OPEN_DATA.FEATURED')}</Eyebrow>
+              <h2 className="text-[1.7rem] leading-tight font-semibold md:text-[2.1rem]">{t(`${head.key}.PROFILE.NAME`)}</h2>
+              <p className="mt-2 text-lg text-brand-700 dark:text-brand-300">{t(`${head.key}.PROFILE.POSITION`)}</p>
+              <Contacts leader={head} className="mt-5" />
 
-            {/* Ish tartibi faqat birinchi rahbar kartochkasida */}
-            {i === 0 && (
-              <div className="mb-5 grid gap-2 rounded-2xl bg-surface-2 p-4 text-sm sm:grid-cols-2">
+              <dl className="mt-6 grid gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-2">
                 {SCHEDULE.map(({ Icon, label, value }) => (
-                  <p key={label} className="flex gap-2">
-                    <Icon className="mt-0.5 size-4 shrink-0 text-muted" />
-                    <span>
-                      <span className="text-muted">{t(label)}:</span> <b>{t(value)}</b>
-                    </span>
-                  </p>
+                  <div key={label} className="flex gap-3">
+                    <Icon className="mt-0.5 size-4 shrink-0 text-tilla-500" />
+                    <div>
+                      <dt className="text-muted">{t(label)}</dt>
+                      <dd className="font-semibold">{t(value)}</dd>
+                    </div>
+                  </div>
                 ))}
-              </div>
-            )}
+              </dl>
 
-            <Button type="primary" icon={<BookOpen className="size-4" />} disabled={!leader.hasBio} onClick={() => setActive(leader)}>
-              {t(`${leader.key}.PROFILE.BIO`)}
-            </Button>
+              <BioButton leader={head} onOpen={setActive} className="mt-6 self-start" />
+            </div>
           </div>
         </article>
-      ))}
+      )}
 
-      <Modal open={!!active} onCancel={() => setActive(null)} footer={null} width={900} centered>
-        {active && (
-          <div className="max-h-[75vh] overflow-y-auto pr-2">
-            <h2 className="mb-2 text-2xl font-extrabold">{t(`${active.key}.PROFILE.NAME`)}</h2>
-            <Tag color="blue" className="!mb-6 !rounded-full !whitespace-normal">
-              {t(`${active.key}.PROFILE.POSITION`)}
-            </Tag>
-            <ol className="relative space-y-5 border-l-2 border-brand-200 pl-6 dark:border-brand-800">
-              {Array.from({ length: active.timelineCount }, (_, n) => n + 1).map((n) => (
-                <li key={n} className="relative">
-                  <span className="absolute top-1.5 -left-[31px] size-3 rounded-full bg-brand-600 ring-4 ring-surface" />
-                  <span className="text-sm font-bold text-brand-700 dark:text-brand-300">{t(`${active.key}.BIO.T${n}.Y`)}</span>
-                  <p className="text-ink/85">{t(`${active.key}.BIO.T${n}.T`)}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </Modal>
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {deputies.map((leader, i) => (
+          <Reveal key={leader.key} delay={i * 70} className="flex flex-col rounded-xl border border-line bg-surface p-6 text-center transition hover:border-tilla-300 hover:shadow-[var(--shadow-card-hover)]">
+            <Portrait src={leader.image} name={t(`${leader.key}.PROFILE.NAME`)} className="mx-auto mb-5 aspect-[4/5] w-full max-w-[200px]" />
+            <h3 className="font-display text-lg leading-snug font-semibold">{t(`${leader.key}.PROFILE.NAME`)}</h3>
+            <p className="mt-1 text-sm text-brand-700 dark:text-brand-300">{t(`${leader.key}.PROFILE.POSITION`)}</p>
+            <Contacts leader={leader} className="mt-4 flex-1 text-left" />
+            <BioButton leader={leader} onOpen={setActive} className="mt-5 self-center" />
+          </Reveal>
+        ))}
+      </div>
+
+      <BioModal person={active} onClose={() => setActive(null)} />
     </div>
+  );
+}
+
+function Contacts({ leader, className = '' }: { leader: Leader; className?: string }) {
+  const { t } = useTranslation();
+  const phone = t(`${leader.key}.PROFILE.PHONE`);
+  return (
+    <div className={`space-y-2 text-sm ${className}`}>
+      {phone && (
+        <p className="flex items-start gap-2.5">
+          <Phone className="mt-0.5 size-4 shrink-0 text-tilla-500" />
+          <span>{phone}</span>
+        </p>
+      )}
+      <p className="flex items-start gap-2.5 text-ink/80">
+        <MapPin className="mt-0.5 size-4 shrink-0 text-tilla-500" />
+        <span>{t(`${leader.key}.PROFILE.ADDRESS`)}</span>
+      </p>
+    </div>
+  );
+}
+
+function BioButton({ leader, onOpen, className = '' }: { leader: Leader; onOpen: (l: Leader) => void; className?: string }) {
+  const { t } = useTranslation();
+  if (!leader.hasBio) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(leader)}
+      className={`inline-flex items-center gap-2 rounded-lg bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 ${className}`}
+    >
+      <BookOpen className="size-4 text-tilla-200" />
+      {t(`${leader.key}.PROFILE.BIO`)}
+    </button>
   );
 }

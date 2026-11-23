@@ -119,7 +119,7 @@ export function ServiceFormDrawer({ open, item, onClose }: { open: boolean; item
             {image ? (
               <img src={image} alt="" className="mx-auto size-32 rounded-lg object-cover" />
             ) : (
-              <div className="py-6 text-xs text-slate-500">
+              <div className="py-6 text-xs text-muted">
                 <ImagePlus className="mx-auto mb-1 size-6" />
                 {uploading ? 'Yuklanmoqda...' : 'Rasm'}
               </div>

@@ -1,7 +1,7 @@
 /**
  * Har bir sahifaning qidiruv tizimlari uchun sarlavhasi va tavsifi.
  * Kalit — URL yo'li (so'rov va # siz). Ro'yxatda yo'q sahifa umumiy (DEFAULT_SEO) ma'lumotni oladi.
- * Yangi ochiq sahifa qo'shilsa, shu yerga va public/sitemap.xml ga ham qo'shing.
+ * Yangi ochiq sahifa qo'shilsa, shu yerga qo'shing — sitemap.xml build paytida shu ro'yxatdan yasaladi (vite.config.ts).
  */
 export interface SeoEntry {
   title: string;
@@ -16,6 +16,9 @@ export const DEFAULT_SEO: Required<SeoEntry> = {
   description:
     'Soliq Servis — soliq xizmatlari, TaxPay, elektron hisob-faktura, keshbek, ochiq maʼlumotlar va boshqa davlat xizmatlaridan foydalanish uchun rasmiy platforma.',
 };
+
+/** Sarlavhasi backend ma'lumotidan qo'yiladigan sahifalar (SeoManager ularga tegmaydi, sahifa `usePageSeo` chaqiradi) */
+export const DYNAMIC_SEO_PREFIXES = ['/news/'];
 
 /** Qidiruvda ko'rinmasligi kerak bo'lgan sahifalar (admin, kirish, xodim guvohnomalari) */
 export const NOINDEX_PREFIXES = ['/admin', '/login', '/worker/', '/taxfree/qr/'];
@@ -157,7 +160,10 @@ export const SEO_PAGES: Record<string, SeoEntry> = {
     title: 'Video galereya',
     description: '«Soliq-servis» AJ video materiallari va yo‘riqnomalari.',
   },
-  // '/open-data' → '/open-data/leadership' ga yo'naltiriladi, alohida yozuv kerak emas
+  '/open-data': {
+    title: 'Ochiq ma’lumotlar',
+    description: '«Soliq-servis» AJ ochiq ma’lumotlari: rahbariyat, tuzilma, korporativ boshqaruv, aksiyalar, muhim faktlar, xaridlar va hisobotlar.',
+  },
   '/open-data/leadership': {
     title: 'Rahbariyat',
     description: '«Soliq-servis» AJ rahbariyati haqida ochiq ma’lumotlar.',

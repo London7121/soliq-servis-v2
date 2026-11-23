@@ -122,13 +122,13 @@ export default function NewsEditPage() {
                 {preview ? (
                   <img src={preview} alt="" className="mx-auto max-h-48 rounded-lg object-contain" />
                 ) : (
-                  <div className="py-6 text-slate-500">
+                  <div className="py-6 text-muted">
                     <ImagePlus className="mx-auto mb-2 size-8" />
                     {t('NEWS.EDIT.CHOOSE_FILE')}
                   </div>
                 )}
               </Upload.Dragger>
-              <p className="mt-2 truncate text-xs text-slate-500">{file?.name ?? t('NEWS.EDIT.NO_FILE')}</p>
+              <p className="mt-2 truncate text-xs text-muted">{file?.name ?? t('NEWS.EDIT.NO_FILE')}</p>
             </AdminCard>
 
             <AdminCard className="space-y-4 p-6">

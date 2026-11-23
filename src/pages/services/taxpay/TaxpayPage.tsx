@@ -4,6 +4,7 @@ import { ServiceHero, Section } from '@/components/landing/Blocks';
 import { TransHtml } from '@/components/ui/TransHtml';
 import { Reveal } from '@/components/ui/Reveal';
 import { AppVideo } from '@/components/media/AppVideo';
+import { PatternPanel } from '@/components/ui/Ornament';
 
 const PROGRAMS = [
   {
@@ -63,7 +64,7 @@ export default function TaxpayPage() {
                 <AppVideo src={p.video} title={t(p.title)} />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h2 className="mb-2 text-xl font-extrabold">{t(p.title)}</h2>
+                <h2 className="mb-2 text-xl font-semibold">{t(p.title)}</h2>
                 <p className="mb-5 text-muted">{t(p.desc)}</p>
                 <h3 className="mb-3 text-sm font-bold tracking-wide text-muted uppercase">{t('TAXPAY.PROGRAMS.DOCS_TITLE')}</h3>
                 <ul className="space-y-2">
@@ -88,13 +89,14 @@ export default function TaxpayPage() {
 
       {/* Quyoshli xonadon */}
       <Section>
-        <div className="grid items-center gap-8 rounded-[calc(var(--radius-card)+8px)] bg-gradient-to-br from-amber-50 to-orange-50 p-6 md:p-10 lg:grid-cols-2 dark:from-amber-500/10 dark:to-orange-500/5">
+        <PatternPanel tone="paper" accent="left" fade="right" className="rounded-xl">
+        <div className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-2">
           <div>
-            <h2 className="mb-6 text-2xl font-extrabold md:text-3xl">{t('TAXPAY.SOLAR.TITLE')}</h2>
+            <h2 className="mb-6 text-2xl font-semibold md:text-3xl">{t('TAXPAY.SOLAR.TITLE')}</h2>
             <ul className="space-y-4">
               {SOLAR.facts.map((fact) => (
                 <li key={fact} className="flex gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-amber-400 text-white">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-900 text-tilla-300">
                     <Sun className="size-5" />
                   </span>
                   <p className="leading-relaxed">{t(fact)}</p>
@@ -108,13 +110,14 @@ export default function TaxpayPage() {
               href={SOLAR.moreLink}
               target="_blank"
               rel="noopener"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-white transition hover:bg-amber-600"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-900 px-5 py-2.5 font-semibold text-white transition hover:bg-brand-700"
             >
               {t('TAXPAY.MORE')}
               <ArrowUpRight className="size-4" />
             </a>
           </div>
         </div>
+        </PatternPanel>
       </Section>
 
       {/* Keshbek chegaralari */}
@@ -122,11 +125,11 @@ export default function TaxpayPage() {
         <div className="grid gap-6 md:grid-cols-2">
           {CASHBACK_CARDS.map((card) => (
             <Reveal key={card.title} className="card p-6">
-              <h2 className="mb-4 text-lg font-extrabold">{t(card.title)}</h2>
+              <h2 className="mb-4 text-lg font-semibold">{t(card.title)}</h2>
               <div className="flex gap-4">
                 <span
-                  className={`grid size-16 shrink-0 place-items-center rounded-2xl font-display text-xl font-extrabold text-white ${
-                    card.percent === '12%' ? 'bg-gradient-to-br from-emerald-500 to-emerald-700' : 'bg-gradient-to-br from-brand-500 to-brand-700'
+                  className={`grid size-16 shrink-0 place-items-center rounded-xl font-display text-xl font-semibold text-white ${
+                    card.percent === '12%' ? 'bg-firuza-600' : 'bg-brand-900 text-tilla-200'
                   }`}
                 >
                   {card.percent}

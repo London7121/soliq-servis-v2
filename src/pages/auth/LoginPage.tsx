@@ -7,6 +7,7 @@ import { authApi, type LoginResponseData } from '@/api/auth.api';
 import { getErrorMessage } from '@/api/client';
 import type { ApiEnvelope } from '@/api/types';
 import { useAuthStore } from '@/stores/auth.store';
+import { Girih } from '@/components/ui/Ornament';
 
 interface FormValues {
   username: string;
@@ -47,13 +48,14 @@ export default function LoginPage() {
 
   return (
     <section className="relative grid min-h-[80vh] place-items-center overflow-hidden px-4 py-12">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(37,99,235,0.15),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(56,189,248,0.15),transparent_45%)]" />
+      <Girih className="text-brand-900/[0.07] dark:text-white/[0.05]" fade="radial" />
 
-      <div className="card relative w-full max-w-md animate-fade-up p-8">
+      <div className="card relative w-full max-w-md animate-fade-up overflow-hidden p-8 shadow-[var(--shadow-card-hover)]">
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-tilla-400" />
         <div className="mb-8 flex items-center gap-4">
           <img src="/assets/images/icons/logo.svg" alt="" className="size-14" />
           <div>
-            <h1 className="text-2xl font-extrabold">{t('HEADER.LOGO')}</h1>
+            <h1 className="text-2xl font-semibold">{t('HEADER.LOGO')}</h1>
             <p className="text-muted">{t('LOGIN.ADMIN_PANEL')}</p>
           </div>
         </div>

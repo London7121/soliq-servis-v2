@@ -95,10 +95,10 @@ export function FileUploader({ historyKey, accept }: { historyKey?: string; acce
             <UploadCloud className="mx-auto mb-2 size-10 text-brand-500" />
             {file ? (
               <p className="font-semibold">
-                {file.name} <span className="text-slate-500">({formatFileSize(file.size)})</span>
+                {file.name} <span className="text-muted">({formatFileSize(file.size)})</span>
               </p>
             ) : (
-              <p className="text-slate-500">Faylni shu yerga tashlang yoki bosing</p>
+              <p className="text-muted">Faylni shu yerga tashlang yoki bosing</p>
             )}
           </div>
         </Upload.Dragger>
@@ -110,21 +110,21 @@ export function FileUploader({ historyKey, accept }: { historyKey?: string; acce
 
       <AdminCard className="p-6">
         <p className="mb-4 font-semibold">Yuklangan fayllar</p>
-        {history.length === 0 && <p className="text-sm text-slate-500">Hozircha yo‘q</p>}
+        {history.length === 0 && <p className="text-sm text-muted">Hozircha yo‘q</p>}
         <ul className="space-y-2">
           {history.map((f, i) => {
             const Icon = TYPE_ICON[f.type];
             return (
-              <li key={f.url + i} className="flex items-center gap-3 rounded-xl border border-slate-200 p-3">
+              <li key={f.url + i} className="flex items-center gap-3 rounded-xl border border-line p-3">
                 <Icon className="size-5 shrink-0 text-brand-600" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{f.name}</p>
                   <a href={f.url} target="_blank" rel="noopener noreferrer" className="block truncate text-xs text-brand-600">
                     {f.url}
                   </a>
-                  <p className="text-[11px] text-slate-400">{formatDateTime(f.createdAt)}</p>
+                  <p className="text-[11px] text-muted">{formatDateTime(f.createdAt)}</p>
                 </div>
-                <Button size="small" icon={copied === f.url ? <Check className="size-3.5 text-emerald-500" /> : <Copy className="size-3.5" />} onClick={() => copy(f.url)} />
+                <Button size="small" icon={copied === f.url ? <Check className="size-3.5 text-firuza-500" /> : <Copy className="size-3.5" />} onClick={() => copy(f.url)} />
                 {historyKey && (
                   <Button size="small" danger type="text" icon={<Trash2 className="size-3.5" />} onClick={() => saveHistory(history.filter((_, j) => j !== i))} />
                 )}

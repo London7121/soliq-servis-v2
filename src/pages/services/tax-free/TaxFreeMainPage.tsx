@@ -33,11 +33,11 @@ export default function TaxFreeMainPage() {
         {SERVICES.map(({ title, subtitle, Icon, route }) => {
           const content = (
             <>
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg">
+              <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-brand-900 text-tilla-200">
                 <Icon className="size-7" />
               </span>
               <span className="flex-1">
-                <span className="block text-xl font-bold">{title}</span>
+                <span className="block font-display text-xl font-semibold">{title}</span>
                 <span className="text-muted">{subtitle}</span>
               </span>
               <ArrowUpRight className="size-5 text-muted transition group-hover:text-brand-600" />
@@ -57,7 +57,7 @@ export default function TaxFreeMainPage() {
       </section>
 
       <section className="container-page mt-16">
-        <h2 className="mb-6 text-3xl font-extrabold">Highlights</h2>
+        <h2 className="mb-6 text-3xl font-semibold">Highlights</h2>
         <div className="grid gap-5 md:grid-cols-3">
           {HIGHLIGHTS.map((h, i) => (
             <Reveal key={i} delay={i * 80} className="card overflow-hidden">
@@ -77,13 +77,13 @@ export default function TaxFreeMainPage() {
       </section>
 
       <section className="container-page mt-16">
-        <h2 className="mb-6 text-3xl font-extrabold">Contact us</h2>
+        <h2 className="mb-6 text-3xl font-semibold">Contact us</h2>
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <div className="card overflow-hidden">
             <iframe title="Tashkent International Airport, Terminal 2" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full min-h-[420px] w-full border-0" />
           </div>
           <div className="card p-6 md:p-8">
-            <h3 className="mb-5 text-2xl font-extrabold">Contact form</h3>
+            <h3 className="mb-5 text-2xl font-semibold">Contact form</h3>
             <Form
               form={form}
               layout="vertical"

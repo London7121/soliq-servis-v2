@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="#000" stroke-width="1.1" stroke-linejoin="round">
+  <!-- Markaziy 8 qirrali yulduz (xotam): ikki kvadrat -->
+  <rect x="24.44" y="24.44" width="31.12" height="31.12"/>
+  <path d="M40 18 62 40 40 62 18 40Z"/>
+  <!-- Ichki oktagon -->
+  <path d="M40 27 49.2 30.8 53 40 49.2 49.2 40 53 30.8 49.2 27 40 30.8 30.8Z"/>
+  <!-- Qo'shni yulduzlarga ulanuvchi chiziqlar -->
+  <path d="M62 40H80M0 40H18M40 0V18M40 62V80"/>
+  <!-- Burchaklardagi rombchalar (qo'shni plitkalar bilan to'liq romb hosil qiladi) -->
+  <path d="M10 0 0 10M70 0 80 10M0 70 10 80M80 70 70 80"/>
+  <!-- Yulduzdan burchak rombiga diagonal -->
+  <path d="M24.44 24.44 5 5M55.56 24.44 75 5M24.44 55.56 5 75M55.56 55.56 75 75"/>
+</svg>

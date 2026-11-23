@@ -18,7 +18,7 @@ export default function BusinessPage() {
               <ul className="space-y-1.5">
                 {card.features.map((f) => (
                   <li key={f} className="flex items-center gap-2 text-sm font-medium">
-                    <CheckCircle2 className="size-4 text-emerald-500" />
+                    <CheckCircle2 className="size-4 text-firuza-500" />
                     {f}
                   </li>
                 ))}

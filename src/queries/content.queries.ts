@@ -1,5 +1,5 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { newsApi } from '@/api/news.api';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
+import { newsApi, type NewsList } from '@/api/news.api';
 import { adsApi } from '@/api/ads.api';
 import { vacancyApi } from '@/api/vacancy.api';
 import type { PageParams } from '@/api/types';
@@ -17,6 +17,37 @@ export function usePublicNews(params: PageParams) {
     queryKey: contentKeys.news('public', params),
     queryFn: () => newsApi.publicList(params),
     placeholderData: keepPreviousData,
+  });
+}
+
+/**
+ * Bitta yangilik (/news/:id). Ochiq API'da id bo'yicha olish yo'q — ro'yxat sahifalarini
+ * ketma-ket ko'rib chiqamiz (avval TanStack keshidagi ro'yxatlardan qidiriladi).
+ */
+/** Backend bir so'rovda ko'pi bilan 10 ta qaytaradi */
+const NEWS_SCAN_PAGE = 10;
+const NEWS_SCAN_MAX_PAGES = 30;
+
+export function usePublicNewsItem(id: number) {
+  const queryClient = useQueryClient();
+  return useQuery({
+    queryKey: contentKeys.newsItem(id),
+    enabled: Number.isFinite(id) && id > 0,
+    queryFn: async () => {
+      const cached = queryClient
+        .getQueriesData<NewsList>({ queryKey: ['news', 'public'] })
+        .flatMap(([, list]) => list?.items ?? [])
+        .find((n) => n.id === id);
+      if (cached) return cached;
+
+      for (let page = 1; page <= NEWS_SCAN_MAX_PAGES; page++) {
+        const list = await newsApi.publicList({ page, limit: NEWS_SCAN_PAGE });
+        const found = list.items.find((n) => n.id === id);
+        if (found) return found;
+        if (!list.items.length || page * NEWS_SCAN_PAGE >= list.total) break;
+      }
+      return null;
+    },
   });
 }
 

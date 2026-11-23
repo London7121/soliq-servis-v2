@@ -4,6 +4,7 @@ import { Collapse, Image } from 'antd';
 import { CheckCircle2, Download, ExternalLink, FileText, Globe, MessageCircle, Phone, Send, type LucideIcon } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
 import { AppVideo } from '@/components/media/AppVideo';
+import { Eyebrow, Girih, OrnamentRule } from '@/components/ui/Ornament';
 
 /**
  * Xizmat sahifalarining umumiy bloklari (ESF, Virtual kassa, Soliq App, Tax Free ...).
@@ -12,11 +13,12 @@ import { AppVideo } from '@/components/media/AppVideo';
 
 export function Section({ title, subtitle, children, className = '', id }: { title?: ReactNode; subtitle?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`container-page mt-16 md:mt-20 ${className}`}>
+    <section id={id} className={`container-page mt-20 md:mt-24 ${className}`}>
       {title && (
-        <div className="mb-8 max-w-3xl">
-          <h2 className="text-2xl font-extrabold text-ink md:text-3xl">{title}</h2>
-          {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
+        <div className="mb-10 max-w-3xl">
+          <h2 className="text-[1.75rem] leading-tight font-semibold text-ink md:text-[2.25rem]">{title}</h2>
+          <OrnamentRule className="mt-4" />
+          {subtitle && <p className="mt-4 text-muted">{subtitle}</p>}
         </div>
       )}
       {children}
@@ -31,9 +33,9 @@ export function CheckGrid({ items, columns = 3 }: { items: string[]; columns?: 2
   return (
     <div className={`grid gap-4 ${cols}`}>
       {items.map((key, i) => (
-        <Reveal key={key} delay={i * 50} className="card card-hover flex gap-3 p-5">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-brand-600 dark:text-brand-400" />
-          <p className="leading-snug font-semibold">{t(key)}</p>
+        <Reveal key={key} delay={i * 50} className="card card-hover flex gap-3.5 p-5">
+          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-firuza-500 dark:text-firuza-300" />
+          <p className="leading-snug font-medium">{t(key)}</p>
         </Reveal>
       ))}
     </div>
@@ -48,12 +50,14 @@ export function FeatureGrid({ items }: { items: { icon: string | LucideIcon; tit
       {items.map((item, i) => {
         const Icon = item.icon;
         return (
-          <Reveal key={item.title} delay={i * 50} className="card card-hover p-6">
-            <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-50 to-sky-50 ring-1 ring-brand-100 dark:from-brand-500/10 dark:to-sky-500/5 dark:ring-brand-500/20">
-              {typeof Icon === 'string' ? <img src={Icon} alt="" className="size-6 dark:invert" /> : <Icon className="size-6 text-brand-600 dark:text-brand-400" />}
+          <Reveal key={item.title} delay={i * 50} className="card card-hover group relative overflow-hidden p-6">
+            <Girih className="text-brand-900/[0.06] transition duration-500 group-hover:text-tilla-500/[0.16] dark:text-white/[0.04]" fade="radial" size={56} />
+            <span aria-hidden className="absolute top-0 left-6 h-[3px] w-10 bg-tilla-400 transition-all duration-300 group-hover:w-20" />
+            <span className="relative mb-5 grid size-12 place-items-center rounded-lg border border-brand-100 bg-brand-50 dark:border-brand-500/20 dark:bg-brand-500/10">
+              {typeof Icon === 'string' ? <img src={Icon} alt="" className="size-6 dark:invert" /> : <Icon className="size-6 text-brand-700 dark:text-brand-300" />}
             </span>
-            <h3 className="leading-snug font-bold">{t(item.title)}</h3>
-            {item.text && <p className="mt-2 text-sm text-muted">{t(item.text)}</p>}
+            <h3 className="relative font-display text-[1.05rem] leading-snug font-semibold">{t(item.title)}</h3>
+            {item.text && <p className="relative mt-2 text-sm text-muted">{t(item.text)}</p>}
           </Reveal>
         );
       })}
@@ -73,11 +77,11 @@ export function StepsGallery({ steps }: { steps: { img?: string; text: string }[
               {step.img ? (
                 <Image src={step.img} alt="" />
               ) : (
-                <div className="grid size-full place-items-center text-6xl font-extrabold text-brand-200 dark:text-brand-900">{i + 1}</div>
+                <div className="grid size-full place-items-center font-display text-6xl font-semibold text-tilla-300/70 dark:text-tilla-500/40">{String(i + 1).padStart(2, '0')}</div>
               )}
             </div>
             <div className="flex gap-3 p-4">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">{i + 1}</span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-900 font-display text-sm font-semibold text-tilla-200">{i + 1}</span>
               <p className="text-sm leading-snug">{t(step.text)}</p>
             </div>
           </Reveal>
@@ -105,12 +109,12 @@ export function DocumentCards({ docs }: { docs: { title: string; link: string }[
           rel="noopener noreferrer"
           className="card card-hover group flex items-center gap-4 p-5"
         >
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-red-50 text-red-500 dark:bg-red-500/10">
+          <span className="grid size-12 shrink-0 place-items-center rounded-lg border border-line bg-surface-2 text-brand-700 transition group-hover:border-tilla-300 group-hover:text-tilla-600 dark:text-brand-300">
             <FileText className="size-6" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block leading-snug font-semibold">{t(doc.title)}</span>
-            <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400">
+            <span className="block leading-snug font-medium">{t(doc.title)}</span>
+            <span className="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-300">
               <Download className="size-3.5" />
               {t('COMMON.DOWNLOAD')}
             </span>
@@ -128,7 +132,7 @@ export function Faq({ items, defaultOpenAll = false }: { items: { q: string; a: 
     <Collapse
       size="large"
       defaultActiveKey={defaultOpenAll ? items.map((_, i) => String(i)) : ['0']}
-      className="card !border-line [&_.ant-collapse-header]:!font-semibold"
+      className="card !border-line [&_.ant-collapse-header]:!py-5 [&_.ant-collapse-header]:!font-semibold [&_.ant-collapse-item-active_.ant-collapse-header]:!text-brand-700 dark:[&_.ant-collapse-item-active_.ant-collapse-header]:!text-brand-300 [&_.ant-collapse-expand-icon]:!text-tilla-500"
       items={items.map((item, i) => ({
         key: String(i),
         label: t(item.q),
@@ -168,12 +172,12 @@ export function ContactCards({ items }: { items: ContactCard[] }) {
             {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
             className="card card-hover group flex items-center gap-4 p-5"
           >
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-600/25">
+            <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-brand-900 text-tilla-200 transition group-hover:bg-brand-700">
               <Icon className="size-5" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm text-muted">{t(item.label)}</span>
-              <span className="block truncate font-bold">{item.value}</span>
+              <span className="block truncate font-semibold">{item.value}</span>
             </span>
             {external && <ExternalLink className="size-4 shrink-0 text-muted opacity-0 transition group-hover:opacity-100" />}
           </a>
@@ -200,22 +204,16 @@ export function ServiceHero({
   tone?: 'brand' | 'dark';
 }) {
   return (
-    <section
-      className={`relative overflow-hidden text-white ${
-        tone === 'brand' ? 'bg-gradient-to-br from-brand-900 via-brand-700 to-sky-600' : 'bg-gradient-to-br from-slate-950 via-brand-950 to-brand-900'
-      }`}
-    >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.12),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(56,189,248,0.25),transparent_45%)]" />
-      <div className={`container-page relative grid gap-10 py-14 md:py-20 ${aside ? 'lg:grid-cols-2 lg:items-center' : ''}`}>
-        <div className="animate-fade-up">
-          {eyebrow && (
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-medium backdrop-blur">
-              {eyebrow}
-            </span>
-          )}
-          <h1 className="text-3xl leading-tight font-extrabold text-balance md:text-5xl">{title}</h1>
-          {subtitle && <div className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{subtitle}</div>}
-          {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+    <section className={`relative overflow-hidden text-white ${tone === 'brand' ? 'bg-brand-900' : 'bg-[#0a0f1f]'}`}>
+      <Girih className="text-white/[0.06]" fade="right" spotlight />
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-20 size-[28rem] rounded-full bg-firuza-500/20 blur-3xl" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-tilla-500 via-tilla-300 to-transparent" />
+      <div className={`container-page relative grid gap-12 py-16 md:py-24 ${aside ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center' : ''}`}>
+        <div className="min-w-0 animate-fade-up">
+          {eyebrow && <Eyebrow tone="light" className="mb-5">{eyebrow}</Eyebrow>}
+          <h1 className="text-[2.1rem] leading-[1.12] font-semibold text-balance [overflow-wrap:anywhere] md:text-5xl xl:text-[3.4rem]">{title}</h1>
+          {subtitle && <div className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{subtitle}</div>}
+          {actions && <div className="mt-9 flex flex-wrap gap-3">{actions}</div>}
         </div>
         {aside && <div className="animate-fade-up [animation-delay:150ms]">{aside}</div>}
       </div>
@@ -223,15 +221,17 @@ export function ServiceHero({
   );
 }
 
-/** Hero ichidagi oq tugma-havola */
+/** Hero ichidagi tugma-havola: solid — tilla, ghost — ingichka chegarali */
 export function HeroButton({ href, children, variant = 'solid' }: { href: string; children: ReactNode; variant?: 'solid' | 'ghost' }) {
   const external = href.startsWith('http');
   return (
     <a
       href={href}
       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-      className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 font-bold transition ${
-        variant === 'solid' ? 'bg-white text-brand-700 shadow-lg hover:bg-brand-50' : 'border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20'
+      className={`inline-flex items-center gap-2 rounded-lg px-6 py-3.5 font-semibold transition ${
+        variant === 'solid'
+          ? 'bg-tilla-300 text-brand-950 hover:bg-tilla-200'
+          : 'border border-white/25 text-white hover:border-tilla-300 hover:text-tilla-200'
       }`}
     >
       {children}

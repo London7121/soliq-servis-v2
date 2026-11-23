@@ -54,13 +54,13 @@ export function LanguageSwitcher({ variant = 'dark' }: { variant?: 'dark' | 'lig
       <button
         type="button"
         aria-label="Til / Язык / Language"
-        className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold transition ${
+        className={`flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold tracking-wide transition ${
           variant === 'dark'
-            ? 'bg-white/10 text-white hover:bg-white/20'
-            : 'border border-line bg-surface text-ink hover:border-brand-400'
+            ? 'text-white/85 hover:bg-white/10 hover:text-white'
+            : 'border border-line bg-surface text-ink hover:border-tilla-400'
         }`}
       >
-        <Globe className="size-4" />
+        <Globe className="size-3.5" />
         {current.label}
         <ChevronDown className="size-3.5 opacity-70" />
       </button>

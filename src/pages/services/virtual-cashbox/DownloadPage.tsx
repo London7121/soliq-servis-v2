@@ -11,7 +11,7 @@ export default function DownloadPage() {
           const fileName = decodeURIComponent(item.url.split('/').pop() ?? '');
           return (
             <Reveal key={item.url} delay={i * 60} className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sky-50 text-sky-600 dark:bg-sky-500/10">
+              <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-firuza-50 text-firuza-600 dark:bg-firuza-500/10">
                 <MonitorDown className="size-7" />
               </span>
               <div className="min-w-0 flex-1">

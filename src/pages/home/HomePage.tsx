@@ -1,107 +1,187 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, BarChart3, FileSignature, LogIn } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileSignature, LogIn, Phone, Send } from 'lucide-react';
 import { SegmentsPanel } from '@/components/segments/SegmentsPanel';
 import { ServicesGrid } from '@/components/services/ServicesGrid';
 import { SectionTitle } from '@/components/ui/PageHero';
+import { Eyebrow, Girih } from '@/components/ui/Ornament';
 import { LINKS } from '@/data/home';
 import { NewsCarousel } from './components/NewsCarousel';
 import { StatsPanel } from './components/StatsPanel';
 import { PartnersMarquee } from './components/PartnersMarquee';
+import { GuideWizard } from '@/components/guide/GuideWizard';
+
+const sectionLinkClass =
+  'group inline-flex items-center gap-2 border-b border-tilla-400 pb-1 text-sm font-semibold text-brand-800 transition hover:border-brand-700 dark:text-brand-200 dark:hover:border-brand-300';
 
 export default function HomePage() {
   const { t } = useTranslation();
 
   return (
     <>
-      {/* ── Segmentlar ── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50/80 to-transparent pt-10 pb-6 dark:from-brand-950/40">
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[60rem] -translate-x-1/2 rounded-full bg-brand-400/15 blur-3xl" />
-        <div className="container-page relative">
+      {/* ── Hero + segmentlar ── */}
+      <section>
+        <div className="relative overflow-hidden bg-brand-950 text-white">
+          <Girih className="text-white/[0.06]" fade="right" size={96} spotlight />
+          <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-32 size-[34rem] rounded-full bg-firuza-500/20 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -top-40 right-0 size-[28rem] rounded-full bg-brand-500/25 blur-3xl" />
+
+          <div className="container-page relative grid gap-12 pt-14 pb-36 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:pb-40">
+            <div className="animate-fade-up">
+              <Eyebrow tone="light" className="mb-6">
+                {t('HEADER.LOGO')} · {t('HEADER.LOGOC')}
+              </Eyebrow>
+              <h1 className="max-w-3xl text-[2.3rem] leading-[1.08] font-semibold text-balance md:text-[3.4rem] lg:text-[3.9rem]">
+                {t('HOME.HERO.TITLE')}
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{t('HOME.HERO.SUBTITLE')}</p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link
+                  to="/all-services"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-tilla-300 px-6 py-3.5 font-semibold text-brand-950 transition hover:bg-tilla-200"
+                >
+                  {t('FOOTER.LINKS.SERVICES_ALL')}
+                  <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+                </Link>
+                <a
+                  href="tel:1198"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:border-tilla-300 hover:text-tilla-200"
+                >
+                  <Phone className="size-4" />
+                  {t('FOOTER.CALLCENTER')} 1198
+                </a>
+              </div>
+            </div>
+
+            {/* Tezkor kirish: EHF tizimi va QR */}
+            <div className="animate-fade-up [animation-delay:150ms]">
+              <div className="rounded-xl border border-white/12 bg-white/[0.05] p-6 backdrop-blur-md md:p-7">
+                <Eyebrow tone="light" className="mb-5">
+                  {t('HOME.HERO.QUICK')}
+                </Eyebrow>
+                <h2 className="font-display text-xl leading-snug font-semibold">{t('EHF.TITLE')}</h2>
+                <p className="mt-3 flex items-center gap-2.5 text-sm text-white/70">
+                  <FileSignature className="size-4 shrink-0 text-tilla-300" />
+                  {t('EHF.SYSTEM')}
+                </p>
+                <a
+                  href={LINKS.facturaLogin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-brand-900 transition hover:bg-tilla-100"
+                >
+                  <LogIn className="size-4" />
+                  {t('EHF.LOGIN')}
+                </a>
+
+                <div aria-hidden className="my-6 h-px bg-gradient-to-r from-tilla-400/60 via-white/10 to-transparent" />
+
+                <a href={LINKS.taplink} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
+                  <span className="shrink-0 rounded-lg bg-white p-1.5">
+                    <img src={LINKS.taplinkQrImage} alt="QR" className="size-20" />
+                  </span>
+                  <span className="text-sm leading-snug text-white/80 transition group-hover:text-white">
+                    {t('QR_PAGE.DESCRIPTION')}
+                    <ArrowUpRight className="ml-1 inline size-4 text-tilla-300" />
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Segmentlar: kartochkalar hero chegarasini "kesib" o'tadi */}
+        <div className="container-page relative z-10 -mt-24">
+          <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">{t('HOME.HERO.WHO')}</p>
           <SegmentsPanel />
         </div>
       </section>
 
-      {/* ── Xizmatlar + tezkor kartochkalar ── */}
-      <section className="container-page mt-10">
-        <SectionTitle
-          title={t('FOOTER.LINKS.SERVICES')}
-          action={
-            <Link
-              to="/all-services"
-              className="group inline-flex items-center gap-2 rounded-xl px-4 py-2 font-semibold text-brand-600 transition hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-white/5"
-            >
-              {t('FOOTER.LINKS.SERVICES_ALL')}
-              <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-            </Link>
-          }
-        />
+      {/* ── "Menga nima kerak?" yo'riqchisi ── */}
+      <section id="yoriqchi" className="container-page scroll-mt-[calc(var(--header-h)+24px)] pt-16">
+        <GuideWizard />
+      </section>
 
-        <div className="grid gap-5 xl:grid-cols-[1fr_300px]">
+      {/* ── Xizmatlar ── */}
+      <section className="relative overflow-hidden">
+        <Girih className="text-brand-900/[0.05] dark:text-white/[0.035]" fade="radial" />
+        <div className="container-page relative pt-10 pb-20">
+          <SectionTitle
+            title={t('FOOTER.LINKS.SERVICES')}
+            action={
+              <Link to="/all-services" className={sectionLinkClass}>
+                {t('FOOTER.LINKS.SERVICES_ALL')}
+                <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+              </Link>
+            }
+          />
           <ServicesGrid />
+        </div>
+      </section>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
-            {/* QR → taplink */}
-            <a
-              href={LINKS.taplink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card card-hover flex flex-col items-center gap-4 p-6 text-center"
-            >
-              <p className="text-sm font-semibold text-ink/85">{t('QR_PAGE.DESCRIPTION')}</p>
-              <img src={LINKS.taplinkQrImage} alt="QR" className="size-36 rounded-xl bg-white p-2 ring-1 ring-line" />
-            </a>
-
-            {/* Elektron hisobvaraq-faktura */}
-            <div className="relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-6 text-white shadow-[var(--shadow-card-hover)]">
-              <div className="pointer-events-none absolute -top-10 -right-10 size-40 rounded-full bg-white/10 blur-2xl" />
-              <h2 className="relative mb-4 font-display text-lg leading-snug font-bold">{t('EHF.TITLE')}</h2>
-              <div className="relative mb-6 flex items-center gap-2.5 rounded-xl bg-white/10 px-3 py-2.5 text-sm">
-                <FileSignature className="size-5 shrink-0" />
-                {t('EHF.SYSTEM')}
-              </div>
-              <a
-                href={LINKS.facturaLogin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-brand-700 transition hover:bg-brand-50"
-              >
-                <LogIn className="size-4" />
-                {t('EHF.LOGIN')}
-              </a>
+      {/* ── Yangiliklar + ko'rsatkichlar ── */}
+      <section className="relative overflow-hidden bg-surface">
+        <Girih className="text-tilla-500/[0.12] dark:text-white/[0.035]" fade="left" size={60} />
+        <div className="container-page relative grid gap-8 py-10 lg:grid-cols-[1.5fr_1fr]">
+          <div>
+            <SectionTitle
+              title={t('HOME.NEWS')}
+              action={
+                <Link to="/news" className={sectionLinkClass}>
+                  {t('HOME.ALL_NEWS')}
+                  <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+                </Link>
+              }
+            />
+            <NewsCarousel />
+          </div>
+          <div className="flex flex-col">
+            <SectionTitle title={t('HOME.Performance_Indicators')} />
+            <div className="flex-1">
+              <StatsPanel />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Yangiliklar + ko'rsatkichlar ── */}
-      <section className="container-page mt-20 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <SectionTitle
-            title={t('HOME.NEWS')}
-            className="!mb-5"
-            action={
-              <Link
-                to="/news"
-                className="group inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
-              >
-                {t('HOME.ALL_NEWS')}
-                <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-              </Link>
-            }
-          />
-          <NewsCarousel />
-        </div>
-        <div>
-          <div className="mb-5 flex h-[42px] items-center gap-2.5">
-            <BarChart3 className="size-6 text-brand-600 dark:text-brand-400" />
-            <h2 className="text-2xl font-extrabold text-ink md:text-3xl">{t('HOME.Performance_Indicators')}</h2>
+      {/* ── Call-markaz chaqiruvi + hamkorlar ── */}
+      <section className="relative overflow-hidden">
+        <Girih className="text-brand-900/[0.05] dark:text-white/[0.035]" fade="bottom" />
+        <div className="container-page relative pt-10">
+          <div className="relative overflow-hidden rounded-xl bg-brand-900 px-6 py-5 text-white md:px-12">
+            <Girih className="text-white/[0.07]" fade="left" />
+            <div aria-hidden className="absolute top-0 bottom-0 left-0 w-1 bg-tilla-400" />
+            <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-xl">
+                <h2 className="font-display text-[1.9rem] leading-tight font-semibold md:text-[2.4rem]">{t('HOME.CTA.TITLE')}</h2>
+                <p className="mt-3 text-white/75">{t('HOME.CTA.TEXT')}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="tel:1198"
+                  className="inline-flex items-center gap-3 rounded-lg bg-tilla-300 px-6 py-3.5 text-brand-950 transition hover:bg-tilla-200"
+                >
+                  <Phone className="size-5" />
+                  <span className="font-display text-2xl leading-none font-semibold">1198</span>
+                </a>
+                <a
+                  href="https://t.me/soliqservis"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-4 font-semibold transition hover:border-tilla-300 hover:text-tilla-200"
+                >
+                  <Send className="size-4" />
+                  {t('CONTACTS.TG_CHANNEL')}
+                </a>
+              </div>
+            </div>
           </div>
-          <StatsPanel />
+        </div>
+
+        <div className="relative pb-2">
+          <PartnersMarquee />
         </div>
       </section>
-
-      <PartnersMarquee />
     </>
   );
 }

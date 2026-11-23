@@ -1,5 +1,6 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
 import { Button, Result } from 'antd';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Sahifa ichida kutilmagan xato bo'lsa yoki yangi deploydan keyin eski chunk topilmasa.
@@ -7,6 +8,7 @@ import { Button, Result } from 'antd';
  */
 export function RouteError() {
   const error = useRouteError();
+  const { t } = useTranslation();
 
   const isChunkError =
     error instanceof Error && /dynamically imported module|Importing a module script failed/i.test(error.message);
@@ -24,13 +26,13 @@ export function RouteError() {
     <div className="grid min-h-screen place-items-center bg-page p-6">
       <Result
         status={status === 404 ? '404' : '500'}
-        title={status === 404 ? 'Sahifa topilmadi' : 'Xatolik yuz berdi'}
-        subTitle={status === 404 ? undefined : 'Sahifani yangilab ko‘ring yoki bosh sahifaga qayting.'}
+        title={status === 404 ? t('UI.NOT_FOUND') : t('UI.ERROR')}
+        subTitle={status === 404 ? undefined : t('UI.ERROR_HINT')}
         extra={
           <div className="flex justify-center gap-3">
-            <Button onClick={() => window.location.reload()}>Yangilash</Button>
+            <Button onClick={() => window.location.reload()}>{t('UI.RELOAD')}</Button>
             <Link to="/">
-              <Button type="primary">Bosh sahifa</Button>
+              <Button type="primary">{t('UI.HOME')}</Button>
             </Link>
           </div>
         }

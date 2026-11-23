@@ -81,7 +81,7 @@ export default function ServicesStatsPage() {
               render: (_, s) => (
                 <div>
                   <b>{s.name_uz}</b>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted">
                     {s.contact_email} {s.contact_phone && `· ${s.contact_phone}`}
                   </p>
                 </div>

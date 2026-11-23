@@ -84,7 +84,7 @@ export default function ServicesAdminPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              prefix={<Search className="size-4 text-slate-400" />}
+              prefix={<Search className="size-4 text-muted" />}
               placeholder="Qidirish..."
               className="!w-64"
             />
@@ -217,7 +217,7 @@ function ServiceDetailDrawer({ id, onClose }: { id: number | null; onClose: () =
                 <Tag color="blue">{item.kind}</Tag>
                 <Tag>ID: {item.id}</Tag>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted">
                 Yaratilgan: {formatDateTime(item.created_at)} · Yangilangan: {formatDateTime(item.updated_at)}
               </p>
             </div>

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2 } from 'lucide-react';
+import { PatternPanel } from '@/components/ui/Ornament';
+import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from './SectionHeading';
 
 /** "Jamiyat faoliyatining predmeti va maqsadlari" (URL tarixiy sabablarga ko'ra /awards) */
@@ -9,19 +10,22 @@ export default function AwardsSection() {
   const { t } = useTranslation();
   return (
     <>
-      <SectionHeading title={t('PURPOSE.TITLE')} />
-      <div className="card space-y-4 p-6 leading-relaxed">
-        <p>{t('PURPOSE.INTRO')}</p>
-        <p className="font-semibold">{t('PURPOSE.LEAD')}</p>
-        <ul className="space-y-3">
-          {ACTIVITIES.map((key) => (
-            <li key={key} className="flex gap-3">
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-brand-600" />
-              <span className="text-ink/85">{t(key)}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <PatternPanel tone="paper" accent="left" fade="right" className="mb-10 rounded-xl">
+        <div className="space-y-3 p-6 leading-relaxed md:p-8">
+          <p className="font-display text-xl leading-snug font-semibold">{t('PURPOSE.INTRO')}</p>
+          <p className="text-ink/80">{t('PURPOSE.LEAD')}</p>
+        </div>
+      </PatternPanel>
+
+      <SectionHeading title={t('OPEN_DATA.ACTIVITY')} />
+      <ol className="grid gap-x-10 md:grid-cols-2">
+        {ACTIVITIES.map((key, i) => (
+          <Reveal as="li" key={key} delay={Math.min(i, 8) * 40} className="flex gap-5 border-b border-line py-5">
+            <span className="font-display text-3xl leading-none font-semibold text-tilla-400 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <span className="leading-relaxed text-ink/85">{t(key)}</span>
+          </Reveal>
+        ))}
+      </ol>
     </>
   );
 }

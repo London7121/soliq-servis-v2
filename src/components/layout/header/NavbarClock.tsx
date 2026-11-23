@@ -29,10 +29,10 @@ export function NavbarClock({ className = '' }: { className?: string }) {
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-sm font-semibold tabular-nums tracking-wider">
+      <span className="font-mono text-xs font-semibold text-tilla-200 tabular-nums tracking-wider">
         {time.hour}:{time.minute}:{time.second}
       </span>
-      <span className="hidden text-xs text-white/75 lg:inline">{formatDate(time, i18n.language)}</span>
+      <span className="hidden text-xs text-white/65 lg:inline">{formatDate(time, i18n.language)}</span>
     </div>
   );
 }

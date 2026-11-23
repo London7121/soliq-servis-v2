@@ -99,7 +99,7 @@ export default function AdsEditPage() {
               {preview ? (
                 <img src={preview} alt="" className="mx-auto max-h-56 rounded-lg object-contain" />
               ) : (
-                <div className="py-8 text-slate-500">
+                <div className="py-8 text-muted">
                   <ImagePlus className="mx-auto mb-2 size-8" />
                   {t('ADS.EDIT.CHOOSE_FILE')}
                   <p className="text-xs">{t('ADS.EDIT.PREVIEW_EMPTY')}</p>

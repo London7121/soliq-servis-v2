@@ -32,7 +32,7 @@ export function VideoGallery({ videos, renderDescription }: { videos: GalleryVid
               <a href={video.url} target="_blank" rel="noopener noreferrer" className="group relative block aspect-video overflow-hidden rounded-[1rem] bg-black">
                 <img src={youtubeThumb(video.url)} alt="" loading="lazy" className="size-full object-cover opacity-90 transition duration-500 group-hover:scale-105" />
                 <span className="absolute inset-0 grid place-items-center bg-black/10 transition group-hover:bg-black/30">
-                  <YoutubeIcon className="size-16 text-red-600 drop-shadow-lg transition group-hover:scale-110" />
+                  <YoutubeIcon className="size-16 text-red-600 drop-shadow-[var(--shadow-card-hover)] transition group-hover:scale-110" />
                 </span>
               </a>
             ) : playing === video.url ? (
@@ -42,7 +42,7 @@ export function VideoGallery({ videos, renderDescription }: { videos: GalleryVid
                 type="button"
                 onClick={() => setPlaying(video.url)}
                 aria-label={`Ijro etish: ${video.title}`}
-                className="group relative block aspect-video w-full overflow-hidden rounded-[1rem] bg-gradient-to-br from-brand-950 to-brand-800"
+                className="group relative block aspect-video w-full overflow-hidden rounded-lg bg-brand-950"
               >
                 {video.poster ? (
                   <img src={video.poster} alt="" loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
@@ -50,9 +50,9 @@ export function VideoGallery({ videos, renderDescription }: { videos: GalleryVid
                   // Kadr-eskiz: brauzer faqat metadata va 1-soniyani yuklaydi
                   <video src={`${video.url}#t=1`} preload="metadata" muted playsInline className="size-full object-contain transition duration-500 group-hover:scale-105" />
                 )}
-                <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent transition group-hover:from-black/60" />
+                <span className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent transition group-hover:from-brand-950/80" />
                 <span className="absolute inset-0 grid place-items-center">
-                  <span className="grid size-16 place-items-center rounded-full bg-white/95 text-brand-700 shadow-2xl ring-8 ring-white/20 backdrop-blur transition duration-300 group-hover:scale-110 group-hover:ring-white/30">
+                  <span className="grid size-16 place-items-center rounded-full bg-tilla-300 text-brand-950 shadow-2xl ring-8 ring-tilla-300/25 transition duration-300 group-hover:scale-110 group-hover:ring-tilla-300/40">
                     <Play className="ml-1 size-7 fill-current" />
                   </span>
                 </span>
@@ -61,7 +61,7 @@ export function VideoGallery({ videos, renderDescription }: { videos: GalleryVid
           </div>
 
           <div className="flex flex-1 flex-col p-5">
-            <h3 className="leading-snug font-bold text-ink">{video.title}</h3>
+            <h3 className="font-display leading-snug font-semibold text-ink">{video.title}</h3>
             {renderDescription
               ? renderDescription(video)
               : video.description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{video.description}</p>}

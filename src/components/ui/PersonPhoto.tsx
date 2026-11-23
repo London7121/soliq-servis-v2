@@ -17,8 +17,8 @@ export function PersonPhoto({ src, name, className = '' }: { src?: string; name?
     .map((w) => w[0]?.toUpperCase())
     .join('');
   return (
-    <div className={`grid place-items-center bg-gradient-to-br from-brand-100 to-sky-100 text-brand-700 dark:from-brand-900 dark:to-brand-800 dark:text-brand-200 ${className}`}>
-      {initials ? <span className="font-display text-4xl font-extrabold">{initials}</span> : <User className="size-1/3" />}
+    <div className={`grid place-items-center bg-brand-900 font-display text-tilla-200 dark:bg-brand-800 ${className}`}>
+      {initials ? <span className="font-display text-4xl font-semibold">{initials}</span> : <User className="size-1/3" />}
     </div>
   );
 }

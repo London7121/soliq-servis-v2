@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Download, FileText } from 'lucide-react';
+import { Clock, Download } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 
 /**
@@ -25,34 +25,35 @@ const ITEMS: { key: string; href?: string }[] = [
 
 export default function DatasetsSection() {
   const { t } = useTranslation();
+  const available = ITEMS.filter((i) => i.href).length;
   return (
     <>
-      <SectionHeading title={t('DATASETS.TITLE')} />
-      <div className="grid gap-4 md:grid-cols-2">
-        {ITEMS.map((item) => (
-          <article key={item.key} className="card flex items-center gap-4 p-5">
-            <FileText className="size-6 shrink-0 text-brand-600" />
-            <h3 className="flex-1 leading-snug font-semibold">{t(`DATASETS.ITEMS.${item.key}`)}</h3>
+      <SectionHeading title={t('OPEN_DATA.DATASETS')} subtitle={`${available} / ${ITEMS.length} ${t('OPEN_DATA.AVAILABLE').toLowerCase()}`} />
+      <ol className="overflow-hidden rounded-xl border border-line bg-surface">
+        {ITEMS.map((item, i) => (
+          <li key={item.key} className="flex items-center gap-4 border-b border-line px-5 py-4 last:border-b-0">
+            <span className="w-8 shrink-0 font-display text-lg text-tilla-500 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <span className={`flex-1 leading-snug ${item.href ? 'font-medium' : 'text-muted'}`}>{t(`DATASETS.ITEMS.${item.key}`)}</span>
             {item.href ? (
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener"
                 download
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand-900 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
               >
-                <Download className="size-4" />
-                {t('COMMON.DOWNLOAD')}
+                <Download className="size-4 text-tilla-200" />
+                <span className="hidden sm:inline">{t('COMMON.DOWNLOAD')}</span>
               </a>
             ) : (
-              <span className="inline-flex shrink-0 cursor-not-allowed items-center gap-1.5 rounded-xl bg-surface-2 px-3.5 py-2 text-sm font-semibold text-muted">
-                <Download className="size-4" />
-                {t('COMMON.DOWNLOAD')}
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs font-semibold text-muted">
+                <Clock className="size-3.5" />
+                {t('OPEN_DATA.SOON')}
               </span>
             )}
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </>
   );
 }

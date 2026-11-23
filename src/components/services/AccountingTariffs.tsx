@@ -6,6 +6,7 @@ import { Check, Minus, Phone, Search, Sparkles } from 'lucide-react';
 import { fetchStaticJson } from '@/api/external.api';
 import { useLanguageStore, type Lang } from '@/stores/language.store';
 import { formatNumber } from '@/lib/format';
+import { PatternPanel } from '@/components/ui/Ornament';
 
 /**
  * «Soliq-servis» AJ buxgalteriya xizmatlari tariflari.
@@ -73,7 +74,7 @@ export function AccountingTariffs() {
         {tl(value)}
       </span>
     ) : value ? (
-      <span aria-label={t('TARIFFS.INCLUDED')} className="inline-grid size-6 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15">
+      <span aria-label={t('TARIFFS.INCLUDED')} className="inline-grid size-6 place-items-center rounded-full bg-firuza-100 text-firuza-600 dark:bg-firuza-500/15">
         <Check className="size-4" strokeWidth={3} />
       </span>
     ) : (
@@ -85,7 +86,7 @@ export function AccountingTariffs() {
       {/* Sarlavha + hudud tanlash */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold md:text-3xl">{t('TARIFFS.TITLE')}</h2>
+          <h2 className="text-2xl font-semibold md:text-3xl">{t('TARIFFS.TITLE')}</h2>
           <p className="mt-2 max-w-2xl text-muted">{t('TARIFFS.SUBTITLE')}</p>
         </div>
         <Segmented
@@ -114,12 +115,12 @@ export function AccountingTariffs() {
               onClick={() => setSelectedKey(tier.key)}
               className={`relative flex flex-col rounded-[var(--radius-card)] border-2 p-5 text-left transition duration-300 ${
                 selected
-                  ? 'border-brand-600 bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-[var(--shadow-card-hover)]'
-                  : 'border-line bg-surface hover:-translate-y-1 hover:border-brand-300'
+                  ? 'border-brand-900 bg-brand-900 text-white shadow-[var(--shadow-card-hover)] dark:border-brand-700 dark:bg-brand-800'
+                  : 'border-line bg-surface hover:border-tilla-300'
               }`}
             >
               {recommended && (
-                <span className="absolute -top-3 left-5 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-amber-950 shadow">
+                <span className="absolute -top-3 left-5 inline-flex items-center gap-1 rounded-full bg-tilla-400 px-2.5 py-0.5 text-[11px] font-bold text-tilla-950 shadow">
                   <Sparkles className="size-3" />
                   {t('TARIFFS.RECOMMENDED')}
                 </span>
@@ -129,13 +130,13 @@ export function AccountingTariffs() {
               </span>
               {price !== null ? (
                 <>
-                  <span className="font-display text-2xl font-extrabold tabular-nums">
+                  <span className="font-display text-2xl font-semibold tabular-nums">
                     {formatNumber(price)} <small className="text-sm font-semibold">{t('TARIFFS.SUM')}</small>
                   </span>
                   <span className={`text-sm ${selected ? 'text-white/70' : 'text-muted'}`}>{t('TARIFFS.PER_MONTH')}</span>
                 </>
               ) : (
-                <span className="font-display text-xl font-extrabold">{t('TARIFFS.NEGOTIABLE')}</span>
+                <span className="font-display text-xl font-semibold">{t('TARIFFS.NEGOTIABLE')}</span>
               )}
               <span className={`mt-4 border-t pt-3 text-sm ${selected ? 'border-white/20 text-white/85' : 'border-line text-muted'}`}>
                 <b className={selected ? 'text-white' : 'text-ink'}>{includedCount(tier.key)}</b> {t('TARIFFS.SERVICES_INCLUDED')}
@@ -148,7 +149,7 @@ export function AccountingTariffs() {
       {/* Taqqoslash */}
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-xl font-extrabold">{t('TARIFFS.COMPARE')}</h3>
+          <h3 className="text-xl font-semibold">{t('TARIFFS.COMPARE')}</h3>
           <Input
             allowClear
             value={query}
@@ -220,7 +221,7 @@ export function AccountingTariffs() {
               .filter((s) => coverage(s, selectedKey) !== false)
               .map((s) => (
                 <li key={s.name.uz} className="flex items-start gap-3 px-4 py-3 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-500" strokeWidth={3} />
+                  <Check className="mt-0.5 size-4 shrink-0 text-firuza-500" strokeWidth={3} />
                   <span className="flex-1">{tl(s.name)}</span>
                   {typeof coverage(s, selectedKey) === 'object' && <CoverageCell value={coverage(s, selectedKey)} />}
                 </li>
@@ -256,7 +257,7 @@ export function AccountingTariffs() {
       {/* Kelishuv asosida + bog'lanish */}
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <section className="card p-6">
-          <h3 className="mb-4 text-lg font-extrabold">{t('TARIFFS.BY_AGREEMENT')}</h3>
+          <h3 className="mb-4 text-lg font-semibold">{t('TARIFFS.BY_AGREEMENT')}</h3>
           <ul className="grid gap-2 sm:grid-cols-2">
             {data.negotiable.map((n) => (
               <li key={n.name.uz} className="flex gap-2 text-sm">
@@ -266,17 +267,17 @@ export function AccountingTariffs() {
             ))}
           </ul>
         </section>
-        <section className="flex flex-col justify-center rounded-[var(--radius-card)] bg-gradient-to-br from-brand-600 to-brand-900 p-6 text-white">
-          <h3 className="mb-2 text-lg font-extrabold">{t('TARIFFS.CTA_TITLE')}</h3>
+        <PatternPanel as="section" tone="brand" accent="top" fade="radial" className="flex flex-col justify-center rounded-xl p-6">
+          <h3 className="mb-2 text-lg font-semibold">{t('TARIFFS.CTA_TITLE')}</h3>
           <p className="mb-5 text-white/80">{t('TARIFFS.CTA_TEXT')}</p>
           <a
             href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`}
-            className="inline-flex w-fit items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-brand-700 transition hover:bg-brand-50"
+            className="inline-flex w-fit items-center gap-2 rounded-lg bg-tilla-300 px-5 py-3 font-semibold text-brand-950 transition hover:bg-tilla-200"
           >
             <Phone className="size-4" />
             {CONTACT_PHONE}
           </a>
-        </section>
+        </PatternPanel>
       </div>
 
       <p className="text-xs text-muted">{t('TARIFFS.SOURCE')}</p>

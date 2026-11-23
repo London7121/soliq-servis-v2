@@ -23,30 +23,41 @@ export function SegmentsPanel({ initial = null }: { initial?: number | null }) {
               type="button"
               onClick={() => setActive(isActive ? null : i)}
               aria-expanded={isActive}
-              className={`group relative flex items-center gap-4 overflow-hidden rounded-[var(--radius-card)] border p-5 text-left transition duration-300 ${
+              className={`group relative flex items-center gap-4 overflow-hidden rounded-xl border p-5 text-left shadow-[0_22px_44px_-28px_rgba(17,28,55,0.45)] transition duration-300 ${
                 isActive
-                  ? 'border-brand-500 bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-[var(--shadow-card-hover)]'
-                  : 'card card-hover'
+                  ? 'border-brand-900 bg-brand-900 text-white dark:border-brand-700 dark:bg-brand-800'
+                  : 'border-line bg-surface hover:border-brand-300 dark:hover:border-brand-600'
               }`}
             >
+              {/* tepadagi tilla chiziq: hover va faol holatda */}
               <span
-                className={`grid size-16 shrink-0 place-items-center rounded-2xl transition ${
-                  isActive ? 'bg-white/15' : 'bg-brand-50 dark:bg-brand-500/10'
+                aria-hidden
+                className={`absolute inset-x-0 top-0 h-[3px] origin-left bg-tilla-400 transition-transform duration-300 ${
+                  isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}
+              />
+              <span
+                className={`grid size-16 shrink-0 place-items-center rounded-lg transition ${
+                  isActive ? 'bg-white/10' : 'bg-surface-2'
                 }`}
               >
                 <img src={segment.icon} alt="" className="size-11 object-contain" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-display text-lg font-bold">{t(segment.title)}</span>
+                <span className="mb-0.5 block font-display text-lg font-semibold">{t(segment.title)}</span>
                 {segment.links.map((link) => (
-                  <span key={link.text} className={`block text-sm ${isActive ? 'text-white/80' : 'text-muted'}`}>
+                  <span key={link.text} className={`block text-sm ${isActive ? 'text-white/70' : 'text-muted'}`}>
                     {t(link.text)}
                   </span>
                 ))}
               </span>
-              <ChevronDown
-                className={`size-5 shrink-0 transition duration-300 ${isActive ? 'rotate-180' : 'text-muted group-hover:text-brand-600'}`}
-              />
+              <span
+                className={`grid size-9 shrink-0 place-items-center rounded-full border transition duration-300 ${
+                  isActive ? 'rotate-180 border-tilla-300/60 text-tilla-200' : 'border-line text-muted group-hover:border-tilla-400 group-hover:text-tilla-600'
+                }`}
+              >
+                <ChevronDown className="size-4" />
+              </span>
             </button>
           );
         })}
@@ -58,7 +69,7 @@ export function SegmentsPanel({ initial = null }: { initial?: number | null }) {
 }
 
 function GroupIcon({ group }: { group: SegmentGroup }) {
-  if (group.icon === 'sync') return <RefreshCw className="size-5 text-brand-600 dark:text-brand-400" />;
+  if (group.icon === 'sync') return <RefreshCw className="size-5 text-brand-700 dark:text-brand-300" />;
   return <img src={group.icon} alt="" className="size-6 object-contain" />;
 }
 
@@ -71,19 +82,19 @@ function SegmentDetails({ segment }: { segment: Segment }) {
     g.blank ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
   return (
-    <div className="card mt-4 animate-fade-up overflow-hidden">
+    <div className="card mt-4 animate-fade-up overflow-hidden shadow-[var(--shadow-card-hover)]">
       {/* Desktop: chapda bo'limlar, o'ngda havolalar */}
       <div className="hidden md:grid md:grid-cols-[300px_1fr]">
-        <div className="border-r border-line bg-surface-2/50 p-3">
+        <div className="border-r border-line bg-surface-2/60 py-3">
           {segment.dropdown.map((g, i) => (
             <button
               key={g.text}
               type="button"
               onClick={() => setOpenGroup(i)}
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${
+              className={`flex w-full items-center gap-3 border-l-[3px] px-4 py-3 text-left text-sm font-medium transition ${
                 openGroup === i
-                  ? 'bg-surface text-brand-700 shadow-sm dark:text-brand-300'
-                  : 'text-ink/75 hover:bg-surface/70'
+                  ? 'border-tilla-400 bg-surface text-brand-800 dark:text-brand-200'
+                  : 'border-transparent text-ink/75 hover:bg-surface/60'
               }`}
             >
               <GroupIcon group={g} />
@@ -92,16 +103,16 @@ function SegmentDetails({ segment }: { segment: Segment }) {
           ))}
         </div>
         {group && (
-          <div className="grid content-start gap-2 p-5 lg:grid-cols-2">
+          <div className="grid content-start gap-1 p-5 lg:grid-cols-2">
             {group.children.map((link) => (
               <a
                 key={link.text}
                 href={link.url}
                 {...linkProps(group)}
-                className="group flex items-start justify-between gap-3 rounded-xl border border-transparent px-4 py-3 text-sm text-ink/85 transition hover:border-brand-200 hover:bg-brand-50/60 hover:text-brand-700 dark:hover:border-brand-800 dark:hover:bg-brand-500/5 dark:hover:text-brand-300"
+                className="group flex items-start justify-between gap-3 rounded-lg border-b border-line/70 px-4 py-3.5 text-sm text-ink/85 transition hover:bg-surface-2 hover:text-brand-800 dark:hover:text-brand-200"
               >
                 {t(link.text)}
-                <ArrowUpRight className="mt-0.5 size-4 shrink-0 opacity-40 transition group-hover:opacity-100" />
+                <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-tilla-500 opacity-50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
               </a>
             ))}
           </div>
@@ -128,7 +139,7 @@ function SegmentDetails({ segment }: { segment: Segment }) {
                     key={link.text}
                     href={link.url}
                     {...linkProps(g)}
-                    className="block rounded-lg bg-surface-2/60 px-3 py-2.5 text-sm text-ink/85"
+                    className="block rounded-md border-l-2 border-tilla-400/60 bg-surface-2/60 px-3 py-2.5 text-sm text-ink/85"
                   >
                     {t(link.text)}
                   </a>

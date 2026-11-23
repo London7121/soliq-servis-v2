@@ -9,7 +9,7 @@
       name="description"
       content="Soliq Servis — soliq xizmatlari, TaxPay, elektron hisob-faktura, keshbek, ochiq maʼlumotlar va boshqa davlat xizmatlaridan foydalanish uchun rasmiy platforma."
     />
-    <meta name="theme-color" content="#0b5ed7" />
+    <meta name="theme-color" content="#111c37" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://soliq-servis.uz/" />
 
@@ -37,13 +37,16 @@
     <meta name="twitter:image:alt" content="Soliq Servis" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/images/icons/logo.svg" />
-    <link rel="apple-touch-icon" href="/assets/images/icons/logo.svg" />
+    <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Soliq-servis" />
 
     <!-- Shriftlar -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Montserrat:wght@500..800&family=Public+Sans:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500..800;1,7..72,500..700&family=Onest:wght@400..800&family=Public+Sans:wght@700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -70,11 +73,19 @@
       gtag('config', 'G-5G3P406HF8');
     </script>
 
-    <!-- Tema sahifa chizilishidan oldin qo'yiladi — oq "miltillash" bo'lmasin -->
+    <!-- Tema va maxsus imkoniyatlar sahifa chizilishidan oldin qo'yiladi — "miltillash" bo'lmasin -->
     <script>
       try {
+        var h = document.documentElement;
         var t = localStorage.getItem('app_theme');
-        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        h.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        var a = JSON.parse(localStorage.getItem('a11y') || 'null');
+        if (a) {
+          if (a.fontScale === 115 || a.fontScale === 130) h.style.fontSize = a.fontScale + '%';
+          if (a.contrast) h.setAttribute('data-a11y-contrast', '');
+          if (a.grayscale) h.setAttribute('data-a11y-gray', '');
+          if (a.noMotion) h.setAttribute('data-a11y-motion', 'off');
+        }
       } catch (e) {}
     </script>
   </head>

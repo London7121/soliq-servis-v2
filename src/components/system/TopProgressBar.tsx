@@ -42,7 +42,7 @@ export function TopProgressBar() {
       style={{ opacity: visible ? 1 : 0 }}
     >
       <div
-        className="h-full bg-gradient-to-r from-brand-400 via-brand-500 to-sky-400 shadow-[0_0_10px_rgba(37,99,235,0.7)] transition-[width] duration-300 ease-out"
+        className="h-full bg-gradient-to-r from-tilla-400 via-tilla-300 to-firuza-300 shadow-[0_0_10px_rgba(210,162,59,0.6)] transition-[width] duration-300 ease-out"
         style={{ width: `${width}%` }}
       />
     </div>

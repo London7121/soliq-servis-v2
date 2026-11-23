@@ -1,4 +1,4 @@
-import axios, { AxiosError } from 'axios';
+import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/config/env';
 import { getAuthToken } from '@/stores/auth.store';
 import { ACCEPT_LANGUAGE, getLang } from '@/stores/language.store';
@@ -26,6 +26,32 @@ http.interceptors.request.use((config) => {
     config.headers.set('Authorization', `Bearer ${token}`);
   }
   return config;
+});
+
+/**
+ * Tarmoq uzilishida qayta urinish. Korporativ proxy ba'zan ulanishni javobsiz uzadi
+ * (brauzerda `ERR_EMPTY_RESPONSE`) — bunday so'rov serverga yetmagan, uni qayta yuborish xavfsiz.
+ * Faqat javob umuman kelmagan holatda va faqat o'qish so'rovlari uchun (GET yoki `.../list`, `.../get`):
+ * ariza/yaratish kabi POST'lar ikki marta ketib qolmasligi uchun qayta yuborilmaydi.
+ */
+const MAX_RETRIES = 2;
+
+function isSafeToRetry(config: InternalAxiosRequestConfig): boolean {
+  const method = (config.method ?? 'get').toLowerCase();
+  if (method === 'get' || method === 'head') return true;
+  return method === 'post' && /\/(list|get)(\/|\?|$)/.test(config.url ?? '');
+}
+
+http.interceptors.response.use(undefined, async (error: unknown) => {
+  if (!(error instanceof AxiosError) || error.response || !error.config) throw error;
+  if (error.code === AxiosError.ERR_CANCELED) throw error;
+  const config = error.config as InternalAxiosRequestConfig & { __retryCount?: number };
+  const attempt = config.__retryCount ?? 0;
+  if (attempt >= MAX_RETRIES || !isSafeToRetry(config)) throw error;
+  config.__retryCount = attempt + 1;
+  // 300ms, 900ms — proxy "o'ziga kelishi" uchun
+  await new Promise((resolve) => setTimeout(resolve, 300 * 3 ** attempt));
+  return http.request(config);
 });
 
 /** Backend javobini olib, faqat `data` ni qaytaradi */

@@ -2,6 +2,7 @@ import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { DocumentCards, Section } from '@/components/landing/Blocks';
 import { Reveal } from '@/components/ui/Reveal';
 import { AppVideo } from '@/components/media/AppVideo';
+import { Girih, OrnamentRule } from '@/components/ui/Ornament';
 
 const HERO = {
   title: 'Tax Free — a pleasant bonus for your journey!',
@@ -52,10 +53,13 @@ export default function TaxFreeInfoPage() {
       {/* ── Video fonli hero ── */}
       <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden text-white">
         <video src={HERO.video} autoPlay muted loop playsInline className="absolute inset-0 -z-20 size-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/90 via-brand-950/60 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/70 to-brand-950/10" />
+        <Girih className="-z-10 text-white/[0.06]" fade="left" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-tilla-500 via-tilla-300 to-transparent" />
         <div className="container-page py-20">
           <div className="max-w-2xl animate-fade-up">
-            <h1 className="mb-5 text-4xl leading-tight font-extrabold md:text-5xl">{HERO.title}</h1>
+            <h1 className="mb-5 text-4xl leading-[1.1] font-semibold md:text-[3.4rem]">{HERO.title}</h1>
+            <OrnamentRule className="mb-6" />
             <p className="mb-8 text-lg leading-relaxed text-white/85">{HERO.intro}</p>
             <a
               href={HERO.site}
@@ -74,7 +78,7 @@ export default function TaxFreeInfoPage() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SECTIONS.map((sec, i) => (
             <Reveal key={sec.title} delay={i * 60} className="card card-hover p-6">
-              <h2 className="mb-3 text-lg font-extrabold">{sec.title}</h2>
+              <h2 className="mb-3 text-lg font-semibold">{sec.title}</h2>
               {sec.paragraphs?.map((p) => (
                 <p key={p} className="leading-relaxed text-ink/80">
                   {p}
@@ -84,7 +88,7 @@ export default function TaxFreeInfoPage() {
                 <ul className="space-y-2">
                   {sec.bullets.map((b) => (
                     <li key={b} className="flex gap-2 text-ink/85">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-firuza-500" />
                       {b}
                     </li>
                   ))}

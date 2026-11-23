@@ -12,9 +12,9 @@ export default function TaxfreeWorkerQrPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center gap-3 bg-[radial-gradient(circle_at_50%_0%,#1f4fbf_0%,#0a2463_45%,#021945_100%)] px-4 py-10 text-center font-['Public_Sans',Montserrat,sans-serif] text-white">
-      <h1 className="text-[22px] font-extrabold tracking-wide uppercase">Tax Free · QR удостоверения</h1>
-      <p className="text-[28px] font-extrabold text-[#04bff7]">{id}</p>
-      <div className="aspect-square w-[min(80vw,360px)] rounded-2xl bg-white p-4">
+      <h1 className="text-[22px] font-semibold tracking-wide uppercase">Tax Free · QR удостоверения</h1>
+      <p className="text-[28px] font-bold text-[#04bff7]">{id}</p>
+      <div className="aspect-square w-[min(80vw,360px)] rounded-xl bg-white p-4">
         <QRCodeSVG value={url} level="H" marginSize={0} fgColor="#021945" className="size-full" />
       </div>
       <a href={url} className="text-sm break-all text-white">

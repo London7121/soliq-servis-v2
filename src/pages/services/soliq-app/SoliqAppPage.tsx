@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Segmented } from 'antd';
 import { Reveal } from '@/components/ui/Reveal';
+import { Girih, OrnamentRule, PatternPanel } from '@/components/ui/Ornament';
 
 const STORES = {
   googlePlay: 'https://play.google.com/store/apps/details?id=uz.soliq.mobile',
@@ -59,17 +60,19 @@ export default function SoliqAppPage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-50 via-surface to-sky-50 dark:from-brand-950/60 dark:via-page dark:to-page">
-        <div className="pointer-events-none absolute -top-32 right-0 size-[30rem] rounded-full bg-brand-400/20 blur-3xl" />
+      <section className="relative overflow-hidden border-b border-line bg-surface">
+        <Girih className="text-brand-900/[0.07] dark:text-white/[0.05]" fade="right" />
+        <div className="pointer-events-none absolute -top-32 right-0 size-[30rem] rounded-full bg-firuza-300/20 blur-3xl" />
+        <div aria-hidden className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-tilla-300 via-tilla-400 to-transparent" />
         <div className="container-page relative grid items-center gap-10 py-14 lg:grid-cols-2">
           <div className="animate-fade-up">
-            <h1 className="mb-5 text-4xl leading-tight font-extrabold md:text-5xl">{t('SOLIQ_ILOVA.HERO.TITLE')}</h1>
+            <h1 className="mb-5 text-4xl leading-[1.1] font-semibold md:text-[3.4rem]">{t('SOLIQ_ILOVA.HERO.TITLE')}</h1>
             <p className="mb-8 text-lg text-muted">{t('SOLIQ_ILOVA.HERO.DESC')}</p>
             <StoreButtons />
-            <div className="mt-10 flex gap-8">
+            <div className="mt-10 flex gap-8 border-t border-line pt-6">
               {STATS.map((s) => (
                 <div key={s.label}>
-                  <p className="font-display text-3xl font-extrabold text-brand-700 dark:text-brand-300">{s.value}</p>
+                  <p className="font-display text-3xl font-semibold text-tilla-600 dark:text-tilla-300">{s.value}</p>
                   <p className="text-sm text-muted">{t(s.label)}</p>
                 </div>
               ))}
@@ -81,8 +84,9 @@ export default function SoliqAppPage() {
 
       {/* ── Xizmatlar ── */}
       <section className="container-page mt-16">
-        <h2 className="text-3xl font-extrabold">{t('SOLIQ_ILOVA.SERVICES.TITLE')}</h2>
-        <p className="mt-2 mb-6 text-muted">{t('SOLIQ_ILOVA.SERVICES.SUBTITLE')}</p>
+        <h2 className="text-[1.75rem] font-semibold md:text-[2.25rem]">{t('SOLIQ_ILOVA.SERVICES.TITLE')}</h2>
+        <OrnamentRule className="mt-4" />
+        <p className="mt-4 mb-6 text-muted">{t('SOLIQ_ILOVA.SERVICES.SUBTITLE')}</p>
         <Segmented<Category>
           size="large"
           value={tab}
@@ -93,7 +97,7 @@ export default function SoliqAppPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {services.map((s, i) => (
             <Reveal key={`${tab}-${s.key}`} delay={Math.min(i, 8) * 40} className="card card-hover flex items-center gap-4 p-5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 dark:bg-brand-500/10">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-50 dark:bg-brand-500/10">
                 <img src={ICON[s.cat]} alt="" className="size-6" />
               </span>
               <h3 className="leading-snug font-semibold">{t(`SOLIQ_ILOVA.ITEMS.${s.key}`)}</h3>
@@ -104,13 +108,13 @@ export default function SoliqAppPage() {
 
       {/* ── Yuklab olish ── */}
       <section className="container-page mt-16">
-        <div className="relative overflow-hidden rounded-[calc(var(--radius-card)+8px)] bg-gradient-to-br from-brand-700 to-sky-600 px-6 py-12 text-center text-white">
-          <h2 className="mb-3 text-3xl font-extrabold">{t('SOLIQ_ILOVA.DOWNLOAD.TITLE')}</h2>
+        <PatternPanel tone="night" accent="top" fade="radial" className="rounded-xl px-6 py-14 text-center">
+          <h2 className="mb-3 text-3xl font-semibold">{t('SOLIQ_ILOVA.DOWNLOAD.TITLE')}</h2>
           <p className="mx-auto mb-8 max-w-xl text-white/85">{t('SOLIQ_ILOVA.DOWNLOAD.DESC')}</p>
           <div className="flex justify-center">
             <StoreButtons light labels={[t('SOLIQ_ILOVA.DOWNLOAD.GOOGLE_PLAY'), t('SOLIQ_ILOVA.DOWNLOAD.APP_STORE')]} />
           </div>
-        </div>
+        </PatternPanel>
       </section>
     </>
   );
@@ -118,14 +122,14 @@ export default function SoliqAppPage() {
 
 function StoreButtons({ light = false, labels = ['Google Play', 'App Store'] }: { light?: boolean; labels?: [string, string] | string[] }) {
   const cls = light
-    ? 'bg-white text-brand-800 hover:bg-brand-50'
+    ? 'bg-tilla-300 text-brand-950 hover:bg-tilla-200'
     : 'bg-ink text-page hover:opacity-90';
   return (
     <div className="flex flex-wrap gap-3">
-      <a target="_blank" rel="noopener noreferrer" href={STORES.googlePlay} className={`rounded-xl px-6 py-3 font-bold transition ${cls}`}>
+      <a target="_blank" rel="noopener noreferrer" href={STORES.googlePlay} className={`rounded-lg px-6 py-3 font-semibold transition ${cls}`}>
         {labels[0]}
       </a>
-      <a target="_blank" rel="noopener noreferrer" href={STORES.appStore} className={`rounded-xl px-6 py-3 font-bold transition ${cls}`}>
+      <a target="_blank" rel="noopener noreferrer" href={STORES.appStore} className={`rounded-lg px-6 py-3 font-semibold transition ${cls}`}>
         {labels[1]}
       </a>
     </div>

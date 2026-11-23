@@ -1,4 +1,5 @@
 import { DocumentCards } from '@/components/landing/Blocks';
+import { EnPageHeader } from './components/EnSections';
 
 const DOCS = [
   { title: 'VAT refund procedure', link: 'https://cdn.soliqservis.uz/service/vat-refound/6ed4b1f7-f1e2-43c8-b131-573b6f684ddf.pdf' },
@@ -8,12 +9,15 @@ const DOCS = [
 
 export default function DocsPage() {
   return (
-    <section className="container-page py-12 md:py-16">
-      <h1 className="mb-3 text-3xl font-extrabold md:text-4xl">Additional information</h1>
-      <p className="mb-8 max-w-3xl text-lg text-muted">
-        The documents below provide detailed information about the Tax Free system, applicable procedures, and requirements for tourists.
-      </p>
-      <DocumentCards docs={DOCS} />
-    </section>
+    <>
+      <EnPageHeader
+        eyebrow="Documents"
+        title="Additional information"
+        subtitle="The documents below provide detailed information about the Tax Free system, applicable procedures, and requirements for tourists."
+      />
+      <section className="container-page py-12 md:py-16">
+        <DocumentCards docs={DOCS} />
+      </section>
+    </>
   );
 }

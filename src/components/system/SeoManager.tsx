@@ -1,37 +1,63 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-import { DEFAULT_SEO, NOINDEX_PREFIXES, SEO_PAGES, SITE_NAME, SITE_ORIGIN } from '@/config/seo';
+import { DEFAULT_SEO, DYNAMIC_SEO_PREFIXES, NOINDEX_PREFIXES, SEO_PAGES, SITE_NAME, SITE_ORIGIN } from '@/config/seo';
+
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-cover.png`;
 
 /**
  * Har sahifaga o'z <title>, description, canonical, og:* va robots teglarini qo'yadi.
- * Ma'lumot: config/seo.ts
+ * Ma'lumot: config/seo.ts. Ma'lumoti backenddan keladigan sahifalar (yangilik) o'zi `usePageSeo` chaqiradi.
  */
 export function SeoManager() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
-    const entry = SEO_PAGES[path];
-    const pageTitle = entry?.title ?? DEFAULT_SEO.title;
-    const title = pageTitle === DEFAULT_SEO.title ? pageTitle : `${pageTitle} — ${SITE_NAME}`;
-    const description = entry?.description ?? DEFAULT_SEO.description;
-    const canonical = SITE_ORIGIN + path;
-    const noindex = NOINDEX_PREFIXES.some(
-      (p) => path === p || path.startsWith(p.endsWith('/') ? p : `${p}/`),
-    );
-
-    document.title = title;
-    setMeta('name', 'description', description);
+    const path = normalizePath(pathname);
+    const noindex = NOINDEX_PREFIXES.some((p) => path === p || path.startsWith(p.endsWith('/') ? p : `${p}/`));
     setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
-    setMeta('property', 'og:title', title);
-    setMeta('property', 'og:description', description);
-    setMeta('property', 'og:url', canonical);
-    setMeta('name', 'twitter:title', title);
-    setMeta('name', 'twitter:description', description);
-    setCanonical(canonical);
+    setCanonical(SITE_ORIGIN + path);
+
+    // Dinamik sahifa sarlavhani o'zi qo'yadi — bu yerda ustidan yozib yubormaymiz
+    if (DYNAMIC_SEO_PREFIXES.some((p) => path.startsWith(p))) return;
+
+    const entry = SEO_PAGES[path];
+    applySeo({ title: entry?.title, description: entry?.description, path });
   }, [pathname]);
 
   return null;
+}
+
+/** Ma'lumot yuklangandan keyin sahifa o'z SEO teglarini qo'yishi uchun (masalan, yangilik sahifasi) */
+export function usePageSeo(seo: { title?: string; description?: string; image?: string } | null) {
+  const { pathname } = useLocation();
+  const title = seo?.title;
+  const description = seo?.description;
+  const image = seo?.image;
+  useEffect(() => {
+    if (!title) return;
+    applySeo({ title, description, image, path: normalizePath(pathname) });
+  }, [title, description, image, pathname]);
+}
+
+function normalizePath(pathname: string) {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+}
+
+function applySeo({ title: pageTitle, description: desc, image, path }: { title?: string; description?: string; image?: string; path: string }) {
+  const base = pageTitle ?? DEFAULT_SEO.title;
+  const title = base === DEFAULT_SEO.title ? base : `${base} — ${SITE_NAME}`;
+  const description = (desc ?? DEFAULT_SEO.description).replace(/\s+/g, ' ').trim().slice(0, 300);
+  const ogImage = image ? new URL(image, SITE_ORIGIN).href : DEFAULT_OG_IMAGE;
+
+  document.title = title;
+  setMeta('name', 'description', description);
+  setMeta('property', 'og:title', title);
+  setMeta('property', 'og:description', description);
+  setMeta('property', 'og:url', SITE_ORIGIN + path);
+  setMeta('property', 'og:image', ogImage);
+  setMeta('name', 'twitter:title', title);
+  setMeta('name', 'twitter:description', description);
+  setMeta('name', 'twitter:image', ogImage);
 }
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {

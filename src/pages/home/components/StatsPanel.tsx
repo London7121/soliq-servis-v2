@@ -3,42 +3,46 @@ import { CalendarCheck, PhoneCall, Users, type LucideIcon } from 'lucide-react';
 import { HOME_STATS, type StatIcon } from '@/data/home';
 import { CountUp } from '@/components/ui/CountUp';
 import { Reveal } from '@/components/ui/Reveal';
+import { Girih } from '@/components/ui/Ornament';
 
-const ICONS: Record<StatIcon, { Icon: LucideIcon; tint: string }> = {
-  users: { Icon: Users, tint: 'from-brand-500 to-brand-700' },
-  services: { Icon: CalendarCheck, tint: 'from-emerald-500 to-emerald-700' },
-  calls: { Icon: PhoneCall, tint: 'from-orange-400 to-orange-600' },
+const ICONS: Record<StatIcon, LucideIcon> = {
+  users: Users,
+  services: CalendarCheck,
+  calls: PhoneCall,
 };
 
-/** "Faoliyat ko'rsatkichlari" — yillik va oylik raqamlar */
+/** "Faoliyat ko'rsatkichlari" — lojuvard panel, katta serif raqamlar */
 export function StatsPanel() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-4">
-      {HOME_STATS.map((stat, i) => {
-        const { Icon, tint } = ICONS[stat.icon];
-        return (
-          <Reveal key={stat.label} delay={i * 80} className="card relative flex-1 overflow-hidden p-5">
-            <div className="flex items-start gap-4">
-              <span className={`grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${tint}`}>
-                <Icon className="size-6" />
-              </span>
-              <p className="text-sm leading-snug font-semibold text-ink/85">{t(stat.label)}</p>
-            </div>
-            <div className="mt-4 grid grid-cols-2 divide-x divide-line">
-              <div className="pr-4">
-                <CountUp end={stat.value} className="font-display text-2xl font-extrabold text-ink" />
-                <p className="mt-1 text-xs text-muted">{t(stat.yearPeriod)}</p>
+    <div className="relative h-full overflow-hidden rounded-xl bg-brand-950 text-white">
+      <Girih className="text-white/[0.05]" fade="radial" size={72} />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-tilla-400 via-tilla-300 to-transparent" />
+
+      <div className="relative divide-y divide-white/10">
+        {HOME_STATS.map((stat, i) => {
+          const Icon = ICONS[stat.icon];
+          return (
+            <Reveal key={stat.label} delay={i * 80} className="p-6">
+              <div className="mb-4 flex items-start gap-3">
+                <Icon className="mt-0.5 size-5 shrink-0 text-tilla-300" />
+                <p className="text-sm leading-snug font-medium text-white/80">{t(stat.label)}</p>
               </div>
-              <div className="pl-4">
-                <CountUp end={stat.monthly} className="font-display text-2xl font-extrabold text-brand-600 dark:text-brand-400" />
-                <p className="mt-1 text-xs text-muted">{t(stat.monthlyPeriod)}</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <CountUp end={stat.value} className="block font-display text-[1.9rem] leading-none font-semibold tabular-nums" />
+                  <p className="mt-2 text-xs text-white/50">{t(stat.yearPeriod)}</p>
+                </div>
+                <div className="border-l border-white/10 pl-4">
+                  <CountUp end={stat.monthly} className="block font-display text-[1.9rem] leading-none font-semibold text-firuza-300 tabular-nums" />
+                  <p className="mt-2 text-xs text-white/50">{t(stat.monthlyPeriod)}</p>
+                </div>
               </div>
-            </div>
-          </Reveal>
-        );
-      })}
+            </Reveal>
+          );
+        })}
+      </div>
     </div>
   );
 }

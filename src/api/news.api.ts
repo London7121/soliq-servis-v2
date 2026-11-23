@@ -56,13 +56,12 @@ export interface NewsFormValues {
 export const newsApi = {
   // ---------- Ommaviy ----------
 
-  /** POST /public/news/list?page=&limit= — sayt uchun yangiliklar */
+  /**
+   * POST /public/news/list — sayt uchun yangiliklar.
+   * Backend `page`/`limit` ni BODY'dan o'qiydi (query'dagisi e'tiborsiz qoladi), `count` — jami soni.
+   */
   publicList: async ({ page, limit }: PageParams) =>
-    normalizeList(
-      await request(
-        http.post<ApiEnvelope<RawNewsList>>('/public/news/list', {}, { params: { page, limit } }),
-      ),
-    ),
+    normalizeList(await request(http.post<ApiEnvelope<RawNewsList>>('/public/news/list', { page, limit }))),
 
   // ---------- Admin ----------
 

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useLanguageStore } from '@/stores/language.store';
 import { CALL_CENTER_FILES, CALL_CENTER_INFO, IVR_GREETING, IVR_LANGUAGE_OPTIONS, IVR_MENU, type CallMenuItem } from '@/data/call-center';
+import { Girih } from '@/components/ui/Ornament';
 
 const MENU_ICONS: Record<CallMenuItem['icon'], LucideIcon> = {
   briefcase: Briefcase,
@@ -61,27 +62,29 @@ export default function CallCenterPage() {
     <>
       {/* ── Banner ── */}
       <section className="container-page mt-8">
-        <div className="relative grid overflow-hidden rounded-[calc(var(--radius-card)+8px)] bg-gradient-to-br from-brand-800 to-brand-600 text-white lg:grid-cols-[1.2fr_1fr]">
+        <div className="relative grid overflow-hidden rounded-xl bg-brand-950 text-white lg:grid-cols-[1.2fr_1fr]">
+          <Girih className="text-white/[0.07]" fade="left" />
+          <div aria-hidden className="absolute top-0 bottom-0 left-0 z-20 w-1 bg-tilla-400" />
           <div className="relative z-10 p-8 md:p-12">
-            <h1 className="mb-3 flex items-center gap-3 text-3xl font-extrabold md:text-4xl">
-              <Phone className="size-8" />
+            <h1 className="mb-3 flex items-center gap-3 text-3xl font-semibold md:text-[2.75rem]">
+              <Phone className="size-8 text-tilla-300" />
               {info.title[lang]}
             </h1>
             <p className="mb-8 text-lg text-white/85">{info.description[lang]}</p>
             <div className="mb-6 flex flex-wrap gap-3">
-              <a href={`tel:${info.shortNumber}`} className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-brand-800 transition hover:bg-brand-50">
+              <a href={`tel:${info.shortNumber}`} className="inline-flex items-center gap-2 rounded-lg bg-tilla-300 px-5 py-3 font-semibold text-brand-950 transition hover:bg-tilla-200">
                 <Phone className="size-4" />
                 {UI.shortNumber[lang]}: <b className="text-lg">{info.shortNumber}</b>
               </a>
               <a
                 href={`tel:+998${info.phone.replace(/\D/g, '')}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-semibold text-amber-950 transition hover:bg-amber-300"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 font-semibold transition hover:border-tilla-300 hover:text-tilla-200"
               >
                 <Phone className="size-4" />
                 {UI.tel[lang]}: {info.phone}
               </a>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm font-medium text-white/80 [&>svg]:text-tilla-300">
               <Clock className="size-4" />
               {UI.hours[lang]}: {info.workingHours}
             </span>
@@ -89,7 +92,7 @@ export default function CallCenterPage() {
           <img
             src="https://cdn.pixabay.com/photo/2024/06/20/13/45/call-center-8842203_1280.jpg"
             alt=""
-            className="h-64 w-full object-cover lg:h-full lg:[mask-image:linear-gradient(90deg,transparent,#000_30%)]"
+            className="relative h-64 w-full object-cover lg:h-full lg:[mask-image:linear-gradient(90deg,transparent,#000_30%)]"
           />
         </div>
       </section>
@@ -111,7 +114,7 @@ export default function CallCenterPage() {
             href={CALL_CENTER_FILES.stats[lang]}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            className="flex items-center gap-3 rounded-xl bg-firuza-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-firuza-700"
           >
             <FileSpreadsheet className="size-5 shrink-0" />
             {CALL_CENTER_FILES.statsLabel[lang]}
@@ -125,7 +128,7 @@ export default function CallCenterPage() {
             <TimelineItem Icon={Volume2} color="bg-brand-600" title={UI.greeting[lang]}>
               {IVR_GREETING[lang]}
             </TimelineItem>
-            <TimelineItem Icon={Globe} color="bg-emerald-500" title={UI.languages[lang]}>
+            <TimelineItem Icon={Globe} color="bg-firuza-500" title={UI.languages[lang]}>
               {IVR_LANGUAGE_OPTIONS.map((l) => (
                 <div key={l.key}>
                   {l.key} – {l.label[lang]}
@@ -175,7 +178,7 @@ export default function CallCenterPage() {
 
 function CardTitle({ Icon, text }: { Icon: LucideIcon; text: string }) {
   return (
-    <h2 className="mb-5 flex items-center gap-2.5 text-lg font-extrabold">
+    <h2 className="mb-5 flex items-center gap-2.5 text-lg font-semibold">
       <span className="grid size-9 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
         <Icon className="size-5" />
       </span>

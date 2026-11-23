@@ -2,6 +2,7 @@ import { Download, FileText, Video } from 'lucide-react';
 import { AppVideo } from '@/components/media/AppVideo';
 import { VK_GUIDES } from '@/data/virtual-cashbox';
 import { VkSubPage } from './VkSubPage';
+import { Girih } from '@/components/ui/Ornament';
 
 export default function GuidePage() {
   const { pdf, video } = VK_GUIDES;
@@ -20,10 +21,11 @@ export default function GuidePage() {
             href={pdf.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="my-5 grid aspect-video place-items-center rounded-2xl bg-gradient-to-br from-rose-50 to-orange-50 p-6 text-center transition hover:shadow-inner dark:from-rose-500/10 dark:to-orange-500/5"
+            className="relative my-5 grid aspect-video place-items-center overflow-hidden rounded-xl bg-tilla-50 p-6 text-center transition hover:bg-tilla-100 dark:bg-tilla-500/10"
           >
-            <span>
-              <FileText className="mx-auto mb-3 size-16 text-rose-500" />
+            <Girih className="text-tilla-500/[0.15]" fade="radial" size={56} />
+            <span className="relative">
+              <FileText className="mx-auto mb-3 size-16 text-tilla-500" />
               <span className="font-bold">{pdf.title}</span>
             </span>
           </a>
