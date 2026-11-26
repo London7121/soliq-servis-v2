@@ -88,7 +88,7 @@ export function BioModal({
             type="button"
             onClick={onClose}
             aria-label={t("UI.CLOSE")}
-            className="absolute top-4 right-4 z-10 grid size-10 place-items-center rounded-lg border border-white/20 bg-white/10 text-white backdrop-blur transition hover:border-tilla-300 md:border-line md:bg-surface md:text-muted md:hover:border-tilla-400 md:hover:text-ink"
+            className="absolute top-4 right-4 z-10 grid size-10 place-items-center glass rounded-lg text-white md:border md:shadow-none hover:border-tilla-300 md:border-line md:bg-surface md:text-muted md:hover:border-tilla-400 md:hover:text-ink"
           >
             <X className="size-5" />
           </button>

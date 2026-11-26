@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Modal } from 'antd';
-import { ArrowUpRight, CornerDownLeft, FileText, Layers, Link2, Newspaper, Search, SquareArrowOutUpRight, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, CornerDownLeft, FileText, History, Layers, Link2, Newspaper, Search, SquareArrowOutUpRight, type LucideIcon } from 'lucide-react';
 import { normalize, scoreItem, useSearchIndex, type SearchGroup, type SearchItem } from '@/lib/search-index';
 import { useSearchStore } from '@/stores/search.store';
+import { useRecentStore } from '@/stores/recent.store';
 
 const GROUPS: { key: SearchGroup; label: string; Icon: LucideIcon }[] = [
   { key: 'services', label: 'SEARCH.GROUP_SERVICES', Icon: Layers },
@@ -46,18 +47,35 @@ export function SearchDialog() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const index = useSearchIndex(open);
+  const recent = useRecentStore((s) => s.pages);
+  const clearRecent = useRecentStore((s) => s.clear);
 
   const grouped = useMemo(() => {
     const words = normalize(query).split(' ').filter(Boolean);
-    if (!words.length) return [];
+    // Bo'sh so'rov: "Yaqinda ko'rilganlar"
+    if (!words.length) {
+      if (!recent.length) return [];
+      const items: SearchItem[] = recent.map((p) => ({
+        id: `r:${p.path}`,
+        group: 'pages',
+        title: p.title,
+        subtitle: p.path,
+        href: p.path,
+      }));
+      return [{ key: 'recent' as const, label: 'SEARCH.RECENT', Icon: History, items }];
+    }
     const scored = index
       .map((item) => ({ item, score: scoreItem(item, words) }))
       .filter((r) => r.score > 0)
       .sort((a, b) => b.score - a.score);
-    return GROUPS.map((g) => ({ ...g, items: scored.filter((r) => r.item.group === g.key).slice(0, MAX_PER_GROUP).map((r) => r.item) })).filter(
-      (g) => g.items.length,
-    );
-  }, [index, query]);
+    return GROUPS.map((g) => ({
+      ...g,
+      items: scored
+        .filter((r) => r.item.group === g.key)
+        .slice(0, MAX_PER_GROUP)
+        .map((r) => r.item),
+    })).filter((g) => g.items.length);
+  }, [index, query, recent]);
 
   const flat = useMemo(() => grouped.flatMap((g) => g.items), [grouped]);
 
@@ -125,16 +143,19 @@ export function SearchDialog() {
       </div>
 
       <div ref={listRef} id="site-search-results" role="listbox" className="max-h-[60vh] overflow-y-auto p-2">
-        {!query.trim() && <p className="px-4 py-10 text-center text-sm text-muted">{t('SEARCH.HINT')}</p>}
-        {query.trim() && !flat.length && (
-          <p className="px-4 py-10 text-center text-sm text-muted">{t('SEARCH.EMPTY', { query: query.trim() })}</p>
-        )}
+        {!query.trim() && !recent.length && <p className="px-4 py-10 text-center text-sm text-muted">{t('SEARCH.HINT')}</p>}
+        {query.trim() && !flat.length && <p className="px-4 py-10 text-center text-sm text-muted">{t('SEARCH.EMPTY', { query: query.trim() })}</p>}
 
         {grouped.map((group) => (
           <div key={group.key} className="mb-2">
-            <p className="px-3 pt-3 pb-1.5 text-[0.7rem] font-semibold tracking-[0.16em] text-tilla-600 uppercase dark:text-tilla-300">
-              {t(group.label)}
-            </p>
+            <div className="flex items-center justify-between px-3 pt-3 pb-1.5">
+              <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-tilla-600 uppercase dark:text-tilla-300">{t(group.label)}</p>
+              {group.key === 'recent' && (
+                <button type="button" onClick={clearRecent} className="text-xs text-muted transition hover:text-brand-700 dark:hover:text-brand-300">
+                  {t('SEARCH.CLEAR_RECENT')}
+                </button>
+              )}
+            </div>
             {group.items.map((item) => {
               counter += 1;
               const i = counter;

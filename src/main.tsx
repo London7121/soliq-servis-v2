@@ -7,8 +7,10 @@ import { AppProviders } from '@/app/providers/AppProviders';
 import { router } from '@/app/router';
 import { FullScreenLoader } from '@/components/ui/FullScreenLoader';
 import { registerServiceWorker } from '@/lib/pwa';
+import { installTilt } from '@/lib/tilt';
 
 registerServiceWorker();
+installTilt();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

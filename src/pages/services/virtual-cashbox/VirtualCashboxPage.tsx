@@ -39,7 +39,7 @@ export default function VirtualCashboxPage() {
               <br />
               {VK_HERO.descriptionLine2}
             </p>
-            <div className="grid max-w-lg grid-cols-3 divide-x divide-white/15 rounded-xl border border-white/12 bg-white/[0.04] py-4 backdrop-blur">
+            <div className="grid max-w-lg grid-cols-3 divide-x divide-white/15 glass rounded-xl py-4">
               {VK_HERO.stats.map((stat) => (
                 <div key={stat.label} className="px-4 text-center">
                   <div className="font-display text-2xl font-semibold text-tilla-200 md:text-3xl">{stat.value}</div>

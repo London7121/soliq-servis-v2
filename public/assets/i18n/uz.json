@@ -269,7 +269,8 @@
       "CALLS_TOTAL": "Call-markazga kelib tushgan murojaatlar soni",
       "year_period": "2025-yil (yillik)",
       "year_period1": "2025-yil (yil yakuni bilan)",
-      "month_period_oct": "2026-yil (oktabr oyiga)"
+      "month_period_oct": "2026-yil (oktabr oyiga)",
+      "GROWTH": "2025-yil oxiriga nisbatan"
     },
     "HERO": {
       "TITLE": "Soliq xizmatlari — tez, ochiq va bir joyda",
@@ -280,6 +281,34 @@
     "CTA": {
       "TITLE": "Savolingiz bormi?",
       "TEXT": "Call-markaz mutaxassislari soliq masalalari bo‘yicha bepul maslahat beradi."
+    },
+    "GREETING": {
+      "DAWN": "Xayrli tong!",
+      "DAY": "Xayrli kun!",
+      "DUSK": "Xayrli kech!",
+      "NIGHT": "Xayrli tun!",
+      "TASHKENT": "Toshkentda"
+    },
+    "SEG": {
+      "STATS": "{{services}} ta xizmat · {{groups}} bo‘lim",
+      "COUNT": "{{count}} ta xizmat"
+    },
+    "STORIES": {
+      "TITLE": "Yangiliklar — story",
+      "NEW": "Yangi",
+      "READ": "To‘liq o‘qish",
+      "PAUSE": "Pauza",
+      "PLAY": "Davom ettirish"
+    },
+    "RECENT": {
+      "TITLE": "Yaqinda ko‘rganlaringiz",
+      "JUST_NOW": "hozirgina",
+      "MINUTES_one": "{{count}} daqiqa oldin",
+      "MINUTES_other": "{{count}} daqiqa oldin",
+      "HOURS_one": "{{count}} soat oldin",
+      "HOURS_other": "{{count}} soat oldin",
+      "DAYS_one": "{{count}} kun oldin",
+      "DAYS_other": "{{count}} kun oldin"
     }
   },
   "LOGIN": {
@@ -358,7 +387,12 @@
     "LIST": {
       "CREATE": "Yangilik yaratish",
       "TITLE": "Sarlavha"
-    }
+    },
+    "EYEBROW": "Matbuot xizmati",
+    "LEAD": "Bosh mavzu",
+    "LATEST": "Eng so‘nggi",
+    "READ_MIN_one": "{{count}} daqiqa o‘qish",
+    "READ_MIN_other": "{{count}} daqiqa o‘qish"
   },
   "ADMIN": {
     "TITLE": "Admin panel",
@@ -380,7 +414,29 @@
     "ON_MAP": "Xaritada",
     "TG_CHANNEL": "Telegram kanal",
     "TG_CHAT": "Telegram chat",
-    "WEBSITE": "Web-sayt"
+    "WEBSITE": "Web-sayt",
+    "CALL": "Qo‘ng‘iroq qilish",
+    "CALL_HINT": "Soliq va xizmatlarimiz bo‘yicha barcha savollaringizga mutaxassislarimiz javob beradi.",
+    "COPY": "Nusxalash",
+    "COPIED": "Nusxalandi",
+    "DIRECTIONS": "Yo‘nalish olish",
+    "OFFICE": "Bosh ofis",
+    "HOURS": "Ish vaqti",
+    "OPEN_NOW": "Hozir ochiq · {{time}} gacha",
+    "LUNCH_NOW": "Tushlik · {{time}} da davom etadi",
+    "CLOSED_TODAY": "Hozir yopiq · bugun {{time}} da ochiladi",
+    "CLOSED_TOMORROW": "Hozir yopiq · ertaga {{time}} da ochiladi",
+    "CLOSED_MONDAY": "Hozir yopiq · dushanba {{time}} da ochiladi",
+    "DAYS": [
+      "Ya",
+      "Du",
+      "Se",
+      "Ch",
+      "Pa",
+      "Ju",
+      "Sh"
+    ],
+    "FOLLOW": "Bizni kuzatib boring"
   },
   "ABOUT": {
     "TITLE": "Jamiyat haqida",
@@ -1120,7 +1176,10 @@
     "API": "API integratsiya",
     "API_DESC": "Ochiq ma'lumotlardan foydalanish misoli.",
     "MORE": "Ba'tafsil",
-    "LESS": "Ba'tafsil"
+    "LESS": "Ba'tafsil",
+    "SUBTITLE": "Xizmatlarimiz, yangiliklar va foydali qo‘llanmalar — videolarda.",
+    "EYEBROW": "Kinozal",
+    "COUNT": "ta video"
   },
   "RESCERT": {
     "TITLE": "Rezidentlik sertifikati",
@@ -2648,7 +2707,9 @@
       "SUCCESS_DETAIL": "So'rovingiz qabul qilindi, tez orada bog'lanamiz.",
       "ERROR_SUMMARY": "Xatolik",
       "ERROR_DETAIL": "Yuborishda xatolik yuz berdi. Qaytadan urinib ko'ring."
-    }
+    },
+    "EYEBROW": "Katalog",
+    "COUNT": "ta mahsulot va xizmat"
   },
   "EHF": {
     "TITLE": "Elektron hisobvaraq-fakturaga kirish",
@@ -2730,7 +2791,9 @@
     "GROUP_DOCUMENTS": "Me’yoriy hujjatlar",
     "GROUP_NEWS": "Yangiliklar",
     "NAVIGATE": "tanlash",
-    "OPEN": "ochish"
+    "OPEN": "ochish",
+    "CLEAR_RECENT": "Tozalash",
+    "RECENT": "Yaqinda ko‘rilganlar"
   },
   "NEWS_DETAIL": {
     "SHARE": "Ulashish",
@@ -2775,54 +2838,6 @@
     "BIO_YEARS": "yillik tajriba",
     "BIO_POSITIONS": "lavozim"
   },
-  "GUIDE": {
-    "EYEBROW": "Yo‘riqchi",
-    "TITLE": "Menga nima kerak?",
-    "SUBTITLE": "Ikki savolga javob bering — kerakli xizmat va qadamlarni topib beramiz.",
-    "Q_WHO": "Siz kimsiz?",
-    "Q_GOAL": "Nima qilmoqchisiz?",
-    "RESULT": "Sizga tavsiya etamiz",
-    "BACK": "Orqaga",
-    "RESTART": "Qaytadan",
-    "NOT_FOUND": "Topa olmadingizmi? Call-markaz:",
-    "WHO_TOURIST": "Chet ellik sayyoh",
-    "GOAL": {
-      "PAY": "Soliqni to‘lash yoki qarzni tekshirish",
-      "REFUND": "Keshbek va soliqni qaytarish",
-      "RESIDENCY": "Rezidentlik sertifikati olish",
-      "ADVICE": "Maslahat olish",
-      "START": "Faoliyatni boshlash",
-      "CASHBOX": "Kassa ulash",
-      "INVOICE": "Hisob-faktura va elektron hujjatlar",
-      "ACCOUNTING": "Hisobot va buxgalteriya",
-      "SURVEYING": "Kon va marksheyderlik ishlari",
-      "TAXFREE": "Xariddan QQSni qaytarish (Tax Free)"
-    },
-    "STEP": {
-      "CALL_CENTER": "1198 raqamiga qo‘ng‘iroq qiling — mutaxassislar bepul tushuntiradi",
-      "HELP": "Soliq masalalari bo‘yicha maslahat va buxgalteriya xizmatlari",
-      "TARIFFS_T": "Buxgalteriya xizmati tariflari",
-      "TARIFFS": "Biznesingiz hajmiga mos tarifni tanlang",
-      "ESF": "Elektron hisobvaraq-faktura va hujjat almashinuvi tizimi",
-      "CASHBOX": "Kompyuterni onlayn kassaga aylantiruvchi dastur",
-      "CASHBOX_PRICE_T": "Virtual kassa narxlari",
-      "CASHBOX_PRICE": "Tariflar va 1 oylik bepul sinov",
-      "APP": "Soliqlarni telefoningizdan to‘lang va kuzating",
-      "TAXPAY": "Keshbek va ijtimoiy imtiyozlar",
-      "RESIDENCY": "Sertifikat olish tartibi va kerakli hujjatlar",
-      "SURVEYING": "Marksheyderlik xizmatlari va ariza topshirish",
-      "CATALOG": "Barcha pullik va bepul xizmatlar ro‘yxati",
-      "REGIONS": "Hududingizdagi mutaxassis bilan bog‘laning",
-      "MY_T": "my.soliq.uz — elektron xizmatlar",
-      "MY": "Soliq qo‘mitasining onlayn xizmatlari (E-imzo bilan kirish)",
-      "SEGMENT": "Sizga tegishli barcha xizmatlar bir sahifada",
-      "TAXFREE": "Tax Free tizimi haqida to‘liq ma’lumot",
-      "REFUND_CALC_T": "Qaytariladigan summani hisoblash",
-      "REFUND_CALC": "Xarid summasini kiriting — QQS qaytimini ko‘ring",
-      "AIRPORTS_T": "Tax Free punktlari",
-      "AIRPORTS": "Aeroport va chegara punktlaridagi manzillar"
-    }
-  },
   "QR": {
     "TITLE": "Sahifa QR-kodi",
     "SCAN": "Kamerani QR-kodga qarating — sahifa telefoningizda ochiladi",
@@ -2841,10 +2856,55 @@
     "PUZZLE": "Girih jumboq",
     "TILE": "Bo‘lak",
     "HINT": "Bo‘laklarni bosib aylantiring — naqshni tiklang",
+    "RESTART": "Qaytadan",
     "SOLVED": "Barakalla! Naqsh {{moves}} ta harakatda tiklandi"
   },
   "PWA": {
     "INSTALL": "Saytni telefonga o‘rnatish",
     "INSTALL_HINT": "Ilovadek ochiladi va internetsiz ham ishlaydi"
+  },
+  "DOCS": {
+    "ALL": "Barcha hujjatlar",
+    "KIND_PF": "Prezident farmonlari",
+    "KIND_PQ": "Prezident qarorlari",
+    "KIND_VM": "Vazirlar Mahkamasi qarorlari",
+    "FOUND_one": "{{count}} ta hujjat",
+    "FOUND_other": "{{count}} ta hujjat"
+  },
+  "CORRUPTION": {
+    "EYEBROW": "Halollik — ishonch garovi",
+    "SUBTITLE": "Korrupsiya holatlari haqida xabar bering, tegishli me’yoriy hujjatlar va manfaatlar to‘qnashuvi bo‘yicha ma’lumotlar bilan tanishing.",
+    "JUMP_REPORT": "Xabar berish kanallari",
+    "JUMP_DOCS": "Me’yoriy hujjatlar",
+    "JUMP_CONFLICT": "Manfaatlar to‘qnashuvi",
+    "REPORT_TITLE": "Korrupsiya holatidan xabardormisiz? Bizga xabar bering",
+    "REGION_SEARCH": "Hudud bo‘yicha qidirish"
+  },
+  "ANNC": {
+    "ALL": "Barchasi",
+    "EYEBROW": "Bo‘sh ish o‘rinlari va e’lonlar",
+    "SUBTITLE": "Jamoamizga qo‘shiling yoki muhim e’lonlar bilan tanishing — onlayn ariza bir necha daqiqada.",
+    "OPEN_JOBS": "faol vakansiya",
+    "OPEN_INFO": "faol e’lon",
+    "ARCHIVE": "Muddati o‘tgan e’lonlar arxivi",
+    "EMPTY": "Hozircha faol e’lonlar yo‘q",
+    "DAYS_LEFT_one": "{{count}} kun qoldi",
+    "DAYS_LEFT_other": "{{count}} kun qoldi",
+    "PLACES_one": "{{count}} ta o‘rin",
+    "PLACES_other": "{{count}} ta o‘rin",
+    "MONTHS": [
+      "yan",
+      "fev",
+      "mar",
+      "apr",
+      "may",
+      "iyun",
+      "iyul",
+      "avg",
+      "sen",
+      "okt",
+      "noy",
+      "dek"
+    ]
   }
 }

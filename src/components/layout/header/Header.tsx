@@ -124,7 +124,7 @@ export function Header() {
       </div>
 
       {/* ── Asosiy navigatsiya ── */}
-      <div className="border-b border-line bg-surface/90 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/80">
+      <div className="glass-bar border-b border-line">
         <div className="container-page flex h-[76px] items-center justify-between gap-4">
           <Logo />
 

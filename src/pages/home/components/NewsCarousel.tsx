@@ -110,7 +110,7 @@ function CarouselButton({ side, onClick }: { side: 'left' | 'right'; onClick: ()
       type="button"
       onClick={onClick}
       aria-label={side === 'left' ? t('UI.PREV') : t('UI.NEXT')}
-      className={`absolute top-6 grid size-10 place-items-center rounded-full border border-white/25 bg-brand-950/40 text-white backdrop-blur-md transition hover:border-tilla-300 hover:text-tilla-200 ${
+      className={`absolute top-6 grid size-10 place-items-center glass rounded-full text-white hover:text-tilla-200 ${
         side === 'left' ? 'right-[4.25rem]' : 'right-6'
       }`}
     >

@@ -30,6 +30,7 @@ export function DocFileGrid({ docs, mode }: { docs: DocFile[]; mode: 'download' 
           <Reveal key={doc.id} delay={Math.min(i, 8) * 40}>
             <a
               href={doc.link}
+              data-tilt
               {...(mode === 'download' ? { download: doc.fileName ?? '' } : { target: '_blank', rel: 'noopener noreferrer' })}
               className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface p-5 transition hover:border-tilla-300 hover:shadow-[var(--shadow-card-hover)]"
             >

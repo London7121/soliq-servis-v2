@@ -8,6 +8,7 @@ import { useLanguageStore } from '@/stores/language.store';
 import { SearchDialog, useSearchHotkeys } from '@/components/search/SearchDialog';
 import { HolidayBanner, WeatherLayer } from '@/components/effects/WeatherLayer';
 import { PageCurtain } from '@/components/effects/PageCurtain';
+import { LiquidGlassFilters } from '@/components/effects/LiquidGlass';
 
 /** Asosiy sayt (uz/ru): header, kontent, footer, suzuvchi tugmalar */
 export function MainLayout() {
@@ -27,6 +28,7 @@ export function MainLayout() {
       <FloatingActions />
       <SearchDialog />
       <WeatherLayer />
+      <LiquidGlassFilters />
       <Footer />
     </div>
   );

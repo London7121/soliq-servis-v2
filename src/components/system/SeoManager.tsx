@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
+import { useRecentStore } from '@/stores/recent.store';
 import { DEFAULT_SEO, DYNAMIC_SEO_PREFIXES, NOINDEX_PREFIXES, SEO_PAGES, SITE_NAME, SITE_ORIGIN } from '@/config/seo';
 
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-cover.png`;
@@ -50,6 +51,8 @@ function applySeo({ title: pageTitle, description: desc, image, path }: { title?
   const ogImage = image ? new URL(image, SITE_ORIGIN).href : DEFAULT_OG_IMAGE;
 
   document.title = title;
+  // "Yaqinda ko'rilganlar" uchun (faqat o'z sarlavhasi bor sahifalar)
+  if (base !== DEFAULT_SEO.title) useRecentStore.getState().track(path, base);
   setMeta('name', 'description', description);
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);

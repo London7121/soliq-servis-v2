@@ -33,7 +33,7 @@ export function DateBadge({ date, light = false }: { date?: string; light?: bool
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
-        light ? 'bg-black/45 text-white backdrop-blur' : 'bg-tilla-50 text-tilla-700 dark:bg-tilla-500/10 dark:text-tilla-300'
+        light ? 'glass text-white' : 'bg-tilla-50 text-tilla-700 dark:bg-tilla-500/10 dark:text-tilla-300'
       }`}
     >
       <CalendarDays className="size-3.5" />

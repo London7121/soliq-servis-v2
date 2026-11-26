@@ -161,7 +161,7 @@ export default function RegionDataPage() {
               [stats.districts, 'SOLIQAPP.REGION_DATA.STAT_DISTRICTS'],
               [stats.staff, 'SOLIQAPP.REGION_DATA.STAT_STAFF'],
             ].map(([value, label]) => (
-              <div key={label} className="rounded-xl border border-white/12 bg-white/[0.04] p-3 text-center backdrop-blur">
+              <div key={label} className="glass rounded-xl p-3 text-center">
                 <b className="block font-display text-3xl font-semibold text-tilla-200">{value}</b>
                 <span className="mt-1 block text-xs text-white/65">{t(String(label))}</span>
               </div>

@@ -55,6 +55,7 @@ export function PeopleDirectory({ people }: { people: Person[] }) {
               <button
                 type="button"
                 onClick={() => setActive(person)}
+                data-tilt
                 className="group flex h-full w-full flex-col items-center rounded-xl border border-line bg-surface p-5 text-center transition hover:border-tilla-300 hover:shadow-[var(--shadow-card-hover)]"
               >
                 <Portrait src={person.img} name={person.name} className="mb-4 aspect-[4/5] w-full max-w-[170px] transition duration-500 group-hover:-translate-y-1" />

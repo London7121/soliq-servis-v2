@@ -20,13 +20,31 @@ const youtubeThumb = (url: string) => `https://img.youtube.com/vi/${new URL(url)
  * Bir vaqtda bitta video o'ynaydi — boshqasi bosilsa, oldingisi eskizga qaytadi.
  * YouTube videolari YouTube'da ochiladi.
  */
-export function VideoGallery({ videos, renderDescription }: { videos: GalleryVideo[]; renderDescription?: (video: GalleryVideo) => ReactNode }) {
+export function VideoGallery({
+  videos,
+  renderDescription,
+  tone = 'light',
+}: {
+  videos: GalleryVideo[];
+  renderDescription?: (video: GalleryVideo) => ReactNode;
+  /** dark — "kinozal": to'q fon ustida shisha kartochkalar, raqamlar (Video galereya sahifasi) */
+  tone?: 'light' | 'dark';
+}) {
+  const dark = tone === 'dark';
   const [playing, setPlaying] = useState<string | null>(null);
 
   return (
     <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {videos.map((video, i) => (
-        <Reveal key={video.url} delay={Math.min(i, 6) * 50} className="card card-hover flex flex-col overflow-hidden">
+        <Reveal
+          key={video.url}
+          delay={Math.min(i, 6) * 50}
+          className={`flex flex-col overflow-hidden ${
+            dark
+              ? `glass rounded-2xl text-white transition duration-300 hover:-translate-y-1 ${playing === video.url ? 'video-ambient' : ''}`
+              : 'card card-hover'
+          }`}
+        >
           <div className="p-2 pb-0">
             {video.type === 'youtube' ? (
               <a href={video.url} target="_blank" rel="noopener noreferrer" className="group relative block aspect-video overflow-hidden rounded-[1rem] bg-black">
@@ -61,10 +79,11 @@ export function VideoGallery({ videos, renderDescription }: { videos: GalleryVid
           </div>
 
           <div className="flex flex-1 flex-col p-5">
-            <h3 className="font-display leading-snug font-semibold text-ink">{video.title}</h3>
+            {dark && <span className="mb-1.5 font-display text-sm text-tilla-300 tabular-nums">{String(i + 1).padStart(2, '0')}</span>}
+            <h3 className={`font-display leading-snug font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{video.title}</h3>
             {renderDescription
               ? renderDescription(video)
-              : video.description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{video.description}</p>}
+              : video.description && <p className={`mt-2 line-clamp-3 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-muted'}`}>{video.description}</p>}
             {video.type === 'youtube' && (
               <span className="mt-auto flex items-center gap-1 pt-3 text-xs font-semibold text-muted">
                 YouTube <ExternalLink className="size-3" />

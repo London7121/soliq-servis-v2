@@ -144,7 +144,7 @@ export default function RefundCalculatorPage() {
                   ['eur', '🇪🇺', 2],
                 ] as const
               ).map(([field, flag, digits]) => (
-                <div key={field} className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.05] px-5 py-4 backdrop-blur">
+                <div key={field} className="flex items-center justify-between glass rounded-lg px-5 py-4">
                   <span className="font-semibold uppercase">
                     {field} {flag}
                   </span>

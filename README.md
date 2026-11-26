@@ -120,7 +120,6 @@ hash'li JS/CSS 1 yil keshlanadi, `index.html`, tarjimalar va `assets/data` har s
 | Yangilik sahifasi `/news/:id` (ulashish, SEO teglari) | `src/pages/news/NewsDetailPage.tsx` |
 | `sitemap.xml` — build paytida `config/seo.ts` va backenddagi yangiliklardan avtomatik | `scripts/sitemap-plugin.ts` |
 | Smoke-test (qo'shimcha paketsiz, tizimdagi Chrome orqali) | `scripts/smoke.ts` |
-| "Menga nima kerak?" yo'riqchisi (bosh sahifa) | `src/components/guide/GuideWizard.tsx`, savol-javoblar — `src/data/guide.ts` |
 | Hududlarning interaktiv xaritasi | `src/components/map/UzMap.tsx`, konturlar — `src/data/uz-map.ts` |
 | Har sahifa uchun QR-vizitka (chop etish / PNG) | `src/components/qr/PageQrDialog.tsx` |
 | Kursorga ergashuvchi girih nuri | `<Girih spotlight />` — `src/components/ui/Ornament.tsx` |

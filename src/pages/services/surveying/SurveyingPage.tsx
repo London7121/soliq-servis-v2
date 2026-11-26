@@ -51,7 +51,7 @@ export default function SurveyingPage() {
           </p>
         </div>
 
-        <div className="mx-auto my-12 grid max-w-2xl grid-cols-3 divide-x divide-white/15 rounded-xl border border-white/12 bg-white/[0.04] py-5 backdrop-blur">
+        <div className="mx-auto my-12 grid max-w-2xl grid-cols-3 divide-x divide-white/15 glass rounded-xl py-5">
           {STATS.map((s) => (
             <div key={s.label} className="text-center">
               <div className="font-display text-3xl font-semibold text-tilla-200">{s.value}</div>
@@ -65,7 +65,7 @@ export default function SurveyingPage() {
             <Reveal key={route} delay={i * 80}>
               <Link
                 to={`/services/surveying/${route}`}
-                className="group relative block h-full overflow-hidden rounded-xl border border-white/12 bg-white/[0.06] p-6 backdrop-blur-md transition hover:border-tilla-300/60 hover:bg-white/10"
+                className="group relative block h-full overflow-hidden glass rounded-xl p-6 hover:-translate-y-0.5"
               >
                 <span className="mb-5 grid size-14 place-items-center rounded-lg bg-tilla-300 text-brand-950">
                   <Icon className="size-7" />

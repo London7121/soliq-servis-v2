@@ -8,6 +8,7 @@ import { A11yMenu } from '@/components/layout/header/A11yMenu';
 import { HolidayBanner, WeatherLayer, WeatherToggle } from '@/components/effects/WeatherLayer';
 import { Girih, OrnamentRule } from '@/components/ui/Ornament';
 import { PageCurtain } from '@/components/effects/PageCurtain';
+import { LiquidGlassFilters } from '@/components/effects/LiquidGlass';
 
 /**
  * Inglizcha Tax-Free sayti (/en/*) — chet ellik sayyohlar uchun.
@@ -42,6 +43,7 @@ export default function EnglishLayout() {
       <EnNavbar />
       <HolidayBanner />
       <PageCurtain />
+      <LiquidGlassFilters />
       <main className="flex-1">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
@@ -97,7 +99,7 @@ function EnNavbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-surface/90 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/80">
+    <header className="glass-bar sticky top-0 z-50 border-b border-line">
       <div aria-hidden className="h-[3px] bg-gradient-to-r from-brand-950 via-tilla-400 to-brand-950" />
       <div className="container-page flex h-[73px] items-center justify-between gap-4">
         {/* Logoda oq qismlar bor — to'q fonda ko'rsatiladi */}

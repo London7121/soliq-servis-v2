@@ -149,7 +149,7 @@ export default function NotFoundPage() {
             )}
             <button type="button" onClick={restart} className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-brand-700 dark:text-brand-300">
               <RotateCcw className="size-4" />
-              {t('GUIDE.RESTART')}
+              {t('NOT_FOUND.RESTART')}
             </button>
           </div>
         </div>

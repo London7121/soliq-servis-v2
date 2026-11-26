@@ -16,6 +16,11 @@ export interface HomeStat {
   /** Oylik davr (tarjima kaliti) */
   monthlyPeriod: string;
   icon: StatIcon;
+  /**
+   * true — ikkala qiymat ham jamlanma (masalan, foydalanuvchilar soni), shuning uchun
+   * o'sish foizi ko'rsatiladi: (monthly − value) / value. Yillik va oylik hajmlar uchun qo'ymang.
+   */
+  growth?: boolean;
 }
 
 export const HOME_STATS: HomeStat[] = [
@@ -26,6 +31,7 @@ export const HOME_STATS: HomeStat[] = [
     monthly: 894343,
     monthlyPeriod: 'HOME.STATS.month_period_oct',
     icon: 'users',
+    growth: true,
   },
   {
     label: 'HOME.STATS.REGIONAL_SERVICES',

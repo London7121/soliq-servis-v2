@@ -52,7 +52,7 @@ export function ImageSlider({ images, interval = 3000, className = '', fit = 'co
                 type="button"
                 aria-label={side === 'left' ? 'Oldingi' : 'Keyingi'}
                 onClick={() => go(side === 'left' ? -1 : 1)}
-                className={`absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-black/30 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 hover:bg-black/50 ${
+                className={`absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center glass rounded-full text-white opacity-0 group-hover:opacity-100 ${
                   side === 'left' ? 'left-3' : 'right-3'
                 }`}
               >

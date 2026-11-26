@@ -23,6 +23,7 @@ export function ServicesGrid({ columns = 4 }: { columns?: 3 | 4 }) {
         <Reveal key={service.route} delay={i * 50} className="border-r border-b border-line">
           <Link
             to={service.route}
+            data-tilt="flat"
             className="group relative flex h-full flex-col p-6 sm:min-h-[15rem] transition-colors duration-300 hover:bg-brand-900 dark:hover:bg-brand-800"
           >
             <Girih className="text-white/[0.09] opacity-0 transition duration-500 group-hover:opacity-100" fade="radial" size={64} />

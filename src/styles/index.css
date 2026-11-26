@@ -311,6 +311,560 @@
 }
 
 /*
+ * Bosh sahifa "tirik osmoni" (components/effects/HeroSky): yulduzlar miltillaydi,
+ * girih chuqurlik qatlamlari kursorga ergashadi (--px/--py: -1…1, --depth: siljish kuchi).
+ */
+.hero-star {
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.hero-sky__depth {
+  transform: translate3d(calc(var(--px, 0) * var(--depth)), calc(var(--py, 0) * var(--depth)), 0);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+/*
+ * 3D kartochkalar (lib/tilt.ts): kursorga qarab qiyshayish + oyna yaltirog'i.
+ * --rx/--ry/--gx/--gy/--glare JS tomonidan beriladi; kursor ketganda silliq joyiga qaytadi.
+ */
+[data-tilt] {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s,
+    color 0.3s;
+}
+
+[data-tilt]:hover {
+  transition:
+    transform 0.12s ease-out,
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s,
+    color 0.3s;
+}
+
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 16rem at var(--gx, 50%) var(--gy, 50%), rgb(var(--glare-rgb, 255 255 255) / 0.16), transparent 70%);
+  opacity: var(--glare, 0);
+  transition: opacity 0.4s;
+  mix-blend-mode: soft-light;
+}
+
+[data-tilt]:not([data-tilt='flat']):hover::after {
+  mix-blend-mode: normal;
+  --glare-rgb: 236 196 104;
+  background: radial-gradient(circle 14rem at var(--gx, 50%) var(--gy, 50%), rgb(236 196 104 / 0.14), transparent 70%);
+}
+
+html[data-a11y-motion='off'] [data-tilt],
+html[data-a11y-contrast] [data-tilt] {
+  transform: none;
+}
+
+html[data-a11y-motion='off'] [data-tilt]::after,
+html[data-a11y-contrast] [data-tilt]::after {
+  display: none;
+}
+
+/* O'qish progressi: sahifa tepasidagi tilla chiziq (--scroll: 0…1, FloatingActions beradi) */
+.scroll-progress {
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left;
+}
+
+/*
+ * Xizmat navigatori (components/segments/SegmentsPanel).
+ * .seg-spot — faol segment ostidagi lojuvard "sahna chirog'i" (--i: 0…2), .seg-ring — faol surat atrofida aylanuvchi halqa,
+ * .seg-sweep — segment almashganda sahna bo'ylab o'tadigan tilla nur, .seg-link — xizmat kartochkasiga hoverda yengil tilla to'lqin.
+ */
+.seg-spot {
+  transform: translateY(calc(var(--i, 0) * 100%));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+@media (min-width: 768px) {
+  .seg-spot {
+    transform: translateX(calc(var(--i, 0) * 100%));
+  }
+}
+
+.seg-ring {
+  background: var(--color-line);
+  transition: background 0.4s;
+}
+
+.seg-ring.is-active {
+  background: conic-gradient(
+    from var(--seg-angle, 0deg),
+    var(--color-tilla-300),
+    var(--color-firuza-400),
+    var(--color-tilla-500),
+    var(--color-tilla-300)
+  );
+  animation: seg-ring-spin 5s linear infinite;
+  box-shadow: 0 0 22px rgb(236 196 104 / 0.35);
+}
+
+@property --seg-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes seg-ring-spin {
+  to {
+    --seg-angle: 360deg;
+  }
+}
+
+.seg-sweep {
+  background: linear-gradient(100deg, transparent 30%, rgb(236 196 104 / 0.16) 48%, rgb(255 255 255 / 0.22) 50%, transparent 68%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: seg-sweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes seg-sweep {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -40% 0;
+    opacity: 0;
+  }
+}
+
+.seg-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(236 196 104 / 0.12), transparent 70%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.seg-link:hover::before {
+  transform: scaleX(1);
+}
+
+html[data-a11y-motion='off'] .seg-sweep,
+html[data-a11y-contrast] .seg-sweep {
+  display: none;
+}
+
+/* Odometr raqamlar (components/ui/Odometer): ustun 20 ta raqamdan iborat, translateY bilan aylanadi */
+.odo-col {
+  transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Statistik kartochkadagi o'sish chizig'i */
+.stat-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.stat-bar.is-in {
+  transform: scaleX(var(--to, 1));
+}
+
+/* Yangilik story'lari (pages/home/components/NewsStories) */
+.story-ring {
+  background: conic-gradient(from 210deg, var(--color-tilla-300), var(--color-firuza-400), var(--color-tilla-500), var(--color-tilla-300));
+  transition: transform 0.3s;
+}
+
+.story-ring:hover {
+  transform: scale(1.05) rotate(-3deg);
+}
+
+.story-ring.is-seen {
+  background: var(--color-line);
+}
+
+.story-ring.is-seen.on-dark {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.story-kenburns {
+  animation: story-kenburns 6s linear both;
+}
+
+@keyframes story-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+/*
+ * 3D xarita (components/map/UzMap): butun xarita biroz yotqizilgan, hudud ko'tarilganda soyasi tushadi.
+ */
+.uzmap-3d {
+  transform: perspective(1600px) rotateX(16deg);
+  transform-origin: 50% 60%;
+}
+
+.uzmap-region {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    fill 0.25s,
+    stroke 0.25s,
+    filter 0.35s;
+}
+
+.uzmap-region.is-up {
+  transform: translateY(-7px) scale(1.025);
+}
+
+html[data-a11y-motion='off'] .uzmap-3d,
+html[data-a11y-motion='off'] .uzmap-region.is-up {
+  transform: none;
+}
+
+/*
+ * "Suyuq shisha" (Apple Liquid Glass uslubida) — components/effects/LiquidGlass.
+ *   .glass        — to'q fon / rasm ustidagi shisha (hero, karusel, story)
+ *   .glass-light  — och sahifadagi shisha (suzuvchi tugmalar); dark rejimda o'zi to'qlashadi
+ *   .glass-bar    — header kabi keng panel
+ * Qatlamlar: orqa fon xiralashadi va to'yinadi → Chromium'da SVG filtr bilan suvdagidek egiladi (refraksiya),
+ * ::before — kursorga ergashuvchi yaltiroq nur (--mx/--my, lib/tilt.ts), ::after — yorug' tushgan qirra.
+ * prefers-reduced-transparency va kontrast rejimida — oddiy to'q/och fon.
+ */
+@property --mx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 30%;
+}
+
+@property --my {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@layer components {
+  .glass,
+  .glass-light,
+  .glass-bar {
+    --glass-bg: rgb(255 255 255 / 0.1);
+    --glass-bg-2: rgb(255 255 255 / 0.03);
+    --glass-rim: rgb(255 255 255 / 0.55);
+    --glass-shine: rgb(255 255 255 / 0.22);
+    --glass-shadow: 0 14px 36px -16px rgb(0 0 0 / 0.55);
+    --glass-blur: 14px;
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(140deg, var(--glass-bg), var(--glass-bg-2));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    box-shadow:
+      inset 0 1px 0.5px rgb(255 255 255 / 0.35),
+      inset 0 -1px 1px rgb(255 255 255 / 0.08),
+      var(--glass-shadow);
+    transition:
+      --mx 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      --my 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s,
+      box-shadow 0.3s,
+      opacity 0.3s,
+      transform 0.3s;
+  }
+
+  /* kursorga ergashuvchi yaltiroq nur */
+  .glass::before,
+  .glass-light::before,
+  .glass-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at var(--mx) var(--my), var(--glass-shine), transparent 55%);
+  }
+
+  /* yorug' tushgan qirra: yuqori-chap va pastki-o'ng burchaklarda yorqinroq */
+  .glass::after,
+  .glass-light::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(140deg, var(--glass-rim), rgb(255 255 255 / 0.08) 32%, rgb(255 255 255 / 0.04) 62%, var(--glass-rim));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .glass-light {
+    --glass-bg: rgb(255 255 255 / 0.62);
+    --glass-bg-2: rgb(255 255 255 / 0.38);
+    --glass-rim: rgb(255 255 255 / 0.95);
+    --glass-shine: rgb(255 255 255 / 0.7);
+    --glass-shadow: 0 12px 30px -12px rgb(17 28 55 / 0.32), 0 2px 6px -2px rgb(17 28 55 / 0.12);
+    --glass-blur: 12px;
+  }
+
+  [data-theme='dark'] .glass-light {
+    --glass-bg: rgb(30 42 78 / 0.55);
+    --glass-bg-2: rgb(16 23 43 / 0.4);
+    --glass-rim: rgb(255 255 255 / 0.4);
+    --glass-shine: rgb(255 255 255 / 0.14);
+    --glass-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.7);
+  }
+
+  .glass-bar {
+    --glass-bg: rgb(255 255 255 / 0.72);
+    --glass-bg-2: rgb(255 255 255 / 0.58);
+    --glass-shine: rgb(255 255 255 / 0.55);
+    --glass-shadow: 0 10px 30px -20px rgb(17 28 55 / 0.35);
+    --glass-blur: 18px;
+  }
+
+  [data-theme='dark'] .glass-bar {
+    --glass-bg: rgb(16 23 43 / 0.72);
+    --glass-bg-2: rgb(16 23 43 / 0.6);
+    --glass-shine: rgb(255 255 255 / 0.06);
+  }
+}
+
+/* Chromium: orqa fon suvdagidek egiladi (SVG filtr #liquid-glass, components/effects/LiquidGlass) */
+html.glass-refract .glass,
+html.glass-refract .glass-light {
+  backdrop-filter: url(#liquid-glass) blur(var(--glass-blur)) saturate(180%);
+}
+
+html.glass-refract .glass-bar {
+  backdrop-filter: url(#liquid-glass-soft) blur(var(--glass-blur)) saturate(180%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-light,
+  .glass-bar {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    --glass-bg: var(--color-brand-900);
+    --glass-bg-2: var(--color-brand-900);
+  }
+
+  .glass-light,
+  .glass-bar {
+    --glass-bg: var(--surface);
+    --glass-bg-2: var(--surface);
+  }
+}
+
+html[data-a11y-contrast] :is(.glass, .glass-light, .glass-bar) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-a11y-contrast] :is(.glass, .glass-light, .glass-bar)::before,
+html[data-a11y-contrast] :is(.glass, .glass-light)::after {
+  display: none;
+}
+
+/* Ichki sahifalar sarlavhasi (components/ui/PageHero) */
+.page-hero__ghost {
+  font-size: clamp(6rem, 16vw, 15rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.07);
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+
+.page-hero__word {
+  animation: hero-word 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(2deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.page-hero__rule {
+  transform-origin: left;
+  animation: hero-rule 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+}
+
+@keyframes hero-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.page-hero__medal-ring {
+  animation: medal-spin 60s linear infinite;
+}
+
+.page-hero__medal-star {
+  animation: medal-spin 90s linear infinite reverse;
+}
+
+@keyframes medal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Aloqa sahifasi */
+.contact-big {
+  background: linear-gradient(100deg, #fff 0%, #fff 40%, var(--color-tilla-200) 50%, #fff 60%, #fff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: contact-shine 5s ease-in-out infinite;
+}
+
+@keyframes contact-shine {
+  0%,
+  60% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+.contact-ping::before,
+.status-dot.is-live {
+  position: relative;
+}
+
+.contact-ping::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-brand-950);
+  animation: contact-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.status-dot.is-live {
+  box-shadow: 0 0 0 0 rgb(49 166 153 / 0.6);
+  animation: status-pulse 1.8s ease-out infinite;
+}
+
+@keyframes contact-ping {
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes status-pulse {
+  to {
+    box-shadow: 0 0 0 8px rgb(49 166 153 / 0);
+  }
+}
+
+.social-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: var(--net, var(--color-brand-900));
+}
+
+.social-tile:hover::before {
+  opacity: 1;
+}
+
+.social-tile[data-net='instagram'] {
+  --net: linear-gradient(135deg, #f58529, #dd2a7b 50%, #8134af);
+}
+
+.social-tile[data-net='facebook'] {
+  --net: #1877f2;
+}
+
+.social-tile[data-net='telegram'] {
+  --net: #229ed9;
+}
+
+.social-tile[data-net='youtube'] {
+  --net: #e62117;
+}
+
+/* Me'yoriy hujjatlar: qidiruvda topilgan so'z */
+.doc-mark {
+  background: linear-gradient(transparent 55%, rgb(236 196 104 / 0.55) 55%);
+  color: inherit;
+  border-radius: 2px;
+}
+
+/* E'lon kartochkasi: turiga qarab rangli lenta */
+.annc-card__stripe {
+  background: linear-gradient(90deg, var(--color-tilla-300), var(--color-tilla-500));
+}
+
+.annc-card[data-type='job'] .annc-card__stripe {
+  background: linear-gradient(90deg, var(--color-firuza-300), var(--color-firuza-500));
+}
+
+/* Video galereya "kinozal": plyonka teshiklari va ijro etilayotgan video nuri */
+.cinema__strip {
+  background: repeating-linear-gradient(180deg, transparent 0 10px, rgb(255 255 255 / 0.09) 10px 22px, transparent 22px 34px);
+  -webkit-mask: linear-gradient(90deg, transparent 8px, #000 8px calc(100% - 8px), transparent calc(100% - 8px));
+  mask: linear-gradient(90deg, transparent 8px, #000 8px calc(100% - 8px), transparent calc(100% - 8px));
+  border-inline: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.video-ambient {
+  box-shadow:
+    0 0 0 1px rgb(236 196 104 / 0.45),
+    0 30px 90px -20px rgb(236 196 104 / 0.35),
+    0 0 120px -30px rgb(98 195 183 / 0.4);
+}
+
+/*
  * Sahifalar o'tishida girih "pardasi" (components/effects/PageCurtain).
  * Parda header ostini yopgan holda paydo bo'lib, o'ngga siljib ketadi va yangi sahifani ochadi.
  * Faqat transform animatsiyasi — GPU'da ishlaydi, yangi sahifa chizilayotganda ham silliq; tilla qirra pardaning chap chetida.
@@ -409,6 +963,10 @@ html[data-a11y-contrast] :focus-visible {
   outline-offset: 3px;
 }
 
+html[data-a11y-motion='off'] .hero-sky__depth {
+  transform: none;
+}
+
 html[data-a11y-motion='off'] .girih-spotlight,
 html[data-a11y-contrast] .girih-spotlight,
 html[data-a11y-motion='off'] .page-curtain {
@@ -424,6 +982,18 @@ html[data-a11y-motion='off'] *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .uzmap-region.is-up {
+    transform: none;
+  }
+
+  .seg-sweep {
+    display: none;
+  }
+
+  [data-tilt] {
+    transform: none;
+  }
+
   .girih-spotlight,
   .page-curtain {
     display: none;

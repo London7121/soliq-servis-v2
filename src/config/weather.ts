@@ -17,3 +17,10 @@ export const SNOW_ENABLED = false;
  *   'heavy'  — qalin qor
  */
 export const SNOW_INTENSITY: 'light' | 'medium' | 'heavy' = 'medium';
+
+/**
+ * 🌅 Bosh sahifa hero'sining osmoni Toshkent vaqtiga qarab o'zi almashadi:
+ *   tong 05–09 · kunduz 09–17 · oqshom 17–45 · tun 45–05
+ * Oldindan ko'rish: SKY_PREVIEW = 'dawn' | 'day' | 'dusk' | 'night'. Ko'rib bo'lgach yana null qiling!
+ */
+export const SKY_PREVIEW: 'dawn' | 'day' | 'dusk' | 'night' | null = null;

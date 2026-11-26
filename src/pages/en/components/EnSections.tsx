@@ -88,7 +88,7 @@ export function EnHero() {
             href={STORE_LINKS.taplink}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-0 left-0 flex max-w-64 items-center gap-4 rounded-xl border border-white/12 bg-brand-950/70 p-4 backdrop-blur-md transition hover:border-tilla-300/60 sm:-left-4"
+            className="absolute bottom-0 left-0 flex max-w-64 items-center gap-4 glass rounded-xl p-4 sm:-left-4"
           >
             <span className="shrink-0 rounded-lg bg-white p-1">
               <img src="/assets/images/soliq-app/taplink(11).png" alt="Taplink" className="size-20" />

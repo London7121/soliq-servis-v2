@@ -9,27 +9,35 @@ import { LINKS } from '@/data/home';
 import { NewsCarousel } from './components/NewsCarousel';
 import { StatsPanel } from './components/StatsPanel';
 import { PartnersMarquee } from './components/PartnersMarquee';
-import { GuideWizard } from '@/components/guide/GuideWizard';
+import { HeroSky, useDayPhase } from '@/components/effects/HeroSky';
+import { RecentStrip } from '@/components/recent/RecentStrip';
+import { NewsStories } from './components/NewsStories';
 
 const sectionLinkClass =
   'group inline-flex items-center gap-2 border-b border-tilla-400 pb-1 text-sm font-semibold text-brand-800 transition hover:border-brand-700 dark:text-brand-200 dark:hover:border-brand-300';
 
 export default function HomePage() {
   const { t } = useTranslation();
+  const { phase, time } = useDayPhase();
 
   return (
     <>
       {/* ── Hero + segmentlar ── */}
       <section>
         <div className="relative overflow-hidden bg-brand-950 text-white">
+          {/* Tirik osmon: tong / kunduz / oqshom / tun (Toshkent vaqti) */}
+          <HeroSky phase={phase} />
           <Girih className="text-white/[0.06]" fade="right" size={96} spotlight />
-          <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-32 size-[34rem] rounded-full bg-firuza-500/20 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -top-40 right-0 size-[28rem] rounded-full bg-brand-500/25 blur-3xl" />
 
-          <div className="container-page relative grid gap-12 pt-14 pb-36 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:pb-40">
-            <div className="animate-fade-up">
+          <div className="container-page relative grid gap-12 pt-6 pb-36 md:pt-8 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:pb-40">
+            <div className="min-w-0 animate-fade-up">
+              {/* So'nggi yangiliklar — story ko'rinishida */}
+              <NewsStories tone="dark" className="mb-7" />
               <Eyebrow tone="light" className="mb-6">
-                {t('HEADER.LOGO')} · {t('HEADER.LOGOC')}
+                {t(`HOME.GREETING.${phase.toUpperCase()}`)}
+                <span className="text-white/45">·</span>
+                <span className="tabular-nums">{time}</span>
+                <span className="text-white/55 normal-case tracking-normal">{t('HOME.GREETING.TASHKENT')}</span>
               </Eyebrow>
               <h1 className="max-w-3xl text-[2.3rem] leading-[1.08] font-semibold text-balance md:text-[3.4rem] lg:text-[3.9rem]">
                 {t('HOME.HERO.TITLE')}
@@ -45,7 +53,7 @@ export default function HomePage() {
                 </Link>
                 <a
                   href="tel:1198"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:border-tilla-300 hover:text-tilla-200"
+                  className="glass inline-flex items-center gap-2 rounded-lg px-6 py-3.5 font-semibold text-white hover:text-tilla-200"
                 >
                   <Phone className="size-4" />
                   {t('FOOTER.CALLCENTER')} 1198
@@ -55,7 +63,7 @@ export default function HomePage() {
 
             {/* Tezkor kirish: EHF tizimi va QR */}
             <div className="animate-fade-up [animation-delay:150ms]">
-              <div className="rounded-xl border border-white/12 bg-white/[0.05] p-6 backdrop-blur-md md:p-7">
+              <div className="glass rounded-2xl p-6 md:p-7">
                 <Eyebrow tone="light" className="mb-5">
                   {t('HOME.HERO.QUICK')}
                 </Eyebrow>
@@ -97,15 +105,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── "Menga nima kerak?" yo'riqchisi ── */}
-      <section id="yoriqchi" className="container-page scroll-mt-[calc(var(--header-h)+24px)] pt-16">
-        <GuideWizard />
-      </section>
-
       {/* ── Xizmatlar ── */}
       <section className="relative overflow-hidden">
         <Girih className="text-brand-900/[0.05] dark:text-white/[0.035]" fade="radial" />
-        <div className="container-page relative pt-10 pb-20">
+        <div className="container-page relative pt-12 pb-20">
+          <div className="mb-12 empty:hidden">
+            <RecentStrip />
+          </div>
           <SectionTitle
             title={t('FOOTER.LINKS.SERVICES')}
             action={

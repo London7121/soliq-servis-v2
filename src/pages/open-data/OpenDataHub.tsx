@@ -34,7 +34,7 @@ export default function OpenDataHub() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{t('OPEN_DATA.SUBTITLE')}</p>
           </div>
 
-          <dl className="grid animate-fade-up grid-cols-3 divide-x divide-white/10 rounded-xl border border-white/12 bg-white/[0.04] backdrop-blur [animation-delay:120ms]">
+          <dl className="grid animate-fade-up grid-cols-3 divide-x divide-white/10 glass rounded-xl [animation-delay:120ms]">
             {stats.map((s) => (
               <div key={s.label} className="px-4 py-5 text-center">
                 <dt className="sr-only">{s.label}</dt>
@@ -65,6 +65,7 @@ export default function OpenDataHub() {
                 <Reveal key={item.path} delay={i * 50} className="border-r border-b border-line">
                   <Link
                     to={`/open-data/${item.path}`}
+                    data-tilt="flat"
                     className="group relative flex h-full items-start gap-4 p-6 transition-colors duration-300 hover:bg-brand-900 dark:hover:bg-brand-800"
                   >
                     <Girih className="text-white/[0.09] opacity-0 transition duration-500 group-hover:opacity-100" fade="radial" size={64} />

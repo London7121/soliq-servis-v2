@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Empty, Modal, Segmented, Skeleton, Tag } from 'antd';
+import { Button, Modal, Skeleton, Tag } from 'antd';
 import {
   Ban,
-  CalendarDays,
   CheckCircle2,
   Eye,
   FileText,
@@ -15,6 +14,12 @@ import {
   Sparkles,
   Star,
   Briefcase,
+  ArrowRight,
+  Archive,
+  ChevronDown,
+  Hourglass,
+  Megaphone,
+  Users,
 } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { Linkify } from '@/components/ui/Linkify';
@@ -24,59 +29,138 @@ import { useLanguageStore } from '@/stores/language.store';
 import { formatDate } from '@/lib/format';
 import { ANNOUNCEMENT_TAGS, toAnnouncement, type Announcement, type AnnouncementType, type I18nText } from '@/lib/announcement';
 
+/**
+ * E'lonlar: tepada turlari bo'yicha filtr (soni bilan), faol e'lonlar katta "taqvim varag'i" kartochkalarda,
+ * muddati o'tganlari pastda yig'iladigan "Arxiv"da. Batafsil — modal oynada.
+ */
 export default function AnnouncementsPage() {
   const { t } = useTranslation();
   const lang = useLanguageStore((s) => s.lang);
   const { data: rows = [], isLoading } = usePublicVacancies();
   const [type, setType] = useState<AnnouncementType | 'all'>('all');
   const [selected, setSelected] = useState<Announcement | null>(null);
+  const [archiveOpen, setArchiveOpen] = useState(false);
 
   const announcements = useMemo(() => rows.map(toAnnouncement), [rows]);
-  const visible = type === 'all' ? announcements : announcements.filter((a) => a.type === type);
+  const filtered = type === 'all' ? announcements : announcements.filter((a) => a.type === type);
+  const active = filtered.filter((a) => !a.expired);
+  const archive = filtered.filter((a) => a.expired);
+  const count = (k: AnnouncementType | 'all') => (k === 'all' ? announcements : announcements.filter((a) => a.type === k)).filter((a) => !a.expired).length;
+
+  const filters: { key: AnnouncementType | 'all'; label: string; Icon: typeof Info }[] = [
+    { key: 'all', label: t('ANNC.ALL'), Icon: Megaphone },
+    { key: 'job', label: ANNOUNCEMENT_TAGS.job.label[lang], Icon: Briefcase },
+    { key: 'info', label: ANNOUNCEMENT_TAGS.info.label[lang], Icon: Info },
+  ];
 
   return (
     <>
-      <PageHero title={t('NAV.ANNOUNCEMENTS')} breadcrumbs={[{ label: t('NAV.ANNOUNCEMENTS') }]} />
+      <PageHero
+        title={t('NAV.ANNOUNCEMENTS')}
+        subtitle={t('ANNC.SUBTITLE')}
+        eyebrow={t('ANNC.EYEBROW')}
+        icon={Megaphone}
+        breadcrumbs={[{ label: t('NAV.ANNOUNCEMENTS') }]}
+        footer={
+          !isLoading && (
+            <div className="flex flex-wrap gap-3">
+              <span className="glass inline-flex items-center gap-3 rounded-xl px-4 py-3">
+                <Briefcase className="size-5 text-tilla-300" />
+                <span className="font-display text-2xl leading-none font-semibold tabular-nums">{count('job')}</span>
+                <span className="text-sm text-white/70">{t('ANNC.OPEN_JOBS')}</span>
+              </span>
+              <span className="glass inline-flex items-center gap-3 rounded-xl px-4 py-3">
+                <Info className="size-5 text-tilla-300" />
+                <span className="font-display text-2xl leading-none font-semibold tabular-nums">{count('info')}</span>
+                <span className="text-sm text-white/70">{t('ANNC.OPEN_INFO')}</span>
+              </span>
+            </div>
+          )
+        }
+      />
 
-      <section className="container-page mt-8">
-        <Segmented
-          size="large"
-          value={type}
-          onChange={(v) => setType(v as AnnouncementType | 'all')}
-          options={[
-            { value: 'all', label: 'Barchasi' },
-            { value: 'job', label: ANNOUNCEMENT_TAGS.job.label[lang] },
-            { value: 'info', label: ANNOUNCEMENT_TAGS.info.label[lang] },
-          ]}
-          className="mb-6"
-        />
+      <section className="container-page mt-10">
+        <div role="tablist" className="mb-8 flex gap-2 overflow-x-auto pb-1">
+          {filters.map(({ key, label, Icon }) => {
+            const on = type === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => setType(key)}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
+                  on ? 'border-brand-900 bg-brand-900 text-white dark:border-brand-700 dark:bg-brand-700' : 'border-line bg-surface text-ink/75 hover:border-tilla-300'
+                }`}
+              >
+                <Icon className={`size-4 ${on ? 'text-tilla-300' : 'text-tilla-500'}`} />
+                {label}
+                <span className={`rounded-full px-1.5 text-xs tabular-nums ${on ? 'bg-tilla-400 text-brand-950' : 'bg-surface-2 text-muted'}`}>{count(key)}</span>
+              </button>
+            );
+          })}
+        </div>
 
         {isLoading && (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             {Array.from({ length: 4 }, (_, i) => (
-              <div key={i} className="card p-6">
+              <div key={i} className="rounded-2xl border border-line bg-surface p-6">
                 <Skeleton active />
               </div>
             ))}
           </div>
         )}
 
-        {!isLoading && visible.length === 0 && (
-          <div className="card py-16">
-            <Empty />
+        {!isLoading && active.length === 0 && (
+          <div className="grid place-items-center rounded-2xl border border-dashed border-line py-16 text-center text-muted">
+            <Megaphone className="mb-3 size-10 text-tilla-400" />
+            {t('ANNC.EMPTY')}
           </div>
         )}
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {visible.map((a) => (
-            <AnnouncementCard key={a.id} announcement={a} onOpen={() => setSelected(a)} />
+        <div className="grid gap-5 md:grid-cols-2">
+          {active.map((a, i) => (
+            <AnnouncementCard key={a.id} announcement={a} index={i} onOpen={() => setSelected(a)} />
           ))}
         </div>
+
+        {archive.length > 0 && (
+          <div className="mt-14">
+            <button
+              type="button"
+              onClick={() => setArchiveOpen((v) => !v)}
+              aria-expanded={archiveOpen}
+              className="group flex w-full items-center gap-4 rounded-2xl border border-line bg-surface-2/60 px-5 py-4 text-left transition hover:border-tilla-300"
+            >
+              <Archive className="size-5 text-muted" />
+              <span className="flex-1 font-semibold">
+                {t('ANNC.ARCHIVE')} <span className="text-muted tabular-nums">({archive.length})</span>
+              </span>
+              <ChevronDown className={`size-5 text-muted transition ${archiveOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {archiveOpen && (
+              <div className="mt-5 grid gap-5 md:grid-cols-2">
+                {archive.map((a, i) => (
+                  <AnnouncementCard key={a.id} announcement={a} index={i} onOpen={() => setSelected(a)} />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       <AnnouncementModal announcement={selected} onClose={() => setSelected(null)} />
     </>
   );
+}
+
+/** "dd.mm.yyyy" yoki ISO sanani Date ga */
+function parseDate(value?: string): Date | null {
+  if (!value) return null;
+  const m = value.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+  const d = m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 23, 59) : new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
 }
 
 /** Ariza sahifasiga o'tish (e'lon nomi state orqali uzatiladi) */
@@ -100,43 +184,102 @@ function TypeTag({ type }: { type: AnnouncementType }) {
   );
 }
 
-function AnnouncementCard({ announcement: a, onOpen }: { announcement: Announcement; onOpen: () => void }) {
+function AnnouncementCard({ announcement: a, index, onOpen }: { announcement: Announcement; index: number; onOpen: () => void }) {
   const { t } = useTranslation();
   const lang = useLanguageStore((s) => s.lang);
   const apply = useApply();
   const description = a.description[lang] ?? '';
+  const date = parseDate(a.date);
+  const expire = parseDate(a.expireDate);
+  const daysLeft = expire && !a.expired ? Math.ceil((expire.getTime() - Date.now()) / 86_400_000) : null;
+  const months = t('ANNC.MONTHS', { returnObjects: true }) as string[];
+  const places = a.locations.reduce((n, l) => n + (l.count || 0), 0);
 
   return (
-    <article className={`card flex flex-col p-6 transition ${a.expired ? 'opacity-60' : 'card-hover'}`}>
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <TypeTag type={a.type} />
-        {a.date && (
-          <span className="inline-flex items-center gap-1.5 text-sm text-muted">
-            <CalendarDays className="size-4" />
-            {formatDate(a.date)}
-          </span>
+    <article
+      className={`annc-card group relative flex animate-fade-up overflow-hidden rounded-2xl border bg-surface transition duration-300 ${
+        a.expired ? 'border-line opacity-60 grayscale' : 'border-line hover:-translate-y-1 hover:border-tilla-300 hover:shadow-[var(--shadow-card-hover)]'
+      }`}
+      data-type={a.type}
+      style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
+    >
+      {/* taqvim varag'i */}
+      <div className="relative flex w-24 shrink-0 flex-col items-center justify-center overflow-hidden bg-brand-900 px-2 py-5 text-white md:w-28 dark:bg-brand-800">
+        <span aria-hidden className="annc-card__stripe absolute inset-x-0 top-0 h-1.5" />
+        {date ? (
+          <>
+            <span className="font-display text-4xl leading-none font-semibold tabular-nums md:text-5xl">{date.getDate()}</span>
+            <span className="mt-1.5 text-xs font-semibold tracking-wider text-tilla-300 uppercase">{months[date.getMonth()]}</span>
+            <span className="text-[11px] text-white/50 tabular-nums">{date.getFullYear()}</span>
+          </>
+        ) : a.type === 'job' ? (
+          <Briefcase className="size-8 text-tilla-300" />
+        ) : (
+          <Info className="size-8 text-tilla-300" />
         )}
       </div>
 
-      {a.subtitle && <h3 className="mb-2 text-lg leading-snug font-bold">{a.subtitle[lang]}</h3>}
-      <p className="mb-5 line-clamp-2 flex-1 text-muted">{description.slice(0, 90)}…</p>
+      <div className="flex min-w-0 flex-1 flex-col p-5 md:p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <TypeTag type={a.type} />
+          {daysLeft !== null && daysLeft >= 0 && (
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                daysLeft <= 3 ? 'bg-red-500/10 text-red-600 dark:text-red-400' : 'bg-firuza-400/15 text-firuza-700 dark:text-firuza-300'
+              }`}
+            >
+              <Hourglass className="size-3.5" />
+              {t('ANNC.DAYS_LEFT', { count: daysLeft })}
+            </span>
+          )}
+          {places > 0 && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+              <Users className="size-3.5" />
+              {t('ANNC.PLACES', { count: places })}
+            </span>
+          )}
+        </div>
 
-      {a.expired && (
-        <p className="mb-4 flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600 dark:bg-red-500/10 dark:text-red-400">
-          <Ban className="size-4 shrink-0" />
-          {t(a.type === 'info' ? 'ANNOUNCEMENTS.annc_closed_info' : 'ANNOUNCEMENTS.annc_disabled', { date: a.expireDate })}
-        </p>
-      )}
+        {a.subtitle && <h3 className="mb-2 font-display text-lg leading-snug font-semibold text-ink md:text-xl">{a.subtitle[lang]}</h3>}
+        <p className="mb-5 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
 
-      <div className="flex flex-wrap gap-2">
-        <Button icon={<Eye className="size-4" />} onClick={onOpen} disabled={a.expired}>
-          {t('TAXPAY.MORE')}
-        </Button>
-        {a.email && (
-          <Button type="primary" icon={<Send className="size-4" />} onClick={() => apply(a)} disabled={a.expired}>
-            {t('VACANCIES.APPLY')}
-          </Button>
+        {a.region && (
+          <p className="mb-4 flex items-start gap-1.5 text-xs text-muted">
+            <MapPin className="mt-0.5 size-3.5 shrink-0 text-tilla-500" />
+            <span className="line-clamp-1">{a.region[lang].split(',').map((v) => v.trim()).join(', ')}</span>
+          </p>
         )}
+
+        {a.expired && (
+          <p className="mb-4 flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600 dark:bg-red-500/10 dark:text-red-400">
+            <Ban className="size-4 shrink-0" />
+            {t(a.type === 'info' ? 'ANNOUNCEMENTS.annc_closed_info' : 'ANNOUNCEMENTS.annc_disabled', { date: a.expireDate })}
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpen}
+            disabled={a.expired}
+            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-tilla-400 disabled:cursor-not-allowed"
+          >
+            <Eye className="size-4 text-tilla-500" />
+            {t('TAXPAY.MORE')}
+          </button>
+          {a.email && (
+            <button
+              type="button"
+              onClick={() => apply(a)}
+              disabled={a.expired}
+              className="inline-flex items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-800 disabled:cursor-not-allowed dark:bg-brand-700"
+            >
+              <Send className="size-4 text-tilla-300" />
+              {t('VACANCIES.APPLY')}
+              <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+            </button>
+          )}
+        </div>
       </div>
     </article>
   );

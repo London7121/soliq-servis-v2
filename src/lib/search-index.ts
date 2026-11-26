@@ -91,7 +91,6 @@ export function useSearchIndex(enabled: boolean): SearchItem[] {
       items.push({ id: `od:${nav.path}`, group: 'pages', title: t(nav.label), subtitle: t('NAV.OPEN_DATA'), href: `/open-data/${nav.path}` });
     }
     items.push({ id: 'p:/en', group: 'pages', title: 'Tax Free Uzbekistan', subtitle: 'English', href: '/en', keywords: 'tax free refund tourist' });
-    items.push({ id: 'p:guide', group: 'pages', title: t('GUIDE.TITLE'), subtitle: t('GUIDE.EYEBROW'), href: '/#yoriqchi', keywords: t('GUIDE.SUBTITLE') });
 
     for (const s of HOME_SERVICES) {
       items.push({ id: `s:${s.route}`, group: 'services', title: t(s.title), href: s.route, keywords: s.description });

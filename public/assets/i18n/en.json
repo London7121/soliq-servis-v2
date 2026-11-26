@@ -276,7 +276,8 @@
       "CALLS_TOTAL": "Number of requests received by the Call Centre",
       "year_period": "2025 (annual)",
       "year_period1": "2025 (year-end results)",
-      "month_period_oct": "2026 (as of October)"
+      "month_period_oct": "2026 (as of October)",
+      "GROWTH": "compared to the end of 2025"
     },
     "HERO": {
       "TITLE": "Tax services — fast, transparent, in one place",
@@ -287,6 +288,34 @@
     "CTA": {
       "TITLE": "Have a question?",
       "TEXT": "Call-center specialists provide free consultations on tax matters."
+    },
+    "GREETING": {
+      "DAWN": "Good morning!",
+      "DAY": "Good afternoon!",
+      "DUSK": "Good evening!",
+      "NIGHT": "Good night!",
+      "TASHKENT": "in Tashkent"
+    },
+    "SEG": {
+      "STATS": "{{services}} services · {{groups}} sections",
+      "COUNT": "{{count}} services"
+    },
+    "STORIES": {
+      "TITLE": "News stories",
+      "NEW": "New",
+      "READ": "Read more",
+      "PAUSE": "Pause",
+      "PLAY": "Resume"
+    },
+    "RECENT": {
+      "TITLE": "Recently viewed",
+      "JUST_NOW": "just now",
+      "MINUTES_one": "{{count}} minute ago",
+      "MINUTES_other": "{{count}} minutes ago",
+      "HOURS_one": "{{count}} hour ago",
+      "HOURS_other": "{{count}} hours ago",
+      "DAYS_one": "{{count}} day ago",
+      "DAYS_other": "{{count}} days ago"
     }
   },
   "LOGIN": {
@@ -365,7 +394,12 @@
     "LIST": {
       "CREATE": "Create news",
       "TITLE": "Title"
-    }
+    },
+    "EYEBROW": "Press office",
+    "LEAD": "Top story",
+    "LATEST": "Latest",
+    "READ_MIN_one": "{{count}} min read",
+    "READ_MIN_other": "{{count}} min read"
   },
   "ADMIN": {
     "TITLE": "Admin Panel",
@@ -387,7 +421,29 @@
     "ON_MAP": "We are on the map",
     "TG_CHANNEL": "Telegram channel",
     "TG_CHAT": "Telegram chat",
-    "WEBSITE": "Website"
+    "WEBSITE": "Website",
+    "CALL": "Call now",
+    "CALL_HINT": "Our specialists will answer all your questions about taxes and our services.",
+    "COPY": "Copy",
+    "COPIED": "Copied",
+    "DIRECTIONS": "Get directions",
+    "OFFICE": "Head office",
+    "HOURS": "Working hours",
+    "OPEN_NOW": "Open now · until {{time}}",
+    "LUNCH_NOW": "Lunch break · back at {{time}}",
+    "CLOSED_TODAY": "Closed now · opens today at {{time}}",
+    "CLOSED_TOMORROW": "Closed now · opens tomorrow at {{time}}",
+    "CLOSED_MONDAY": "Closed now · opens Monday at {{time}}",
+    "DAYS": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "FOLLOW": "Follow us"
   },
   "ABOUT": {
     "TITLE": "About",
@@ -1066,7 +1122,10 @@
     "PRESENTATION": "Services presentation",
     "PRESENTATION_DESC": "Brief overview of the main features.",
     "API": "API integration",
-    "API_DESC": "Example of using open data."
+    "API_DESC": "Example of using open data.",
+    "SUBTITLE": "Our services, news and helpful guides — on video.",
+    "EYEBROW": "Screening room",
+    "COUNT": "videos"
   },
   "RESCERT": {
     "TITLE": "Residency certificate",
@@ -2463,7 +2522,9 @@
     "TOAST": {
       "SUCCESS": "Success",
       "ERROR": "Error"
-    }
+    },
+    "EYEBROW": "Catalogue",
+    "COUNT": "products and services"
   },
   "DETAIL": {
     "LOADING": "Loading...",
@@ -2567,7 +2628,9 @@
     "GROUP_DOCUMENTS": "Legal documents",
     "GROUP_NEWS": "News",
     "NAVIGATE": "navigate",
-    "OPEN": "open"
+    "OPEN": "open",
+    "CLEAR_RECENT": "Clear",
+    "RECENT": "Recently viewed"
   },
   "NEWS_DETAIL": {
     "SHARE": "Share",
@@ -2612,54 +2675,6 @@
     "BIO_YEARS": "years of experience",
     "BIO_POSITIONS": "positions"
   },
-  "GUIDE": {
-    "EYEBROW": "Guide",
-    "TITLE": "What do I need?",
-    "SUBTITLE": "Answer two questions and we will point you to the right service.",
-    "Q_WHO": "Who are you?",
-    "Q_GOAL": "What would you like to do?",
-    "RESULT": "We recommend",
-    "BACK": "Back",
-    "RESTART": "Start over",
-    "NOT_FOUND": "Didn’t find it? Call centre:",
-    "WHO_TOURIST": "Foreign tourist",
-    "GOAL": {
-      "PAY": "Pay tax or check debt",
-      "REFUND": "Cashback and tax refund",
-      "RESIDENCY": "Get a residency certificate",
-      "ADVICE": "Get advice",
-      "START": "Start a business",
-      "CASHBOX": "Set up a cash register",
-      "INVOICE": "Invoices and e-documents",
-      "ACCOUNTING": "Reporting and accounting",
-      "SURVEYING": "Mining surveying",
-      "TAXFREE": "VAT refund on purchases (Tax Free)"
-    },
-    "STEP": {
-      "CALL_CENTER": "Call 1198 for free advice from specialists",
-      "HELP": "Tax advice and accounting services",
-      "TARIFFS_T": "Accounting service tariffs",
-      "TARIFFS": "Choose a tariff that fits your business",
-      "ESF": "E-invoicing and document exchange system",
-      "CASHBOX": "Software that turns a computer into an online cash register",
-      "CASHBOX_PRICE_T": "Virtual cash register prices",
-      "CASHBOX_PRICE": "Tariffs and a free trial month",
-      "APP": "Pay and track taxes from your phone",
-      "TAXPAY": "Cashback and social benefits",
-      "RESIDENCY": "How to apply and required documents",
-      "SURVEYING": "Surveying services and applications",
-      "CATALOG": "All paid and free services",
-      "REGIONS": "Contact a specialist in your region",
-      "MY_T": "my.soliq.uz — e-services",
-      "MY": "Tax Committee online services (sign in with e-signature)",
-      "SEGMENT": "All services for you on one page",
-      "TAXFREE": "Everything about Tax Free",
-      "REFUND_CALC_T": "Calculate your refund",
-      "REFUND_CALC": "Enter your purchase amount to see the VAT refund",
-      "AIRPORTS_T": "Tax Free counters",
-      "AIRPORTS": "Locations at airports and border posts"
-    }
-  },
   "QR": {
     "TITLE": "Page QR code",
     "SCAN": "Point your camera at the QR code to open this page",
@@ -2678,10 +2693,55 @@
     "PUZZLE": "Girih puzzle",
     "TILE": "Tile",
     "HINT": "Click tiles to rotate them and restore the pattern",
+    "RESTART": "Start over",
     "SOLVED": "Well done! Pattern restored in {{moves}} moves"
   },
   "PWA": {
     "INSTALL": "Install the site on your phone",
     "INSTALL_HINT": "Opens like an app and works offline"
+  },
+  "DOCS": {
+    "ALL": "All documents",
+    "KIND_PF": "Presidential decrees",
+    "KIND_PQ": "Presidential resolutions",
+    "KIND_VM": "Cabinet resolutions",
+    "FOUND_one": "{{count}} document",
+    "FOUND_other": "{{count}} documents"
+  },
+  "CORRUPTION": {
+    "EYEBROW": "Integrity builds trust",
+    "SUBTITLE": "Report corruption and review the related regulations and conflict-of-interest information.",
+    "JUMP_REPORT": "Reporting channels",
+    "JUMP_DOCS": "Regulations",
+    "JUMP_CONFLICT": "Conflict of interest",
+    "REPORT_TITLE": "Aware of corruption? Let us know",
+    "REGION_SEARCH": "Search by region"
+  },
+  "ANNC": {
+    "ALL": "All",
+    "EYEBROW": "Vacancies and announcements",
+    "SUBTITLE": "Join our team or read important announcements — apply online in minutes.",
+    "OPEN_JOBS": "open vacancies",
+    "OPEN_INFO": "active announcements",
+    "ARCHIVE": "Archive of closed announcements",
+    "EMPTY": "No active announcements right now",
+    "DAYS_LEFT_one": "{{count}} day left",
+    "DAYS_LEFT_other": "{{count}} days left",
+    "PLACES_one": "{{count}} position",
+    "PLACES_other": "{{count}} positions",
+    "MONTHS": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
   }
 }
