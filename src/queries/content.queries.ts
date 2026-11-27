@@ -3,6 +3,15 @@ import { newsApi, type NewsList } from '@/api/news.api';
 import { adsApi } from '@/api/ads.api';
 import { vacancyApi } from '@/api/vacancy.api';
 import type { PageParams } from '@/api/types';
+import { DEMO_CONTENT } from '@/config/demo';
+import { DEMO_NEWS } from '@/data/demo/news';
+import { DEMO_VACANCIES } from '@/data/demo/announcements';
+
+/** Demo rejimda (config/demo.ts) ro'yxatni API'dagidek sahifalab beradi */
+const demoNewsPage = ({ page, limit }: PageParams): NewsList => ({
+  items: DEMO_NEWS.slice((page - 1) * limit, page * limit),
+  total: DEMO_NEWS.length,
+});
 
 export const contentKeys = {
   news: (scope: 'public' | 'admin', params: PageParams) => ['news', scope, params] as const,
@@ -15,7 +24,7 @@ export const contentKeys = {
 export function usePublicNews(params: PageParams) {
   return useQuery({
     queryKey: contentKeys.news('public', params),
-    queryFn: () => newsApi.publicList(params),
+    queryFn: () => (DEMO_CONTENT ? demoNewsPage(params) : newsApi.publicList(params)),
     placeholderData: keepPreviousData,
   });
 }
@@ -34,6 +43,7 @@ export function usePublicNewsItem(id: number) {
     queryKey: contentKeys.newsItem(id),
     enabled: Number.isFinite(id) && id > 0,
     queryFn: async () => {
+      if (DEMO_CONTENT) return DEMO_NEWS.find((n) => n.id === id) ?? null;
       const cached = queryClient
         .getQueriesData<NewsList>({ queryKey: ['news', 'public'] })
         .flatMap(([, list]) => list?.items ?? [])
@@ -66,7 +76,7 @@ export function usePublicAds() {
 export function usePublicVacancies(params: PageParams = { page: 1, limit: 100 }) {
   return useQuery({
     queryKey: contentKeys.vacancies('public', params),
-    queryFn: () => vacancyApi.publicList(params),
+    queryFn: () => (DEMO_CONTENT ? { data: { vacancies: DEMO_VACANCIES, count: DEMO_VACANCIES.length } } : vacancyApi.publicList(params)),
     select: (res) => (res.data?.vacancies ?? []).filter((v) => v.is_public),
   });
 }

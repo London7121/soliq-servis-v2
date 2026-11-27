@@ -12,6 +12,7 @@ import { getErrorMessage } from '@/api/client';
 import { useLanguageStore } from '@/stores/language.store';
 import { digitsOnly, eventValue, maskUzPhone, UZ_PHONE_PATTERN } from '@/lib/masks';
 import type { I18nText } from '@/lib/announcement';
+import { isDemoId } from '@/config/demo';
 
 interface FormValues {
   firstName: string;
@@ -44,6 +45,13 @@ export default function VacancyApplyPage() {
   const upload = async (picked: File) => {
     try {
       setProgress(0);
+      // Demo e'lon: fayl serverga yuklanmaydi
+      if (isDemoId(vacancyId)) {
+        setProgress(100);
+        setFile({ name: picked.name, url: 'demo://resume' });
+        message.success(picked.name);
+        return;
+      }
       const res = await filesApi.uploadResume(picked, setProgress);
       setFile({ name: picked.name, url: res?.data?.url ?? '' });
       message.success(picked.name);
@@ -57,7 +65,10 @@ export default function VacancyApplyPage() {
 
   const apply = useMutation({
     mutationFn: (values: FormValues) =>
-      vacancyApi.apply({
+      // Demo e'lon: ariza serverga yuborilmaydi, muvaffaqiyat faqat ko'rsatiladi
+      isDemoId(vacancyId)
+        ? new Promise((resolve) => setTimeout(resolve, 700))
+        : vacancyApi.apply({
         firstname: values.firstName,
         lastname: values.lastName,
         fathername: values.middleName ?? '',
